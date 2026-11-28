@@ -1616,6 +1616,63 @@ By condition on BSDS500, for the default, centre 8 and centre 8, 16 + rotate:
 
 ![Exp 060](../results/exp060_candidate_probes.png)
 
+### Phase 41 — Probes Along the Candidate's Line (Exp 061)
+
+#### Exp 061 — Can a Probe See Past the Occluder?
+Exp 060 left a gap on photos: 28.1% gross error on BSDS500 disagreement patches for the Exp 057 probes against 11.6% for the candidate oracle. Most of the gap is under occlusion (58.1% vs 28.9%). Two kinds of probe failed there:
+- **Probes tied to the candidate's direction** keep every edge of that direction, wherever it is.
+- **The centre window** looks exactly where the occluder often is.
+
+Issue #37 ties the probe to the candidate's **position** instead. A true boundary runs through the patch centre, so it is still there along its own line, away from the centre and so also past an occluder that hides it. An occluder's edge of the same direction usually is not on that line.
+
+**New opt-in probe kind** (`ImagePatch.PROBE_LINE`, `LINE_SIGMA`; empty by default, so the Exp 057 set is unchanged):
+- **line ±d:** two probes per offset d. Each is the patch faded to its mean outside an **isotropic** Gaussian window centred d pixels either side of the centre along the candidate.
+- The window favours no direction; only where it sits depends on the candidate. This avoids the along-blur trap of Exp 060, which created what it tested.
+- **Tests:** the window lies on the line in the lenses' (column, row) convention and a flat patch stays flat; on white noise the lenses read the candidate no more often than chance; a 40° edge under a central flat square is followed along its line, the square's 0° edge is not. 3 new tests.
+
+**Occluder control.** The Exp 045 occluder is a flat, axis-aligned rectangle, so a rule could gain just by spotting flatness or 0°/90° edges. The control uses the same 514 BSDS500 test base patches, each with a **rotated rectangle of texture cut from a patch of another image** (about 23% of the patch). It is a harder occluder: every lens gets worse, and the best single lens becomes HOG.
+
+**Confirmation.** Sets are chosen on the synthetic patches, as before, and that rule picks the default again. Two other sets beat the default on BSDS500 test, but they were picked after seeing it. They were therefore frozen and re-run on the **BSDS500 val split**: 100 images that no probe experiment had used (Exp 058's learned lens was tuned there, but it is not in this pool).
+
+**Results.** Gross error on disagreement patches, with paired group-bootstrap CIs:
+
+| Probe set | Synthetic | BSDS500 test | vs default [CI95] | vs Radon [CI95] | Textured occluder: vs default | BSDS500 val | val: vs default |
+|---|---|---|---|---|---|---|---|
+| **Exp 057 default** (blur 1.5, 3 + rotate 30, 60; chosen on synthetic) | **24.3%** | 28.1% | | −1.8 [−5.4, +1.9] | 56.2% | 31.5% | |
+| line 12 (σ 6) | 36.6% | 28.5% | +0.4 [−2.2, +3.0] | −1.4 [−5.6, +2.8] | +0.7 [−3.3, +4.6] | | |
+| line 18 (σ 6) | 32.2% | 31.1% | +3.0 [+0.4, +5.8] | +1.3 [−3.1, +5.3] | −3.3 [−7.4, +0.7] | | |
+| line 12, 24 (σ 6) | 30.4% | 27.5% | −0.6 [−2.9, +1.8] | −2.4 [−6.5, +1.8] | −4.9 [−8.7, −1.0] | | |
+| line 16 (σ 9) | 32.2% | 27.9% | −0.2 [−2.5, +2.1] | −1.9 [−6.1, +2.1] | −0.7 [−4.3, +2.8] | | |
+| line 12, 24 + rotate 30, 60 | 29.8% | 24.8% | −3.3 [−5.1, −1.4] | −5.0 [−8.9, −1.1] | −3.3 [−6.2, −0.4] | 28.8% | −2.7 [−5.7, 0.0] |
+| **default + line 12, 24** | 27.8% | **24.5%** | **−3.6 [−5.1, −2.1]** | **−5.4 [−9.1, −1.7]** | **−4.4 [−7.0, −1.9]** | 29.4% | −2.1 [−4.2, 0.0] |
+| Best single lens | 18.8% (Radon) | 29.9% (Radon) | | | 55.5% (HOG) | 30.6% (Radon) | |
+| Candidate oracle | 5.3% | 11.6% | | | 28.2% | 12.8% | |
+
+Occlusion rows, where the line probes were meant to help:
+
+| | Radon | Default | default + line 12, 24 | line 12, 24 + rotate | Oracle |
+|---|---|---|---|---|---|
+| BSDS500 test, flat occluder (408) | 62.0% | 58.1% | 53.7% | **53.2%** | 28.9% |
+| BSDS500 test, textured occluder (429) | 55.5% (HOG) | 56.2% | 51.7% | 52.9% | 28.2% |
+| BSDS500 val, flat occluder (184) | 59.8% | 57.1% | 51.1% | **48.9%** | 25.0% |
+
+**Key findings:**
+1. **Line probes help on photos, mostly under occlusion.** Added to the default, they cut gross error by 3.6 pts on BSDS500 test and by 4.4 pts under the textured, rotated occluder, which no flatness or 0°/90° rule can exploit. On test, this is the **first photo rule whose CI against Radon lies below 0** (−5.4 [−9.1, −1.7]). Under occlusion the gain is 4–8 pts on every split.
+2. **The confirmation is weaker.** On val, the frozen sets keep the direction (−2.1 and −2.7 pts against the default), but both CIs end at 0, and neither beats Radon there (−1.3 and −1.8, CIs across 0). The test result is real in direction but smaller than the post-hoc pick suggested.
+3. **On synthetic patches the line probes hurt** (+3.5 to +12 pts against the default), which is why the pre-registered rule does not pick them. The damage is in the *second-pattern* condition (14% → 24–38%). Two superposed gratings fill the whole patch, so position carries no information, and a small window reads a weaker grating as well as the stronger one. Line probes help where structure is local (boundaries, occluders) and hurt where it is global (textures).
+4. **The line probes keep "nothing here" separate.** Unoriented-input AUC is 0.92 for default + line on BSDS500 test and val, against 0.85–0.86 for the default, with no direction bias, as the noise test requires.
+5. **Most of the occlusion gap is still open:** about 50% against the oracle's 25–29%. Looking past the occluder along the line recovers some boundaries, but when the occluder covers most of the line, no window sees the truth.
+
+**Decision:**
+- `PROBE_LINE` stays **opt-in**. The default probe set stays the Exp 057 one, because the line probes hurt on global textures and the val confirmation did not reach significance.
+- For photos, where occlusion is plausible, the recommended probe set is now **default + line 12, 24 (σ 6)**. It was never worse than the default on any photo split, is better under both occluders, and is the better "nothing here" score.
+- Choosing probes by what the patch looks like (local boundary or global texture) is the open next step. The disagreement between the line windows and the full patch may itself be that signal.
+
+- **Run**: `.venv/bin/python src/experiments/exp061_line_probes.py` (needs the Exp 045, 046 and 052 caches in `data/processed` and the raw BSDS500; about 30 minutes). `... exp061_line_probes.py confirm` re-runs only the val confirmation.
+- **Outputs**: [results/exp061_line_probes.png](../results/exp061_line_probes.png), [results/exp061_summary.json](../results/exp061_summary.json) (every probe set on synthetic, BSDS500 test, the textured occluder and BSDS500 val, with CIs against the consensus, quorum, Radon and the default, per-condition errors, unoriented AUC and run time)
+
+![Exp 061](../results/exp061_line_probes.png)
+
 ---
 
 ## Listen tests
@@ -1780,6 +1837,10 @@ Exp 060:      Probes tied to the candidate (oriented blurs) or to the patch cent
               the Exp 057 probes or Radon on photos: a straight edge keeps its direction under
               any oriented blur, and the occluder often hides the centre. Cross-blur is the best
               "nothing here" score yet (AUC 0.91)
+Exp 061:      Probes along the candidate's line through the centre see past the occluder: added
+              to the default they cut photo error by 3.6 pts and beat Radon on BSDS500 test, also
+              under a textured, rotated occluder; on val the gain keeps its direction (−2.1) but
+              its CI reaches 0. They hurt on global textures, so they stay opt-in, recommended for photos
 ```
 
 **Next** (GitHub issues)

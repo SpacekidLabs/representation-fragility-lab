@@ -168,8 +168,9 @@ def image_data(name):
     return [rows[i] for i in keep], X[keep], N[nkeep]
 
 
-def image_run(name, sets):
-    rows, X, N = image_data(name)
+def image_run(name, sets, data=None):
+    """``data`` = (rows, X, N) overrides the cached dataset (Exp 061's textured occluder)."""
+    rows, X, N = image_data(name) if data is None else data
     comp = OrientationComparator(min_agreeing=2, detector=ConfidenceThresholdDetector(VOTING_THRESHOLD))
     legacy = OrientationComparator(min_agreeing=None, detector=ConfidenceThresholdDetector(VOTING_THRESHOLD))
     an = make_image_analyzer()
@@ -222,6 +223,7 @@ def image_run(name, sets):
                               "vs_q2": e45.group_bootstrap(groups, W[label], W["q2"]),
                               "vs_legacy": e45.group_bootstrap(groups, W[label], W["legacy"]),
                               "vs_best_lens": e45.group_bootstrap(groups, W[label], W["best_lens"]),
+                              "vs_first_set": e45.group_bootstrap(groups, W[label], W[next(iter(sets))]),
                               "auc_score_oriented_vs_unoriented": auc(sc, nul),
                               "n_unoriented_probed": len(nul), "n_unoriented": len(N)}
         print(f"  {name} / {label}: {out['sets'][label]['gross']:.1%} in {time.time() - t:.0f} s")

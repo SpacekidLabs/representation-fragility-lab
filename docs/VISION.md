@@ -196,6 +196,12 @@ direction under any oriented blur, so such a probe favours or penalises its own 
 whatever the truth. The centre is where the truth is, but the occluder often hides exactly
 that. The gap left on photos (28% vs 12% for the oracle) is mostly occlusion; closing it
 needs something that notices the occluder, not a better filter.
+Exp 061 ties the probe to where the candidate is: windows along its line through the
+centre, which see the boundary past an occluder that hides the centre. Added to the Exp 057
+probes, they cut photo error by 3.6 pts and are the first photo rule to beat Radon with a
+CI below 0. The gain holds under a textured, rotated occluder, but on held-out val images it
+shrinks to 2.1 pts, with a CI that reaches 0. They hurt where structure is global (superposed
+gratings), so the right probe depends on whether the structure is local or global.
 
 ---
 

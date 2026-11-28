@@ -187,3 +187,55 @@ def test_new_probe_kinds_are_opt_in():
     m = ImagePatch()
     m.PROBE_ALONG_BLUR, m.PROBE_CROSS_BLUR, m.PROBE_CENTRE = (2.0,), (2.0,), (8.0,)
     assert [p.name for p in m.probes(grating(10.0), 10.0, {})][-3:] == ["along-blur 2", "cross-blur 2", "centre 8"]
+
+
+def test_line_window_sits_on_the_candidate_line():
+    """Issue #37: the window is moved along the direction (x = column, y = row)."""
+    from image_medium.medium import line_window
+
+    c = (N - 1) / 2
+    for direction, (dr, dc) in ((0.0, (0, 10)), (90.0, (10, 0))):
+        here, there = np.zeros((N, N)), np.zeros((N, N))
+        here[int(c + 0.5 + dr), int(c + 0.5 + dc)] = 1.0
+        there[int(c + 0.5 - dc), int(c + 0.5 + dr)] = 1.0          # same distance, other axis
+        kept = lambda p: np.abs(line_window(p, direction, 10.0, 3.0) - p.mean()).max()  # noqa: E731
+        assert kept(here) > 10 * kept(there)
+    flat = np.full((N, N), 0.4)
+    assert np.allclose(line_window(flat, 30.0, 12.0, 6.0), flat)
+
+
+def test_line_window_favours_no_direction_on_noise():
+    """Issue #37: the window is isotropic, so on unoriented input the lenses do not read the
+    candidate more often than chance (Exp 060's along-blur did)."""
+    from image_medium.medium import line_window
+
+    an = make_image_analyzer()
+    rng = np.random.default_rng(0)
+    near = total = 0
+    for k in range(12):
+        x = 0.5 + 0.2 * rng.standard_normal((N, N))
+        for cand in (0.0, 45.0, 90.0, 135.0):
+            for r in an.representations:
+                e = r.read(line_window(x, cand, 12.0, 6.0), {}).estimate
+                if e is not None:
+                    total += 1
+                    near += int(abs(angle_diff(e, cand)) < 10.0)
+    assert total and near / total < 0.25, (near, total)
+
+
+def test_line_probes_see_past_a_central_occluder():
+    """Issue #37: a flat square over the centre hides a 40° edge there and adds 0°/90° edges;
+    the 40° candidate is still followed along its line, the occluder's 0° edge is not."""
+    patch = edge(40.0).copy()
+    patch[20:44, 20:44] = 0.75
+    m = ImagePatch()
+    m.PROBE_BLUR, m.PROBE_ROTATE, m.PROBE_LINE = (), (), (18.0,)
+    an = make_image_analyzer()
+
+    def follows(cand):
+        return sum(abs(angle_diff(r.read(p.signal, {}).estimate or 999.0, p.predicted)) < 10.0
+                   for p in m.probes(patch, cand, {}) for r in an.representations)
+
+    assert follows(40.0) > follows(0.0)
+    names = [p.name for p in m.probes(patch, 40.0, {})]
+    assert names == ["line +18", "line -18"]

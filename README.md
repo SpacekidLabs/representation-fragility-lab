@@ -104,7 +104,7 @@ flowchart TB
     subgraph R3["Learned lenses, a third medium, what each lens is worth"]
         direction LR
         J["Exp 052<br/>Learned lenses"] --> K["Exp 053<br/>Third medium:<br/>sensor signals"]
-        K --> L["Exp 054–060<br/>Tracker retired,<br/>lens value, lead lens,<br/>probing, photo lens"]
+        K --> L["Exp 054–061<br/>Tracker retired,<br/>lens value, lead lens,<br/>probing, photo lens"]
         L --> F["Next: Lean proofs #11"]
     end
     R1 --> R2 --> R3
@@ -126,6 +126,7 @@ flowchart TB
 | 058 | Does a learned image lens trained on photos earn its place? | It reads photos at the level of FFT and cuts gross_all by 8.9 pts, as its coverage predicted, but it doubles false answers on null input, so the new admission test rejects it |
 | 059 | Does calibrating against smooth input get it admitted? | Yes, with no extra false answers, but its gain falls to 1.4 pts; the same rule for every lens would wreck the photo pool |
 | 060 | Can image probes tied to the candidate or the centre beat Radon? | No: oriented blurs keep every straight edge's direction, and occluders often hide the centre; the Exp 057 probes stay best |
+| 061 | Can probes along the candidate's line see past an occluder? | Partly: added to the Exp 057 probes they beat Radon on photos (−5.4 pts) and help under every occluder, but the val gain is smaller (−2.1, CI reaches 0); they hurt on global textures, so they stay opt-in |
 
 | | | | |
 |---|---|---|---|

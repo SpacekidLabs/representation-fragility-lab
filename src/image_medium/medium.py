@@ -132,6 +132,17 @@ class ImagePatch(Medium):
     #: what passes through the centre and fades what lies near the border. Exp 060: it
     #: fails where an occluder covers the centre, so use it only where that cannot happen.
     PROBE_CENTRE: tuple[float, ...] = ()
+    #: Line windows (issue #37, Exp 061): for each offset d, two probes, the patch faded to
+    #: its mean outside an isotropic Gaussian window (σ ``LINE_SIGMA``) centred d pixels
+    #: either side of the centre along the candidate's line. The window is isotropic, so it
+    #: favours no direction; only where it sits depends on the candidate. A true boundary
+    #: runs through the centre, so it is still there along its line, including where an
+    #: occluder hides the centre; an occluder's edge of the same direction usually is not.
+    #: Exp 061: added to the default as (12, 24) with σ 6, −3.6 pts on BSDS500 test, −4.4
+    #: under a textured occluder, −2.1 on val (CI reaches 0); worse on global textures
+    #: (superposed gratings), so off by default and recommended for photos.
+    PROBE_LINE: tuple[float, ...] = ()
+    LINE_SIGMA: float = 6.0
 
     def probes(self, signal: np.ndarray, candidate: float, context: Mapping[str, Any]):
         out = [Probe(f"blur {s:g}", ndimage.gaussian_filter(signal, s, mode="reflect"), candidate)
@@ -143,6 +154,8 @@ class ImagePatch(Medium):
         out += [Probe(f"cross-blur {s:g}", oriented_blur(signal, candidate + 90.0, s), candidate)
                 for s in self.PROBE_CROSS_BLUR]
         out += [Probe(f"centre {s:g}", centre_window(signal, s), candidate) for s in self.PROBE_CENTRE]
+        out += [Probe(f"line {sign * d:+g}", line_window(signal, candidate, sign * d, self.LINE_SIGMA), candidate)
+                for d in self.PROBE_LINE for sign in (1, -1)]
         return out
 
 
@@ -158,13 +171,22 @@ def oriented_blur(patch: np.ndarray, direction_deg: float, sigma: float) -> np.n
     return ndimage.convolve(patch, k / k.sum(), mode="reflect")
 
 
-def centre_window(patch: np.ndarray, sigma: float) -> np.ndarray:
-    """Fade the patch towards its mean away from the centre (isotropic Gaussian window)."""
+def centre_window(patch: np.ndarray, sigma: float, at: tuple[float, float] = (0.0, 0.0)) -> np.ndarray:
+    """Fade the patch towards its mean away from a point (isotropic Gaussian window).
+    ``at`` is the (x, y) = (column, row) offset of the window from the patch centre."""
     h, w = patch.shape
     yy, xx = np.mgrid[:h, :w]
-    win = np.exp(-0.5 * (((yy - (h - 1) / 2) ** 2 + (xx - (w - 1) / 2) ** 2) / sigma ** 2))
+    cy, cx = (h - 1) / 2 + at[1], (w - 1) / 2 + at[0]
+    win = np.exp(-0.5 * (((yy - cy) ** 2 + (xx - cx) ** 2) / sigma ** 2))
     m = patch.mean()
     return m + win * (patch - m)
+
+
+def line_window(patch: np.ndarray, direction_deg: float, offset: float, sigma: float) -> np.ndarray:
+    """``centre_window`` moved ``offset`` pixels from the centre along ``direction_deg``
+    (x = column, y = row, the convention the lenses read orientation in)."""
+    t = np.radians(direction_deg)
+    return centre_window(patch, sigma, (offset * np.cos(t), offset * np.sin(t)))
 
 
 # ──────────────────────────────────────────────────────────────────────────────
