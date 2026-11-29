@@ -547,13 +547,15 @@ The first test of the project's core principle ([docs/VISION.md](VISION.md)): *d
 
 | STFT | ACF | Cepstrum | Engine-routed lens | **Disagreement consensus** | Oracle best lens |
 |---|---|---|---|---|---|
-| 4.3% | 6.9% | 26.7% | 9.1% | **1.0%** (abstains on 5.6%) | 0.1% |
+| 4.3% | 6.9% | 26.7% | 9.1% | **0.6%** (abstains on 11.2%) | 0.1% |
 
 **Key findings:**
 1. Disagreement is a strong warning signal. A model on disagreement features predicts gross errors with AUC 0.95–0.99 for all three lenses, beating both the existing state-space predictors and each lens's own confidence. This holds across all four signal types, including the moving-pitch ones (vibrato, glide).
 2. Divergence alone, with no training, is excellent for STFT (0.987) and Cepstrum (0.954) but weaker for ACF (0.833). ACF errors often come with only mild disagreement, so the full disagreement model is needed there.
 3. The existing framework's assumption score fails badly in places: near chance for STFT (0.581) and pulse trains (0.507), and below chance for missing-fundamental signals (0.320). Disagreement does not have these failures.
-4. Comparing lenses gives a better answer. The confidence-weighted consensus is wrong 1.0% of the time when it answers, versus 4.3% for the best single lens and 9.1% for the lens the engine would route to. The cost is declining to answer on 5.6% of frames: 179 of the 180 frames at −5 dB SNR plus 2 at 0 dB, where no lens is confident. Counting abstentions as errors, the consensus is wrong 6.5% of the time, still better than the engine-routed lens (9.1%).
+4. Comparing lenses gives a better answer. The confidence-weighted consensus is wrong 0.6% of the time when it answers, versus 4.3% for the best single lens and 9.1% for the lens the engine would route to. The cost is declining to answer on 11.2% of frames (362 of 3240): all 180 frames at −5 dB SNR and 109 of 180 at 0 dB, where no lens is confident, plus 30 low-pass + noise and 18 missing-fundamental frames. Counting abstentions as errors, the consensus is wrong 11.7% of the time, a little worse than the engine-routed lens (9.1%).
+
+   *Consensus rule (issue #39):* these numbers use the core default since Exp 046, a quorum of two agreeing lenses (`min_agreeing=2`). When this experiment was first run, the consensus formed from any single trusted lens; it answered 1.0% wrong and abstained on 5.6% of frames (6.5% wrong counting abstentions).
 5. Limits: disagreement is weaker than the existing state space when filtering and noise combine (0.772 vs 0.843). The unpitched check was not informative: no lens, and so no consensus, ever reported a confident pitch on white noise (0 of 90 frames), so a harder test (e.g. coloured or modulated noise) is needed. All signals are synthetic, and the error threshold and confidence calibrations are hand-set. Validation on real recordings is tracked in issue #7.
 
 - **Run**: `.venv/bin/python src/experiments/exp042_disagreement_prediction.py`
@@ -651,9 +653,9 @@ This replicates the main audio result on a new medium: comparing lenses tells yo
 
 | tensor | hog | fft | gabor | **radon** | most confident | consensus | learned pick | learned consensus | oracle |
 |---|---|---|---|---|---|---|---|---|---|
-| 13.0% | 18.8% | 8.7% | 9.2% | **4.8%** | 6.4% | 9.8% (abstains 2.1%) | 5.6% | 6.6% | 1.4% |
+| 13.0% | 18.8% | 8.7% | 9.2% | **4.8%** | 6.4% | 15.1% (abstains 9.5%) | 5.6% | 6.6% | 1.4% |
 
-- The confidence-weighted consensus (9.8%) loses to the best single lens (radon, 4.8%). On the second-pattern conditions three or four lenses are wrong together, so the median goes with them. Its abstentions are all at noise σ = 0.6, where the global lenses are right but not confident.
+- The confidence-weighted consensus (15.1%) loses to the best single lens (radon, 4.8%). On the second-pattern conditions three or four lenses are wrong together, so the median goes with them. It abstains on 9.5% of patches, 83% of them at noise σ = 0.3 and 0.6, where the global lenses are right but not confident enough for two to agree; when it answers it is wrong 6.2% of the time. These numbers use the core's quorum of two agreeing lenses (`min_agreeing=2`, the default since Exp 046, issue #39); with the original single-lens rule the consensus was wrong 9.8% of the time and abstained on 2.1%.
 - Using the disagreement model to choose whom to trust ("learned pick": the lens with the lowest predicted error, out-of-fold) gets to 5.6%, close to radon but not better. The oracle (1.4%) shows there is room: the right lens exists in most failure cases, but nothing tested here finds it reliably.
 
 **4. Patterns: lenses fail in families**
@@ -669,7 +671,7 @@ This replicates the main audio result on a new medium: comparing lenses tells yo
 - Raw co-failure lift is high for every pair (2.9–10.7×), because the hard conditions break several lenses at once. Within the same condition it drops to 1.3–3.0×. The strongest raw pairs are the global ones (fft + radon 10.7×, gabor + radon 8.9×, fft + gabor 7.5×).
 - Unsupervised clusters of the disagreement vector (5 confidences + 10 signed pair differences) are weak here: silhouette picks k = 3, and the clusters explain less of the failure structure than simply knowing the condition (NMI 0.22 vs 0.29). In audio it was the other way round (Exp 043: 0.546 vs 0.223 for the state map). A supervised k-NN on the same vectors does recover the failure set 89% of the time, against 76% for always guessing "none".
 
-**5. Unoriented input.** On white noise no lens is ever confident (0 of 45). On smooth isotropic noise (Gaussian-blurred white noise), **fft is confidently wrong on 96%** of patches: some random spectral peak is always the strongest. Because fft is then the only trusted lens, the consensus reports an orientation too, while the four other lenses are unconfident and disagree (mean disagreement 0.36 vs 0.22 on white noise). The core currently forms a consensus from a single trusted reading; a quorum rule would catch this.
+**5. Unoriented input.** On white noise no lens is ever confident (0 of 45). On smooth isotropic noise (Gaussian-blurred white noise), **fft is confidently wrong on 96%** of patches: some random spectral peak is always the strongest. Because fft is then the only trusted lens, the consensus reports an orientation too, while the four other lenses are unconfident and disagree (mean disagreement 0.36 vs 0.22 on white noise). The core formed a consensus from a single trusted reading when this was written; the quorum of two that became the default in Exp 046 catches it (the consensus now answers on 7% of these patches, not 96%).
 
 **Key findings:**
 1. The idea carries over to a second medium with no change to the core: a `Medium`, five lenses and one distance function were enough to run the same loop.

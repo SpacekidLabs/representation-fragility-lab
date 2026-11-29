@@ -61,9 +61,9 @@
       "gross_error_rate_when_answering": 0.09074074074074075
     },
     "consensus": {
-      "gross_error_rate": 0.06512345679012346,
-      "abstain_rate": 0.055864197530864246,
-      "gross_error_rate_when_answering": 0.009807126511932003
+      "gross_error_rate": 0.11728395061728394,
+      "abstain_rate": 0.11172839506172838,
+      "gross_error_rate_when_answering": 0.006254343293954135
     },
     "oracle_best_single": {
       "gross_error_rate": 0.000925925925925926,

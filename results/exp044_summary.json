@@ -203,9 +203,9 @@
       "gross_error_rate_when_answering": 0.06424825174825174
     },
     "consensus": {
-      "gross_error_rate": 0.09833916083916083,
-      "abstain_rate": 0.020979020979020935,
-      "gross_error_rate_when_answering": 0.07901785714285714
+      "gross_error_rate": 0.15078671328671328,
+      "abstain_rate": 0.09484265734265729,
+      "gross_error_rate_when_answering": 0.06180589087397392
     },
     "learned_pick": {
       "gross_error_rate": 0.05550699300699301,
@@ -239,7 +239,7 @@
       "fft": 0.004629629629629629,
       "gabor": 0.004629629629629629,
       "radon": 0.0,
-      "consensus": 0.1111111111111111,
+      "consensus": 0.41898148148148145,
       "learned_pick": 0.0023148148148148147
     },
     "blur": {
@@ -275,7 +275,7 @@
       "fft": 0.4444444444444444,
       "gabor": 0.3923611111111111,
       "radon": 0.2951388888888889,
-      "consensus": 0.3194444444444444,
+      "consensus": 0.3506944444444444,
       "learned_pick": 0.2604166666666667
     },
     "second": {
@@ -284,7 +284,7 @@
       "fft": 0.1736111111111111,
       "gabor": 0.2881944444444444,
       "radon": 0.010416666666666666,
-      "consensus": 0.2326388888888889,
+      "consensus": 0.15625,
       "learned_pick": 0.10416666666666667
     }
   },
@@ -425,7 +425,7 @@
           "gabor": 0.94,
           "radon": 0.97
         },
-        "consensus_gross_rate": 0.03309029725182277
+        "consensus_gross_rate": 0.02411665731912507
       },
       {
         "size": 367,
@@ -439,7 +439,7 @@
           "gabor": 0.43,
           "radon": 0.68
         },
-        "consensus_gross_rate": 0.2724795640326976
+        "consensus_gross_rate": 0.6566757493188011
       },
       {
         "size": 138,
@@ -453,7 +453,7 @@
           "gabor": 0.89,
           "radon": 0.74
         },
-        "consensus_gross_rate": 0.4782608695652174
+        "consensus_gross_rate": 0.4420289855072464
       }
     ],
     "nmi_clusters_vs_failure": 0.21962752094531743,
@@ -480,7 +480,7 @@
       "gabor": 0.0,
       "radon": 0.1111111111111111,
       "any_lens": 0.9555555555555556,
-      "consensus": 0.9555555555555556,
+      "consensus": 0.06666666666666667,
       "mean_overall_disagreement": 0.36270915131299575
     }
   }

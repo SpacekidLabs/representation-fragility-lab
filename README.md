@@ -48,10 +48,12 @@ xychart-beta
     title "Gross error rate when answering (%), Exp 042"
     x-axis ["Cepstrum", "Routed lens", "ACF", "STFT", "Consensus"]
     y-axis "%" 0 --> 30
-    bar [26.7, 9.1, 6.9, 4.3, 1.0]
+    bar [26.7, 9.1, 6.9, 4.3, 0.6]
 ```
 
-The consensus abstains on 5.6% of frames, almost all at −5 dB SNR where no lens is confident.
+The consensus abstains on 11.2% of frames, 80% of them at −5 and 0 dB SNR where no lens is confident.
+
+Consensus numbers in these headlines use the core's default rule: a quorum of two agreeing lenses before the consensus answers (`min_agreeing=2`, Exp 046).
 
 ### 3. Lenses fail in families
 
@@ -65,7 +67,7 @@ Disagreement patterns explain **2.5×** more of the true failure structure than 
 
 ![Exp 043](results/exp043_disagreement_patterns.png)
 
-On images the same split appears between local (gradient) and global (spectral, projection) lenses, and correlated failures outvote the right lens: the consensus (9.8%) loses to the best single lens (Radon, 4.8%).
+On images the same split appears between local (gradient) and global (spectral, projection) lenses, and correlated failures outvote the right lens: the consensus (15.1%, abstentions counted) loses to the best single lens (Radon, 4.8%).
 
 ![Exp 044](results/exp044_image_disagreement.png)
 
@@ -137,7 +139,7 @@ flowchart TB
 
 Every experiment, with numbers and caveats: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
-Which of those numbers still hold on the current code: [docs/RERUN_REPORT.md](docs/RERUN_REPORT.md) (re-run of all 61 experiments, issue #38; 195 of 204 claims hold, the Exp 042 and 044 headlines above changed with the quorum default, #39).
+Which of those numbers still hold on the current code: [docs/RERUN_REPORT.md](docs/RERUN_REPORT.md) (re-run of all 61 experiments, issue #38; 195 of 204 claims held; the Exp 042 and 044 headlines above have since been updated to the quorum default, #39).
 
 ## Quick start
 
