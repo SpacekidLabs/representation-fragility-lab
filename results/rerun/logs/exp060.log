@@ -1,0 +1,67 @@
+synthetic
+  synthetic / exp057 default (blur 1.5, 3 + rotate 30, 60): 24.3% in 63 s
+  synthetic / along-blur 3: 22.5% in 22 s
+  synthetic / cross-blur 3: 24.1% in 22 s
+  synthetic / centre 8: 33.5% in 20 s
+  synthetic / centre 12: 32.8% in 20 s
+  synthetic / centre 8, 16: 29.8% in 35 s
+  synthetic / centre 8, 16 + rotate 30, 60: 29.5% in 65 s
+  synthetic / default + centre 8, 16: 25.2% in 95 s
+BSDS500 (held out)
+  bsds / exp057 default (blur 1.5, 3 + rotate 30, 60): 28.1% in 183 s
+  bsds / along-blur 3: 29.2% in 64 s
+  bsds / cross-blur 3: 31.1% in 63 s
+  bsds / centre 8: 34.3% in 57 s
+  bsds / centre 12: 31.4% in 58 s
+  bsds / centre 8, 16: 32.3% in 100 s
+  bsds / centre 8, 16 + rotate 30, 60: 29.9% in 180 s
+  bsds / default + centre 8, 16: 29.4% in 263 s
+
+chosen on synthetic: along-blur 3
+
+=== synthetic: 543 disagreement patches of 2288; best lens radon
+  consensus 37.6%, quorum 47.1%, best lens 18.8%, oracle 5.3%
+  exp057 default (blur 1.5, 3 + rotate 30, 60)    24.3%  vs best lens  +5.5% [+2.3%, +8.8%]  AUC unoriented 0.900  63 s
+  along-blur 3                                    22.5%  vs best lens  +3.7% [+0.4%, +7.1%]  AUC unoriented 0.447  22 s
+  cross-blur 3                                    24.1%  vs best lens  +5.3% [+2.9%, +7.9%]  AUC unoriented 0.844  22 s
+  centre 8                                        33.5%  vs best lens +14.7% [+10.3%, +19.0%]  AUC unoriented 0.731  20 s
+  centre 12                                       32.8%  vs best lens +14.0% [+9.2%, +18.7%]  AUC unoriented 0.751  20 s
+  centre 8, 16                                    29.8%  vs best lens +11.0% [+6.6%, +15.7%]  AUC unoriented 0.793  35 s
+  centre 8, 16 + rotate 30, 60                    29.5%  vs best lens +10.7% [+6.4%, +14.8%]  AUC unoriented 0.851  65 s
+  default + centre 8, 16                          25.2%  vs best lens  +6.4% [+3.5%, +9.5%]  AUC unoriented 0.902  95 s
+  by condition: blur, second, occlusion, noise, jpeg
+    best_lens                                       73.3%   1.1%  57.0%   0.0%   0.0%
+    oracle                                          40.0%   0.0%  12.6%   0.0%   0.0%
+    exp057 default (blur 1.5, 3 + rotate 30, 60)    60.0%  14.2%  55.6%   0.0%   0.0%
+    along-blur 3                                    60.0%  11.6%  53.3%   0.0%   0.0%
+    cross-blur 3                                    60.0%  11.3%  60.7%   0.0%   0.0%
+    centre 8                                        40.0%  17.5%  84.4%   7.9%   0.0%
+    centre 12                                       53.3%  21.5%  74.8%   2.0%   0.0%
+    centre 8, 16                                    40.0%  17.5%  72.6%   4.0%   0.0%
+    centre 8, 16 + rotate 30, 60                    53.3%  21.8%  62.2%   0.0%   0.0%
+    default + centre 8, 16                          60.0%  13.5%  60.7%   0.0%   0.0%
+
+=== bsds: 1651 disagreement patches of 3084; best lens radon
+  consensus 41.1%, quorum 65.4%, best lens 29.9%, oracle 11.6%
+  exp057 default (blur 1.5, 3 + rotate 30, 60)    28.1%  vs best lens  -1.8% [-5.4%, +1.9%]  AUC unoriented 0.851  183 s
+  along-blur 3                                    29.2%  vs best lens  -0.7% [-4.0%, +2.4%]  AUC unoriented 0.389  64 s
+  cross-blur 3                                    31.1%  vs best lens  +1.3% [-1.6%, +4.0%]  AUC unoriented 0.913  63 s
+  centre 8                                        34.3%  vs best lens  +4.4% [-0.1%, +8.7%]  AUC unoriented 0.776  57 s
+  centre 12                                       31.4%  vs best lens  +1.5% [-2.6%, +5.5%]  AUC unoriented 0.796  58 s
+  centre 8, 16                                    32.3%  vs best lens  +2.4% [-2.0%, +6.6%]  AUC unoriented 0.819  100 s
+  centre 8, 16 + rotate 30, 60                    29.9%  vs best lens  +0.0% [-4.3%, +4.1%]  AUC unoriented 0.835  180 s
+  default + centre 8, 16                          29.4%  vs best lens  -0.4% [-4.5%, +3.6%]  AUC unoriented 0.863  263 s
+  by condition: noise, occlusion, clean, blur, jpeg
+    best_lens                                       15.7%  62.0%  19.6%  29.1%  20.4%
+    oracle                                           5.1%  28.9%   6.4%   9.0%   4.9%
+    exp057 default (blur 1.5, 3 + rotate 30, 60)    16.6%  58.1%  17.4%  25.9%  17.3%
+    along-blur 3                                    17.2%  61.0%  19.6%  25.4%  16.4%
+    cross-blur 3                                    16.9%  65.4%  22.4%  27.0%  19.6%
+    centre 8                                        22.8%  72.5%  18.3%  28.6%  16.4%
+    centre 12                                       17.9%  70.3%  17.8%  25.9%  15.1%
+    centre 8, 16                                    20.5%  69.9%  17.8%  25.4%  16.0%
+    centre 8, 16 + rotate 30, 60                    19.2%  64.0%  17.4%  22.2%  15.6%
+    default + centre 8, 16                          17.2%  63.0%  18.7%  24.3%  16.4%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp060_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp060_candidate_probes.png

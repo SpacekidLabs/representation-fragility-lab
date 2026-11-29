@@ -1,0 +1,14 @@
+============================================================
+RUNNING EXPERIMENT 017: ADAPTIVE ROUTING (ACTIVE AVOIDANCE)
+============================================================
+Synthesizing multi-phase harmonic complex...
+Simulating Reactive Fusion baseline...
+Simulating Adaptive Fusion...
+------------------------------------------------------------
+Simulation completed! Plot saved to: /Users/user/Documents/representation-fragility-lab/results/exp017_adaptive_routing.png
+------------------------------------------------------------
+Mean Reactive Pitch Error: 62.83 Hz
+Mean Adaptive Pitch Error: 41.34 Hz
+Segment 1 (Cepstrum Collapse) Mean Error -> Reactive: 1.15 Hz | Adaptive: 1.01 Hz
+Segment 2 (ACF Jitter/Vibrato) Mean Error -> Reactive: 7.63 Hz | Adaptive: 11.53 Hz
+Segment 3 (Low Conf/Window Scaling) Mean Error -> Reactive: 204.17 Hz | Adaptive: 125.92 Hz

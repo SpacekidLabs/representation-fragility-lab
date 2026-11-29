@@ -1,0 +1,762 @@
+{
+  "001": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "001",
+    "fresh": false,
+    "outputs": [
+      "exp001_stft_noise_fragility.png"
+    ],
+    "script": "src/experiments/exp001_noise_fragility.py",
+    "seconds": 1.5,
+    "skipped_datasets": []
+  },
+  "002": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "002",
+    "fresh": false,
+    "outputs": [
+      "exp002_acf_noise_fragility.png"
+    ],
+    "script": "src/experiments/exp002_noise_acf_fragility.py",
+    "seconds": 0.6,
+    "skipped_datasets": []
+  },
+  "003": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "003",
+    "fresh": false,
+    "outputs": [
+      "exp003_compare_stft_vs_acf.png"
+    ],
+    "script": "src/experiments/exp003_compare_stft_vs_acf.py",
+    "seconds": 1.5,
+    "skipped_datasets": []
+  },
+  "004": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "004",
+    "fresh": false,
+    "outputs": [
+      "exp004_compare_all.png"
+    ],
+    "script": "src/experiments/exp004_compare_all.py",
+    "seconds": 1.6,
+    "skipped_datasets": []
+  },
+  "005": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "005",
+    "fresh": false,
+    "outputs": [
+      "exp005_pitch_shift_fragility.png"
+    ],
+    "script": "src/experiments/exp005_pitch_shift_fragility.py",
+    "seconds": 1.8,
+    "skipped_datasets": []
+  },
+  "006": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "006",
+    "fresh": false,
+    "outputs": [
+      "exp006_time_stretch_fragility.png"
+    ],
+    "script": "src/experiments/exp006_time_stretch_fragility.py",
+    "seconds": 1.7,
+    "skipped_datasets": []
+  },
+  "007": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "007",
+    "fresh": false,
+    "outputs": [
+      "exp007_filter_fragility.png"
+    ],
+    "script": "src/experiments/exp007_filter_fragility.py",
+    "seconds": 1.5,
+    "skipped_datasets": []
+  },
+  "008": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "008",
+    "fresh": false,
+    "outputs": [
+      "exp008_harmonic_removal_fragility.png"
+    ],
+    "script": "src/experiments/exp008_harmonic_removal_fragility.py",
+    "seconds": 1.5,
+    "skipped_datasets": []
+  },
+  "009": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "009",
+    "fresh": false,
+    "outputs": [
+      "exp009_signal_class_baselines.png"
+    ],
+    "script": "src/experiments/exp009_signal_class_baseline.py",
+    "seconds": 2.6,
+    "skipped_datasets": []
+  },
+  "010": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "010",
+    "fresh": false,
+    "outputs": [
+      "exp010_noise_fragility_by_class.png"
+    ],
+    "script": "src/experiments/exp010_noise_fragility_by_class.py",
+    "seconds": 1.8,
+    "skipped_datasets": []
+  },
+  "011": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "011",
+    "fresh": false,
+    "outputs": [
+      "exp011_metric_comparison.png"
+    ],
+    "script": "src/experiments/exp011_metric_comparison.py",
+    "seconds": 2.7,
+    "skipped_datasets": []
+  },
+  "012": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "012",
+    "fresh": false,
+    "outputs": [
+      "exp012_targeted_probing.png"
+    ],
+    "script": "src/experiments/exp012_targeted_probing.py",
+    "seconds": 1.5,
+    "skipped_datasets": []
+  },
+  "013": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "013",
+    "fresh": false,
+    "outputs": [
+      "exp013_automated_discovery.png"
+    ],
+    "script": "src/experiments/exp013_automated_discovery.py",
+    "seconds": 6.3,
+    "skipped_datasets": []
+  },
+  "014": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "014",
+    "fresh": false,
+    "outputs": [
+      "exp014_hybrid_pitch_estimator.png"
+    ],
+    "script": "src/experiments/exp014_hybrid_pitch_estimator.py",
+    "seconds": 2.0,
+    "skipped_datasets": []
+  },
+  "015": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "015",
+    "fresh": false,
+    "outputs": [
+      "exp015_self_aware_tracking.png"
+    ],
+    "script": "src/experiments/exp015_self_aware_tracking.py",
+    "seconds": 1.7,
+    "skipped_datasets": []
+  },
+  "016": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "016",
+    "fresh": false,
+    "outputs": [
+      "exp016_failure_forecasting.png"
+    ],
+    "script": "src/experiments/exp016_failure_forecasting.py",
+    "seconds": 2.4,
+    "skipped_datasets": []
+  },
+  "017": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "017",
+    "fresh": false,
+    "outputs": [
+      "exp017_adaptive_routing.png"
+    ],
+    "script": "src/experiments/exp017_adaptive_routing.py",
+    "seconds": 3.0,
+    "skipped_datasets": []
+  },
+  "018": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "018",
+    "fresh": false,
+    "outputs": [
+      "exp018_meta_representation.png"
+    ],
+    "script": "src/experiments/exp018_meta_representation.py",
+    "seconds": 2.5,
+    "skipped_datasets": []
+  },
+  "019": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "019",
+    "fresh": false,
+    "outputs": [
+      "audio/clean_acf.wav",
+      "audio/clean_hybrid.wav",
+      "audio/clean_meta.wav",
+      "audio/clean_stft.wav",
+      "audio/distorted_acf.wav",
+      "audio/distorted_hybrid.wav",
+      "audio/distorted_meta.wav",
+      "audio/distorted_stft.wav",
+      "audio/filtered_acf.wav",
+      "audio/filtered_hybrid.wav",
+      "audio/filtered_meta.wav",
+      "audio/filtered_stft.wav",
+      "audio/noisy_acf.wav",
+      "audio/noisy_hybrid.wav",
+      "audio/noisy_meta.wav",
+      "audio/noisy_stft.wav",
+      "exp019_adaptive_tuner.png"
+    ],
+    "script": "src/experiments/exp019_adaptive_tuner.py",
+    "seconds": 4.4,
+    "skipped_datasets": []
+  },
+  "020": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "020",
+    "fresh": false,
+    "outputs": [
+      "audio/real_clean_acf.wav",
+      "audio/real_clean_hybrid.wav",
+      "audio/real_clean_meta.wav",
+      "audio/real_clean_stft.wav",
+      "audio/real_distorted_acf.wav",
+      "audio/real_distorted_hybrid.wav",
+      "audio/real_distorted_meta.wav",
+      "audio/real_distorted_stft.wav",
+      "audio/real_filtered_acf.wav",
+      "audio/real_filtered_hybrid.wav",
+      "audio/real_filtered_meta.wav",
+      "audio/real_filtered_stft.wav",
+      "audio/real_noisy_acf.wav",
+      "audio/real_noisy_hybrid.wav",
+      "audio/real_noisy_meta.wav",
+      "audio/real_noisy_stft.wav",
+      "exp020_real_tuner.png"
+    ],
+    "script": "src/experiments/exp020_tuner_real_vocal.py",
+    "seconds": 5.2,
+    "skipped_datasets": []
+  },
+  "021": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "021",
+    "fresh": false,
+    "outputs": [
+      "audio/real_clean_stabilized.wav",
+      "audio/real_clean_unstabilized.wav",
+      "exp021_note_stabilization.png"
+    ],
+    "script": "src/experiments/exp021_note_stabilization.py",
+    "seconds": 2.4,
+    "skipped_datasets": []
+  },
+  "022": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "022",
+    "fresh": false,
+    "outputs": [
+      "audio/real_clean_conf_gated.wav",
+      "exp022_confidence_gated.png"
+    ],
+    "script": "src/experiments/exp022_confidence_gated_tuner.py",
+    "seconds": 3.1,
+    "skipped_datasets": []
+  },
+  "023": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "023",
+    "fresh": false,
+    "outputs": [
+      "audio/retune_0ms.wav",
+      "audio/retune_120ms.wav",
+      "audio/retune_15ms.wav",
+      "audio/retune_250ms.wav",
+      "audio/retune_30ms.wav",
+      "audio/retune_500ms.wav",
+      "audio/retune_60ms.wav",
+      "exp023_retune_atlas.png"
+    ],
+    "script": "src/experiments/exp023_retune_atlas.py",
+    "seconds": 3.2,
+    "skipped_datasets": []
+  },
+  "024": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "024",
+    "fresh": false,
+    "outputs": [
+      "exp024_onset_detection.png"
+    ],
+    "script": "src/experiments/exp024_onset_detection.py",
+    "seconds": 2.6,
+    "skipped_datasets": []
+  },
+  "025": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "025",
+    "fresh": false,
+    "outputs": [
+      "exp025_learning_failure_manifold.png"
+    ],
+    "script": "src/experiments/exp025_learning_failure_manifold.py",
+    "seconds": 3.1,
+    "skipped_datasets": []
+  },
+  "026": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "026",
+    "fresh": false,
+    "outputs": [
+      "exp026_cross_task_transfer.png"
+    ],
+    "script": "src/experiments/exp026_cross_task_transfer.py",
+    "seconds": 3.3,
+    "skipped_datasets": []
+  },
+  "027": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "027",
+    "fresh": false,
+    "outputs": [
+      "exp027_failure_manifold.png"
+    ],
+    "script": "src/experiments/exp027_failure_manifold_mapping.py",
+    "seconds": 2.9,
+    "skipped_datasets": []
+  },
+  "028": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "028",
+    "fresh": false,
+    "outputs": [
+      "exp028_failure_manifold_validation.png"
+    ],
+    "script": "src/experiments/exp028_failure_manifold_validation.py",
+    "seconds": 66.8,
+    "skipped_datasets": []
+  },
+  "029": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "029",
+    "fresh": false,
+    "outputs": [
+      "exp029_failure_trajectories.png"
+    ],
+    "script": "src/experiments/exp029_failure_trajectories.py",
+    "seconds": 59.0,
+    "skipped_datasets": []
+  },
+  "030": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "030",
+    "fresh": false,
+    "outputs": [
+      "exp030_universal_audio_state_space.png"
+    ],
+    "script": "src/experiments/exp030_universal_audio_state_space.py",
+    "seconds": 4.5,
+    "skipped_datasets": []
+  },
+  "031": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "031",
+    "fresh": false,
+    "outputs": [
+      "exp031_assumption_surfaces.png"
+    ],
+    "script": "src/experiments/exp031_assumption_surfaces.py",
+    "seconds": 39.8,
+    "skipped_datasets": []
+  },
+  "032": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "032",
+    "fresh": false,
+    "outputs": [
+      "exp032_framework_api.png"
+    ],
+    "script": "src/experiments/exp032_framework_api.py",
+    "seconds": 1.9,
+    "skipped_datasets": []
+  },
+  "033": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "033",
+    "fresh": false,
+    "outputs": [
+      "exp033_framework_assisted_dsp.png"
+    ],
+    "script": "src/experiments/exp033_framework_assisted_dsp.py",
+    "seconds": 2.5,
+    "skipped_datasets": []
+  },
+  "034": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "034",
+    "fresh": false,
+    "outputs": [
+      "exp034_framework_validation.png"
+    ],
+    "script": "src/experiments/exp034_framework_validation.py",
+    "seconds": 6.3,
+    "skipped_datasets": []
+  },
+  "035": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "035",
+    "fresh": false,
+    "outputs": [
+      "exp035_framework_limits.png"
+    ],
+    "script": "src/experiments/exp035_framework_limits.py",
+    "seconds": 3.4,
+    "skipped_datasets": []
+  },
+  "036": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "036",
+    "fresh": false,
+    "outputs": [
+      "exp036_theory_validation.png"
+    ],
+    "script": "src/experiments/exp036_theory_validation.py",
+    "seconds": 23.5,
+    "skipped_datasets": []
+  },
+  "037": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "037",
+    "fresh": false,
+    "outputs": [
+      "exp037_plugin_integration.png"
+    ],
+    "script": "src/experiments/exp037_plugin_integration.py",
+    "seconds": 2.6,
+    "skipped_datasets": []
+  },
+  "038": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "038",
+    "fresh": false,
+    "outputs": [
+      "exp038_learned_controller.png"
+    ],
+    "script": "src/experiments/exp038_learned_controller.py",
+    "seconds": 3.4,
+    "skipped_datasets": []
+  },
+  "039": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "039",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp039_framework_v1_validation.py",
+    "seconds": 2.7,
+    "skipped_datasets": []
+  },
+  "040": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "040",
+    "fresh": false,
+    "outputs": [
+      "exp040_generalization_challenge.png"
+    ],
+    "script": "src/experiments/exp040_generalization_challenge.py",
+    "seconds": 8.4,
+    "skipped_datasets": []
+  },
+  "041": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "041",
+    "fresh": false,
+    "outputs": [
+      "exp041_external_validation.png"
+    ],
+    "script": "src/experiments/exp041_external_validation.py",
+    "seconds": 3.4,
+    "skipped_datasets": []
+  },
+  "042": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "042",
+    "fresh": false,
+    "outputs": [
+      "exp042_disagreement_prediction.png",
+      "exp042_summary.json"
+    ],
+    "script": "src/experiments/exp042_disagreement_prediction.py",
+    "seconds": 17.6,
+    "skipped_datasets": []
+  },
+  "043": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "043",
+    "fresh": false,
+    "outputs": [
+      "exp043_summary.json"
+    ],
+    "script": "src/experiments/exp043_disagreement_patterns.py",
+    "seconds": 20.5,
+    "skipped_datasets": []
+  },
+  "044": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "044",
+    "fresh": false,
+    "outputs": [
+      "exp044_image_disagreement.png",
+      "exp044_summary.json"
+    ],
+    "script": "src/experiments/exp044_image_disagreement.py",
+    "seconds": 29.7,
+    "skipped_datasets": []
+  },
+  "045": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "045",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp045_real_data.py",
+    "seconds": 668.4,
+    "skipped_datasets": []
+  },
+  "046": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "046",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp046_quorum.py",
+    "seconds": 12.6,
+    "skipped_datasets": []
+  },
+  "047": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "047",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp047_family_fusion.py",
+    "seconds": 61.1,
+    "skipped_datasets": []
+  },
+  "048": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "048",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp048_lens_chooser.py",
+    "seconds": 130.5,
+    "skipped_datasets": []
+  },
+  "049": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "049",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp049_abstention.py",
+    "seconds": 29.0,
+    "skipped_datasets": []
+  },
+  "050": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "050",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp050_probing.py",
+    "seconds": 47.2,
+    "skipped_datasets": []
+  },
+  "051": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "051",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp051_disagreement_over_time.py",
+    "seconds": 1221.1,
+    "skipped_datasets": []
+  },
+  "052": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "052",
+    "fresh": false,
+    "outputs": [
+      "exp052_summary.json"
+    ],
+    "script": "src/experiments/exp052_learned_lens.py",
+    "seconds": 131.2,
+    "skipped_datasets": []
+  },
+  "053": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "053",
+    "fresh": false,
+    "outputs": [
+      "exp053_summary.json"
+    ],
+    "script": "src/experiments/exp053_timeseries_medium.py",
+    "seconds": 24.4,
+    "skipped_datasets": []
+  },
+  "054": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "054",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp054_tracker_on_real_data.py",
+    "seconds": 91.3,
+    "skipped_datasets": []
+  },
+  "055": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "055",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp055_lens_value.py",
+    "seconds": 18.6,
+    "skipped_datasets": []
+  },
+  "056": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "056",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp056_lead_lens.py",
+    "seconds": 9.5,
+    "skipped_datasets": []
+  },
+  "057": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "057",
+    "fresh": false,
+    "outputs": [
+      "exp057_summary.json"
+    ],
+    "script": "src/experiments/exp057_probing_in_core.py",
+    "seconds": 1062.8,
+    "skipped_datasets": []
+  },
+  "058": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "058",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp058_photo_lens.py",
+    "seconds": 20.5,
+    "skipped_datasets": []
+  },
+  "059": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "059",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/exp059_recalibrated_photo_lens.py",
+    "seconds": 11.0,
+    "skipped_datasets": []
+  },
+  "060": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "060",
+    "fresh": false,
+    "outputs": [
+      "exp060_summary.json"
+    ],
+    "script": "src/experiments/exp060_candidate_probes.py",
+    "seconds": 1315.1,
+    "skipped_datasets": []
+  },
+  "061": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "061",
+    "fresh": false,
+    "outputs": [
+      "exp061_summary.json"
+    ],
+    "script": "src/experiments/exp061_line_probes.py",
+    "seconds": 5689.6,
+    "skipped_datasets": []
+  },
+  "hpss": {
+    "cant_run": null,
+    "exit": 0,
+    "exp": "hpss",
+    "fresh": false,
+    "outputs": [],
+    "script": "src/experiments/hpss_reconcile.py",
+    "seconds": 4.4,
+    "skipped_datasets": []
+  }
+}

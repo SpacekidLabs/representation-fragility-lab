@@ -1,0 +1,29 @@
+========================================================================
+EXPERIMENT 038 — LEARNED DSP CONTROLLER: AUTOMATING CONTROL SURFACES
+========================================================================
+Dataset split: Train = 0.96s, Test = 0.96s
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp038_vocal_test_noisy.wav
+
+Running frame-level grid-search on training set...
+Training the Learned DSP Controller...
+
+Processing test set with three controllers...
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp038_vocal_test_static.wav
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp038_vocal_test_handcrafted.wav
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp038_vocal_test_learned.wav
+
+--------------------------------------------------
+OUT-OF-SAMPLED PERFORMANCE ON TEST SET:
+  Noisy Input     : SegSNR = -1.88 dB, LSD = 30.70 dB
+  Static (Base)   : SegSNR =  5.71 dB, LSD = 18.77 dB
+  Hand-crafted    : SegSNR =  5.94 dB, LSD = 17.93 dB
+  Learned State   : SegSNR =  5.00 dB, LSD = 17.85 dB
+  Delta LSD (vs HC): -0.08 dB (lower is better)
+  Delta SNR (vs HC): -0.95 dB (higher is better)
+--------------------------------------------------
+
+
+Saved dashboard plot to /Users/user/Documents/representation-fragility-lab/results/exp038_learned_controller.png
+========================================================================
+FINISHED Exp 038 — Learned Controller
+========================================================================

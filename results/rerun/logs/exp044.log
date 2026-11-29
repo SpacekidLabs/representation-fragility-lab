@@ -1,0 +1,47 @@
+Patches: 2304, analysed 2288 (empty: 16 in ['contrast 0.01']); gross error > 10°
+
+Prediction (AUC)        gross   own-conf  divergence  disagree-model
+  tensor                13.0%   0.869     0.935       0.982
+  hog                   18.8%   0.860     0.932       0.978
+  fft                    8.7%   0.593     0.943       0.958
+  gabor                  9.2%   0.599     0.937       0.959
+  radon                  4.8%   0.890     0.912       0.964
+
+Answer quality          gross   abstain  gross-when-answering
+  tensor                13.0%    0.0%    13.0%
+  hog                   18.8%    0.0%    18.8%
+  fft                    8.7%    0.0%     8.7%
+  gabor                  9.2%    0.0%     9.2%
+  radon                  4.8%    0.0%     4.8%
+  most_confident         6.4%    0.0%     6.4%
+  consensus             15.1%    9.5%     6.2%
+  learned_pick           5.6%    0.0%     5.6%
+  learned_consensus      6.6%    0.0%     6.6%
+  oracle_best_single     1.4%    0.0%     1.4%
+
+Co-failure lift: {'tensor+hog': 4.69, 'tensor+fft': 3.92, 'tensor+gabor': 4.75, 'tensor+radon': 3.98, 'hog+fft': 2.88, 'hog+gabor': 3.45, 'hog+radon': 2.86, 'fft+gabor': 7.54, 'fft+radon': 10.72, 'gabor+radon': 8.91}
+Within condition: {'tensor+hog': 1.25, 'tensor+fft': 1.49, 'tensor+gabor': 1.56, 'tensor+radon': 3.04, 'hog+fft': 1.45, 'hog+gabor': 1.33, 'hog+radon': 2.73, 'fft+gabor': 1.79, 'fft+radon': 2.16, 'gabor+radon': 2.15}
+
+Most common failure sets:
+  hog                               146  second 0.4 (85), noise 0.6 (31), noise 0.3 (20)
+  tensor+hog                        114  second 0.8 (56), noise 0.6 (33), second 0.4 (23)
+  tensor+hog+gabor                   57  second 0.8 (34), second 0.4 (21), noise 0.6 (2)
+  tensor+hog+fft+gabor+radon         32  occlusion 0.5 (15), blur 4 (12), occlusion 0.25 (5)
+  fft+gabor+radon                    29  occlusion 0.5 (24), occlusion 0.25 (5)
+  tensor+hog+fft+gabor               28  second 0.8 (25), second 0.4 (2), occlusion 0.5 (1)
+  fft                                25  occlusion 0.25 (15), occlusion 0.5 (9), noise 0.6 (1)
+  tensor                             21  noise 0.6 (10), blur 2.5 (8), noise 0.3 (3)
+  tensor+hog+fft                     20  second 0.8 (20)
+  fft+gabor                          18  occlusion 0.25 (11), occlusion 0.5 (7)
+
+Patterns: k = 3, NMI(clusters, failure) = 0.220, NMI(condition, failure) = 0.291, k-NN failure accuracy = 0.890 (majority 0.757)
+  n=1783  failure=none                         purity=0.88  top condition=blur 1          consensus gross=2%
+  n= 367  failure=none                         purity=0.45  top condition=noise 0.6       consensus gross=66%
+  n= 138  failure=tensor+hog                   purity=0.27  top condition=second 0.8      consensus gross=44%
+
+Unoriented (share of patches where a lens is confident):
+  white: {'tensor': 0.0, 'hog': 0.0, 'fft': 0.0, 'gabor': 0.0, 'radon': 0.0, 'any_lens': 0.0, 'consensus': 0.0, 'mean_overall_disagreement': 0.22083724520826162}
+  blob: {'tensor': 0.0, 'hog': 0.0, 'fft': 0.9555555555555556, 'gabor': 0.0, 'radon': 0.1111111111111111, 'any_lens': 0.9555555555555556, 'consensus': 0.06666666666666667, 'mean_overall_disagreement': 0.36270915131299575}
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp044_image_disagreement.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp044_summary.json

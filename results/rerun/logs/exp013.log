@@ -1,0 +1,17 @@
+Running automated search for ACF blind spots (2000 iterations)...
+Found 1 candidates satisfying constraints (STFT > 0.95, Cepstrum > 0.95).
+
+=============================================
+Best Probing Parameter Set Found:
+---------------------------------------------
+Pitch Shift   : 7.8653 cents
+Time Shift    : 13.8144 ms
+Phase Shift   : 1.5206 rad
+Noise Std Dev : 0.0003
+---------------------------------------------
+Resulting Similarities:
+  STFT Similarity     : 0.9872  (Constraint: >0.95)
+  Cepstrum Similarity : 0.9637  (Constraint: >0.95)
+  ACF Similarity      : 0.0378  (Objective: Minimize)
+=============================================
+Result plot saved successfully to: /Users/user/Documents/representation-fragility-lab/results/exp013_automated_discovery.png

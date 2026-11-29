@@ -22,3 +22,9 @@ listen_test/
 
 # Lean build output (Mathlib cache, ~5 GB)
 lean/.lake/
+
+# Re-run outputs (issue #38): keep the run record, logs and summary JSON; not the plots/audio
+results/rerun/*
+!results/rerun/runs.json
+!results/rerun/*.json
+!results/rerun/logs/

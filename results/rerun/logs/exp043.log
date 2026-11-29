@@ -1,0 +1,63 @@
+
+Exp 043 — 3330 frames; silhouette by k: 3:0.523, 4:0.568, 5:0.548, 6:0.593, 7:0.611, 8:0.623, 9:0.629, 10:0.625 → k = 9
+
+[45.8%] all agree, all confident   (purity 100%)
+        actually wrong: STFT 0%, ACF 0%, CEP 0%
+        true failures: [(np.str_('none'), 1521), (np.str_('CEP'), 3), (np.str_('STFT'), 1)]
+        conditions: [(np.str_('lowpass'), 357), (np.str_('pitch_shift'), 355), (np.str_('clipping'), 301), (np.str_('time_stretch'), 259)]
+        signals: [(np.str_('harmonic'), 794), (np.str_('vibrato'), 373), (np.str_('pulse_train'), 196)]  regions: [(np.str_('periodic_harmonic'), 1091), (np.str_('smooth_lowpass'), 204), (np.str_('noise_collapse'), 165)]
+        consensus gross error when answering: 0.0006557377049180328
+[21.1%] all agree, CEP unsure   (purity 92%)
+        actually wrong: STFT 0%, ACF 4%, CEP 21%
+        true failures: [(np.str_('none'), 542), (np.str_('CEP'), 134), (np.str_('ACF+CEP'), 15)]
+        conditions: [(np.str_('noise'), 256), (np.str_('lowpass'), 129), (np.str_('pitch_shift'), 114), (np.str_('lowpass+noise'), 84)]
+        signals: [(np.str_('harmonic'), 492), (np.str_('vibrato'), 123), (np.str_('glide'), 79)]  regions: [(np.str_('periodic_harmonic'), 362), (np.str_('noise_collapse'), 268), (np.str_('smooth_lowpass'), 72)]
+        consensus gross error when answering: 0.0
+[13.9%] CEP an octave low (unsure), others agree   (purity 37%)
+        actually wrong: STFT 3%, ACF 6%, CEP 97%
+        true failures: [(np.str_('CEP'), 434), (np.str_('ACF+CEP'), 16), (np.str_('STFT+ACF'), 12)]
+        conditions: [(np.str_('noise'), 308), (np.str_('lowpass+noise'), 89), (np.str_('clipping'), 53), (np.str_('missing_fund'), 12)]
+        signals: [(np.str_('harmonic'), 343), (np.str_('vibrato'), 59), (np.str_('glide'), 35)]  regions: [(np.str_('noise_collapse'), 360), (np.str_('smooth_lowpass'), 76), (np.str_('periodic_harmonic'), 27)]
+        consensus gross error when answering: 0.03409090909090909
+[ 6.6%] all agree, none confident   (purity 30%)
+        actually wrong: STFT 0%, ACF 33%, CEP 45%
+        true failures: [(np.str_('none'), 89), (np.str_('ACF+CEP'), 46), (np.str_('CEP'), 40)]
+        conditions: [(np.str_('noise'), 192), (np.str_('white_noise'), 28)]
+        signals: [(np.str_('harmonic'), 104), (np.str_('vibrato'), 44), (np.str_('white_noise'), 28)]  regions: [(np.str_('noise_collapse'), 220)]
+        consensus gross error when answering: 0.0
+[ 5.9%] STFT an octave high (confident), others agree   (purity 57%)
+        actually wrong: STFT 64%, ACF 36%, CEP 8%
+        true failures: [(np.str_('STFT'), 124), (np.str_('ACF'), 55), (np.str_('ACF+CEP'), 16)]
+        conditions: [(np.str_('missing_fund'), 123), (np.str_('pitch_shift'), 45), (np.str_('noise'), 10), (np.str_('time_stretch'), 8)]
+        signals: [(np.str_('harmonic'), 78), (np.str_('pulse_train'), 61), (np.str_('vibrato'), 35)]  regions: [(np.str_('periodic_harmonic'), 96), (np.str_('noise_collapse'), 61), (np.str_('smooth_lowpass'), 20)]
+        consensus gross error when answering: 0.012578616352201259
+[ 4.2%] CEP off-pitch (unsure), others agree   (purity 95%)
+        actually wrong: STFT 2%, ACF 7%, CEP 100%
+        true failures: [(np.str_('CEP'), 129), (np.str_('ACF+CEP'), 7), (np.str_('STFT+ACF+CEP'), 3)]
+        conditions: [(np.str_('lowpass'), 54), (np.str_('pitch_shift'), 26), (np.str_('time_stretch'), 22), (np.str_('noise'), 12)]
+        signals: [(np.str_('harmonic'), 116), (np.str_('vibrato'), 14), (np.str_('pulse_train'), 6)]  regions: [(np.str_('periodic_harmonic'), 120), (np.str_('noise_collapse'), 13), (np.str_('smooth_lowpass'), 6)]
+        consensus gross error when answering: 0.022556390977443608
+[ 2.6%] scattered, none confident   (purity 98%)
+        actually wrong: STFT 0%, ACF 100%, CEP 84%
+        true failures: [(np.str_('unpitched'), 61), (np.str_('ACF+CEP'), 21), (np.str_('ACF'), 4)]
+        conditions: [(np.str_('white_noise'), 61), (np.str_('noise'), 25)]
+        signals: [(np.str_('white_noise'), 61), (np.str_('harmonic'), 17), (np.str_('pulse_train'), 8)]  regions: [(np.str_('noise_collapse'), 86)]
+        consensus gross error when answering: None
+
+Co-failure (pitched frames): both wrong vs. if independent
+  STFT+ACF    0.46% vs  0.30%  lift 1.5566944266495837
+  STFT+CEP    0.09% vs  1.15%  lift 0.08035714285714286
+  ACF+CEP     3.83% vs  1.84%  lift 2.085201793721973
+  all three wrong: 0.09%
+
+Relation to the existing state map
+  nmi_true_failure_vs_disagreement_patterns        0.546
+  nmi_true_failure_vs_disagreement_clusters        0.537
+  nmi_true_failure_vs_engine_regions               0.166
+  nmi_true_failure_vs_state_kmeans_same_k          0.223
+  nmi_disagreement_patterns_vs_engine_regions      0.206
+  pattern_from_z1z2_knn_accuracy                   0.654
+  pattern_majority_baseline                        0.458
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp043_disagreement_patterns.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp043_summary.json

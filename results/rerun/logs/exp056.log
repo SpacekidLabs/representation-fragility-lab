@@ -1,0 +1,87 @@
+audio / synthetic: 3240 rows, 90 null, 0 s
+audio / vocadito: 17955 rows, 1781 null, 1 s
+audio / MDB-stem-synth: 64335 rows, 292 null, 4 s
+image / synthetic: 2288 rows, 90 null, 0 s
+image / BSDS500: 3084 rows, 90 null, 0 s
+timeseries / synthetic: 1260 rows, 90 null, 0 s
+timeseries / MIT-BIH: 20160 rows, 90 null, 1 s
+
+=== audio / synthetic (lead crepe, n = 3240, null 90)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             94.0%      0.6%      6.5%    0.0%   
+  lead           98.0%      0.7%      2.7%    0.0%    -3.9% [ -4.6%,  -3.1%]
+  lead+quorum    98.3%      0.7%      2.4%    0.0%    -4.1% [ -4.7%,  -3.5%]
+  lead raw      100.0%      1.1%      1.1%  100.0%    -5.4% [ -5.8%,  -4.9%]
+  lead+warn      94.0%      0.4%      6.4%    0.0%    -0.2% [ -0.9%,  +0.6%]
+  lead+quorum - lead raw: +1.3% [+0.8%, +1.9%]
+  warning AUC (lead wrong, where it answers; lead wrong 0.7% of 3176): core warning (lead divergence) 0.902, share of trusted others disagreeing 0.675, own confidence 0.684
+  q2 right where the answering lead is wrong: 9.1%
+
+=== audio / vocadito (lead crepe, n = 17955, null 1781)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             96.0%      0.9%      4.8%   10.8%   
+  lead           98.8%      0.7%      1.9%   14.0%    -2.9% [ -3.8%,  -2.1%]
+  lead+quorum    98.9%      0.7%      1.9%   16.8%    -2.9% [ -3.8%,  -2.1%]
+  lead raw      100.0%      1.1%      1.1%  100.0%    -3.8% [ -5.0%,  -2.6%]
+  lead+warn      96.0%      0.6%      4.6%   11.2%    -0.2% [ -0.8%,  +0.3%]
+  lead+quorum - lead raw: +0.8% [+0.4%, +1.3%]
+  warning AUC (lead wrong, where it answers; lead wrong 0.7% of 17747): core warning (lead divergence) 0.824, share of trusted others disagreeing 0.843, own confidence 0.885
+  q2 right where the answering lead is wrong: 12.1%
+
+=== audio / MDB-stem-synth (lead crepe, n = 64335, null 292)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             94.0%      1.1%      7.0%    0.0%   
+  lead           95.7%      0.7%      5.0%    0.0%    -2.0% [ -2.4%,  -1.6%]
+  lead+quorum    96.2%      0.8%      4.6%    0.0%    -2.4% [ -2.7%,  -2.1%]
+  lead raw      100.0%      2.1%      2.1%  100.0%    -4.9% [ -5.4%,  -4.5%]
+  lead+warn      94.0%      0.6%      6.5%    0.0%    -0.4% [ -0.8%,  -0.0%]
+  lead+quorum - lead raw: +2.5% [+2.2%, +2.9%]
+  warning AUC (lead wrong, where it answers; lead wrong 0.7% of 61567): core warning (lead divergence) 0.826, share of trusted others disagreeing 0.811, own confidence 0.789
+  q2 right where the answering lead is wrong: 15.7%
+
+=== image / synthetic (lead radon, n = 2288, null 90)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             91.3%      6.0%     14.2%    3.3%   
+  lead           92.6%      2.7%      9.9%    5.6%    -4.3% [ -6.6%,  -2.2%]
+  lead+quorum    97.1%      4.3%      7.1%    5.6%    -7.1% [ -9.0%,  -5.3%]
+  lead raw      100.0%      4.8%      4.8%  100.0%    -9.4% [-11.4%,  -7.4%]
+  lead+warn      91.3%      2.6%     11.1%    4.4%    -3.1% [ -5.1%,  -1.3%]
+  lead+quorum - lead raw: +2.3% [+1.5%, +3.1%]
+  warning AUC (lead wrong, where it answers; lead wrong 2.7% of 2119): core warning (lead divergence) 0.916, share of trusted others disagreeing 0.814, own confidence 0.848
+  q2 right where the answering lead is wrong: 8.8%
+
+=== image / BSDS500 (lead radon, n = 3084, null 90)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             69.4%     14.9%     41.0%    3.3%   
+  lead           82.9%     11.5%     26.6%    5.6%   -14.4% [-16.5%, -12.1%]
+  lead+quorum    88.5%     14.1%     23.9%    5.6%   -17.0% [-18.8%, -15.1%]
+  lead raw      100.0%     18.1%     18.1%  100.0%   -22.9% [-25.2%, -20.3%]
+  lead+warn      69.4%      9.9%     37.5%    3.3%    -3.5% [ -5.4%,  -1.4%]
+  lead+quorum - lead raw: +5.9% [+4.5%, +7.3%]
+  warning AUC (lead wrong, where it answers; lead wrong 11.5% of 2557): core warning (lead divergence) 0.688, share of trusted others disagreeing 0.696, own confidence 0.779
+  q2 right where the answering lead is wrong: 14.0%
+
+=== timeseries / synthetic (lead peaks, n = 1260, null 90)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             71.1%     31.7%     51.4%    2.2%   
+  lead           65.6%     22.5%     49.1%    0.0%    -2.3% [-11.7%,  +7.7%]
+  lead+quorum    83.6%     25.0%     37.3%    2.2%   -14.1% [-19.9%,  -9.0%]
+  lead raw       94.9%     33.1%     36.5%   98.9%   -14.9% [-24.7%,  -4.5%]
+  lead+warn      65.6%     22.5%     49.1%    0.0%    -2.3% [-11.7%,  +7.7%]
+  lead+quorum - lead raw: +0.8% [-6.4%, +6.7%]
+  warning AUC (lead wrong, where it answers; lead wrong 22.5% of 827): core warning (lead divergence) 0.546, share of trusted others disagreeing 0.544, own confidence 0.279
+  q2 right where the answering lead is wrong: 0.5%
+
+=== timeseries / MIT-BIH (lead peaks, n = 20160, null 90)
+  rule          answer gross|ans gross_all   false   Δgross_all vs q2 [CI95]
+  q2             37.1%      6.2%     65.2%   70.0%   
+  lead           63.3%      0.9%     37.3%    1.1%   -27.9% [-35.6%, -20.7%]
+  lead+quorum    64.8%      2.2%     36.6%   70.0%   -28.6% [-36.1%, -21.5%]
+  lead raw       97.2%     10.5%     13.0%   86.7%   -52.2% [-59.7%, -44.6%]
+  lead+warn      37.1%      0.8%     63.2%    0.0%    -2.0% [ -6.7%,  +3.3%]
+  lead+quorum - lead raw: +23.6% [+17.3%, +30.7%]
+  warning AUC (lead wrong, where it answers; lead wrong 0.9% of 12754): core warning (lead divergence) 0.573, share of trusted others disagreeing 0.686, own confidence 0.560
+  q2 right where the answering lead is wrong: 0.0%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp056_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp056_lead_lens.png

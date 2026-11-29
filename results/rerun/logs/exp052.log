@@ -1,0 +1,157 @@
+calibration {'crepe': (0.105, 0.872), 'cnn': (0.0, 0.877), 'cnn_raw_rule': (1.273, 0.877), 'cnn_aug': (0.284, 0.803), 'cnn_aug_raw_rule': (0.284, 0.803)}
+audio synthetic
+    warning 1 s
+    fusion 1 s
+audio vocadito
+    warning 8 s
+    fusion 7 s
+audio mdb_stem_synth
+    warning 29 s
+    fusion 42 s
+image synthetic
+    warning 6 s
+    fusion 10 s
+image bsds
+    warning 7 s
+    fusion 10 s
+
+=== audio / synthetic  (n = 3240, nulls 90, rebuild mismatch 0)
+  gross: stft 4.3%, acf 6.9%, cepstrum 26.7%, crepe 1.1%
+  by condition family:
+    stft      clean: 0.0% noise: 0.0% lowpass: 0.0% missing_fu:75.0% clipping: 0.0% lowpass+no: 0.0% pitch_shif: 0.6% time_stret: 0.6%
+    acf       clean: 1.7% noise:13.3% lowpass: 0.0% missing_fu:10.0% clipping: 1.7% lowpass+no:15.0% pitch_shif: 8.0% time_stret: 1.7%
+    cepstrum  clean: 5.0% noise:55.2% lowpass:10.0% missing_fu: 5.0% clipping:16.4% lowpass+no:85.0% pitch_shif:10.7% time_stret: 6.9%
+    crepe     clean: 0.0% noise: 2.3% lowpass: 0.0% missing_fu: 8.3% clipping: 0.0% lowpass+no: 0.6% pitch_shif: 0.0% time_stret: 0.0%
+  classic phi: same family 0.18, across -0.04  (within condition 0.06 / -0.04)
+  crepe: spectral phi 0.19 (within 0.17); periodicity phi 0.10 (within 0.09)
+     verdict: joins spectral; alone in 16% of its failures; right in 0% of 3 all-classic-wrong
+     P(wrong | classic failure set): none 0% (n=2152), cepstrum 2% (n=740), stft 2% (n=125), acf+cepstrum 2% (n=121), acf 0% (n=87), stft+acf 75% (n=12)
+  warning AUC [base]: stft 0.987, acf 0.949, cepstrum 0.985
+  warning AUC [base+crepe]: stft 0.991, acf 0.954, cepstrum 0.985, crepe 0.952  (classic gain +0.003)
+  crepe warning: disagreement 0.952 vs own confidence 0.804
+  fusion [base]: legacy 6.5% (ans 94%), q2 11.7% (ans 89%), table_q1 6.8% (ans 94%); best lens stft 4.3%; false answers 0.0
+  fusion [base+crepe]: legacy 2.1% (ans 99%), q2 6.5% (ans 94%), table_q1 2.1% (ans 99%); best lens crepe 1.1%; false answers 0.0
+      legacy_minus_base: -4.38% [-5.37%, -3.58%]
+      q2_minus_base: -5.19% [-6.54%, -3.98%]
+      table_q1_minus_base: -4.69% [-5.52%, -3.86%]
+      table_q1_minus_learned_alone: +0.99% [+0.62%, +1.39%]
+      table_q1_minus_best_classic: -2.19% [-3.21%, -1.08%]
+
+=== audio / vocadito  (n = 17955, nulls 1781, rebuild mismatch 0)
+  gross: stft 14.3%, acf 4.2%, cepstrum 22.5%, crepe 1.1%
+  by condition family:
+    stft      clean:13.3% noise:13.5% clipping:17.7%
+    acf       clean: 1.1% noise: 6.1% clipping: 1.6%
+    cepstrum  clean: 6.8% noise:32.3% clipping: 8.7%
+    crepe     clean: 0.6% noise: 1.2% clipping: 1.1%
+  classic phi: same family 0.23, across 0.02  (within condition 0.09 / 0.04)
+  crepe: spectral phi 0.20 (within 0.20); periodicity phi 0.14 (within 0.14)
+     verdict: joins spectral; alone in 4% of its failures; right in 49% of 71 all-classic-wrong
+     P(wrong | classic failure set): none 0% (n=11727), cepstrum 0% (n=3097), stft 3% (n=1957), acf+cepstrum 3% (n=442), stft+cepstrum 7% (n=422), acf 0% (n=120), stft+acf 29% (n=119)
+  warning AUC [base]: stft 0.989, acf 0.859, cepstrum 0.980
+  warning AUC [base+crepe]: stft 0.992, acf 0.901, cepstrum 0.984, crepe 0.936  (classic gain +0.017)
+  crepe warning: disagreement 0.936 vs own confidence 0.913
+  fusion [base]: legacy 5.6% (ans 96%), q2 16.3% (ans 85%), table_q1 5.4% (ans 96%); best lens acf 4.2%; false answers 0.06625491297024144
+  fusion [base+crepe]: legacy 2.1% (ans 99%), q2 4.8% (ans 96%), table_q1 1.9% (ans 99%); best lens crepe 1.1%; false answers 0.10780460415496912
+      legacy_minus_base: -3.51% [-4.67%, -2.34%]
+      q2_minus_base: -11.45% [-13.81%, -9.23%]
+      table_q1_minus_base: -3.58% [-4.58%, -2.63%]
+      table_q1_minus_learned_alone: +0.80% [+0.41%, +1.25%]
+      table_q1_minus_best_classic: -2.33% [-3.12%, -1.51%]
+
+=== audio / mdb_stem_synth  (n = 64335, nulls 292, rebuild mismatch 0)
+  gross: stft 13.3%, acf 9.9%, cepstrum 26.2%, crepe 2.1%
+  by condition family:
+    stft      clean:12.6% noise:13.3% clipping:13.9%
+    acf       clean: 2.7% noise:14.6% clipping: 3.3%
+    cepstrum  clean: 0.3% noise:40.7% clipping: 8.6%
+    crepe     clean: 0.6% noise: 2.9% clipping: 1.0%
+  classic phi: same family 0.32, across -0.00  (within condition 0.15 / 0.02)
+  crepe: spectral phi 0.22 (within 0.22); periodicity phi 0.21 (within 0.17)
+     verdict: joins spectral; alone in 3% of its failures; right in 31% of 548 all-classic-wrong
+     P(wrong | classic failure set): none 0% (n=39245), cepstrum 2% (n=11426), stft 2% (n=6216), acf+cepstrum 6% (n=3817), acf 1% (n=1303), stft+cepstrum 12% (n=1056), stft+acf 35% (n=724)
+  warning AUC [base]: stft 0.987, acf 0.903, cepstrum 0.981
+  warning AUC [base+crepe]: stft 0.991, acf 0.932, cepstrum 0.986, crepe 0.951  (classic gain +0.013)
+  crepe warning: disagreement 0.951 vs own confidence 0.917
+  fusion [base]: legacy 7.3% (ans 95%), q2 18.2% (ans 83%), table_q1 10.2% (ans 95%); best lens acf 9.9%; false answers 0.0
+  fusion [base+crepe]: legacy 4.3% (ans 97%), q2 7.0% (ans 94%), table_q1 4.1% (ans 97%); best lens crepe 2.1%; false answers 0.0
+      legacy_minus_base: -3.04% [-3.41%, -2.68%]
+      q2_minus_base: -11.18% [-12.05%, -10.34%]
+      table_q1_minus_base: -6.14% [-6.96%, -5.38%]
+      table_q1_minus_learned_alone: +2.00% [+1.73%, +2.29%]
+      table_q1_minus_best_classic: -5.88% [-6.90%, -4.88%]
+
+=== image / synthetic  (n = 2288, nulls 90, rebuild mismatch 0)
+  gross: tensor 13.0%, hog 18.8%, fft 8.7%, gabor 9.2%, radon 4.8%, cnn 30.1%, cnn_aug 17.4%
+  by condition family:
+    tensor    clean: 0.0% noise:11.6% blur: 6.2% jpeg: 0.0% contrast: 0.0% occlusion:12.8% second:63.9%
+    hog       clean: 0.0% noise:20.6% blur: 4.6% jpeg: 1.2% contrast: 0.0% occlusion:13.9% second:95.5%
+    fft       clean: 0.0% noise: 0.5% blur: 4.2% jpeg: 0.0% contrast: 0.0% occlusion:44.4% second:17.4%
+    gabor     clean: 0.0% noise: 0.5% blur: 2.8% jpeg: 0.0% contrast: 0.0% occlusion:39.2% second:28.8%
+    radon     clean: 0.0% noise: 0.0% blur: 5.1% jpeg: 0.0% contrast: 0.0% occlusion:29.5% second: 1.0%
+    cnn       clean: 0.0% noise:59.3% blur:10.2% jpeg:10.2% contrast:13.2% occlusion:43.4% second:63.5%
+    cnn_aug   clean: 0.0% noise:16.7% blur: 8.6% jpeg: 4.6% contrast: 5.1% occlusion:41.3% second:47.2%
+  classic phi: same family 0.64, across 0.32  (within condition 0.48 / 0.44)
+  cnn: local gradient phi 0.37 (within 0.12); global spectral/projection phi 0.20 (within 0.15)
+     verdict: joins local gradient; alone in 47% of its failures; right in 41% of 32 all-classic-wrong
+     P(wrong | classic failure set): none 19% (n=1731), hog 63% (n=146), tensor+hog 67% (n=114), tensor+hog+gabor 82% (n=57), tensor+hog+fft+gabor+radon 59% (n=32), fft+gabor+radon 76% (n=29), tensor+hog+fft+gabor 79% (n=28)
+  cnn_aug: local gradient phi 0.43 (within 0.24); global spectral/projection phi 0.31 (within 0.18)
+     verdict: joins local gradient; alone in 29% of its failures; right in 31% of 32 all-classic-wrong
+     P(wrong | classic failure set): none 7% (n=1731), hog 35% (n=146), tensor+hog 52% (n=114), tensor+hog+gabor 61% (n=57), tensor+hog+fft+gabor+radon 69% (n=32), fft+gabor+radon 69% (n=29), tensor+hog+fft+gabor 75% (n=28)
+  warning AUC [base]: tensor 0.950, hog 0.946, fft 0.948, gabor 0.952, radon 0.964
+  warning AUC [base+cnn]: tensor 0.961, hog 0.961, fft 0.953, gabor 0.958, radon 0.952, cnn 0.964  (classic gain +0.005)
+  warning AUC [base+cnn_aug]: tensor 0.958, hog 0.952, fft 0.966, gabor 0.965, radon 0.970, cnn_aug 0.957  (classic gain +0.010)
+  cnn warning: disagreement 0.964 vs own confidence 0.711
+  cnn_aug warning: disagreement 0.957 vs own confidence 0.791
+  fusion [base]: legacy 9.8% (ans 98%), q2 15.1% (ans 91%), table_q1 6.8% (ans 98%); best lens radon 4.8%; false answers 0.03333333333333333
+  fusion [base+cnn]: legacy 13.1% (ans 100%), q2 13.9% (ans 91%), table_q1 6.2% (ans 100%); best lens radon 4.8%; false answers 0.08888888888888889
+      legacy_minus_base: +3.23% [+2.19%, +4.32%]
+      q2_minus_base: -1.14% [-1.79%, -0.52%]
+      table_q1_minus_base: -0.61% [-0.96%, -0.26%]
+      table_q1_minus_learned_alone: -23.91% [-25.98%, -21.76%]
+      table_q1_minus_best_classic: +1.35% [+0.65%, +2.10%]
+  fusion [base+cnn_aug]: legacy 9.4% (ans 98%), q2 14.2% (ans 91%), table_q1 6.6% (ans 98%); best lens radon 4.8%; false answers 0.03333333333333333
+      legacy_minus_base: -0.39% [-0.87%, +0.09%]
+      q2_minus_base: -0.92% [-1.40%, -0.48%]
+      table_q1_minus_base: -0.13% [-0.31%, +0.04%]
+      table_q1_minus_learned_alone: -10.75% [-12.57%, -8.98%]
+      table_q1_minus_best_classic: +1.84% [+1.09%, +2.54%]
+
+=== image / bsds  (n = 3084, nulls 0, rebuild mismatch 0)
+  gross: tensor 36.5%, hog 33.2%, fft 25.6%, gabor 19.4%, radon 18.1%, cnn 72.0%, cnn_aug 62.4%
+  by condition family:
+    tensor    clean:31.5% noise:39.8% blur:22.2% jpeg:31.9% occlusion:53.7%
+    hog       clean:20.4% noise:42.8% blur:17.7% jpeg:23.3% occlusion:52.1%
+    fft       clean:14.8% noise:17.6% blur:16.0% jpeg:14.0% occlusion:73.5%
+    gabor     clean: 8.8% noise:14.1% blur: 9.5% jpeg: 8.9% occlusion:60.7%
+    radon     clean: 9.5% noise:10.4% blur:12.5% jpeg: 9.9% occlusion:55.6%
+    cnn       clean:66.0% noise:79.2% blur:66.1% jpeg:71.8% occlusion:70.0%
+    cnn_aug   clean:57.8% noise:61.4% blur:59.9% jpeg:62.8% occlusion:70.8%
+  classic phi: same family 0.52, across 0.33  (within condition 0.41 / 0.29)
+  cnn: local gradient phi 0.15 (within 0.13); global spectral/projection phi 0.07 (within 0.08)
+     verdict: own failures (no family above half the classic same-family phi); alone in 40% of its failures; right in 14% of 198 all-classic-wrong
+     P(wrong | classic failure set): none 65% (n=1374), tensor 78% (n=264), tensor+hog 87% (n=234), tensor+hog+fft+gabor+radon 86% (n=198), hog 68% (n=186), fft 67% (n=97), tensor+hog+fft+gabor 84% (n=92)
+  cnn_aug: local gradient phi 0.15 (within 0.13); global spectral/projection phi 0.13 (within 0.11)
+     verdict: own failures (no family above half the classic same-family phi); alone in 39% of its failures; right in 14% of 198 all-classic-wrong
+     P(wrong | classic failure set): none 54% (n=1374), tensor 64% (n=264), tensor+hog 68% (n=234), tensor+hog+fft+gabor+radon 86% (n=198), hog 59% (n=186), fft 58% (n=97), tensor+hog+fft+gabor 82% (n=92)
+  warning AUC [base]: tensor 0.894, hog 0.870, fft 0.883, gabor 0.841, radon 0.876
+  warning AUC [base+cnn]: tensor 0.882, hog 0.866, fft 0.878, gabor 0.835, radon 0.865, cnn 0.905  (classic gain -0.007)
+  warning AUC [base+cnn_aug]: tensor 0.879, hog 0.867, fft 0.878, gabor 0.836, radon 0.880, cnn_aug 0.890  (classic gain -0.005)
+  cnn warning: disagreement 0.905 vs own confidence 0.602
+  cnn_aug warning: disagreement 0.890 vs own confidence 0.624
+  fusion [base]: legacy 24.4% (ans 94%), q2 42.3% (ans 67%), table_q1 21.8% (ans 94%); best lens radon 18.1%; false answers None
+  fusion [base+cnn]: legacy 30.4% (ans 100%), q2 39.7% (ans 71%), table_q1 21.3% (ans 100%); best lens radon 18.1%; false answers None
+      legacy_minus_base: +6.00% [+4.83%, +7.17%]
+      q2_minus_base: -2.63% [-3.28%, -1.91%]
+      table_q1_minus_base: -0.49% [-0.99%, -0.03%]
+      table_q1_minus_learned_alone: -50.75% [-54.61%, -47.01%]
+      table_q1_minus_best_classic: +3.24% [+1.81%, +4.60%]
+  fusion [base+cnn_aug]: legacy 24.0% (ans 94%), q2 41.0% (ans 69%), table_q1 21.8% (ans 94%); best lens radon 18.1%; false answers None
+      legacy_minus_base: -0.32% [-0.81%, +0.20%]
+      q2_minus_base: -1.36% [-1.95%, -0.77%]
+      table_q1_minus_base: -0.03% [-0.26%, +0.16%]
+      table_q1_minus_learned_alone: -40.60% [-44.97%, -36.59%]
+      table_q1_minus_best_classic: +3.70% [+2.17%, +5.11%]
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp052_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp052_learned_lens.png

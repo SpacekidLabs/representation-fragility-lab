@@ -1,0 +1,13 @@
+Running Probe A (ACF Attack)...
+Running Probe B (Cepstrum Attack)...
+Running Probe C (STFT Attack)...
+
+=======================================================
+Representation      Probe A (ACF)Probe B (Cep)Probe C (STFT)
+-------------------------------------------------------
+STFT                0.9799      0.9998      0.0000      
+ACF                 0.0241      1.0000      1.0000      
+Cepstrum            0.6323      0.0000      1.0000      
+=======================================================
+
+Plot saved successfully to: /Users/user/Documents/representation-fragility-lab/results/exp012_targeted_probing.png

@@ -1,0 +1,180 @@
+transfer: synthetic + MDB-stem-synth -> vocadito
+transfer: synthetic + vocadito -> MDB-stem-synth
+transfer: synthetic -> vocadito
+transfer: synthetic -> MDB-stem-synth
+within: vocadito
+within: MDB-stem-synth
+
+[transfer] synthetic + MDB-stem-synth -> vocadito  (n=17955, best lens acf)
+  consensus                        5.6%
+  q2                              16.3%
+  routed                           6.0%
+  most_confident                   3.7%
+  chooser_disagreement             1.8%   gap closed +73%
+  chooser_state                    1.9%   gap closed +70%
+  chooser_unpitched                1.8%   gap closed +73%
+  chooser_unpitched_abstain        3.0%   gap closed +50%
+  best_lens                        4.2%
+  hindsight                        0.4%
+  chooser_disagreement_abstain answers 98.4%, gross when answering 1.3%; picks stft 55%, acf 13%, cepstrum 32%
+  chooser_disagreement - consensus      -3.8%  CI95 [-4.9%, -2.6%]
+  chooser_disagreement - best_lens      -2.4%  CI95 [-3.2%, -1.7%]
+  chooser_disagreement - most_confident -1.9%  CI95 [-2.6%, -1.2%]
+  chooser_state_abstain answers 98.4%, gross when answering 1.3%; picks stft 54%, acf 13%, cepstrum 33%
+  chooser_state - consensus      -3.6%  CI95 [-4.7%, -2.6%]
+  chooser_state - best_lens      -2.3%  CI95 [-3.1%, -1.5%]
+  chooser_state - most_confident -1.7%  CI95 [-2.4%, -1.1%]
+  chooser_unpitched_abstain answers 98.3%, gross when answering 1.3%; picks stft 55%, acf 13%, cepstrum 32%
+  chooser_unpitched - consensus      -3.8%  CI95 [-4.9%, -2.6%]
+  chooser_unpitched - best_lens      -2.4%  CI95 [-3.2%, -1.7%]
+  chooser_unpitched - most_confident -1.9%  CI95 [-2.6%, -1.2%]
+  false answers on unpitched frames: {'consensus': '36%', 'q2': '7%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '63%', 'chooser_state': '100%', 'chooser_state_abstain': '70%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '61%'}
+  voicing gate < 0.3: voiced answered 91.6%, gross_all 9.4%, false answers 12.4%
+  voicing gate < 0.5: voiced answered 96.4%, gross_all 4.8%, false answers 29.1%
+  voicing gate < 0.7: voiced answered 98.5%, gross_all 2.7%, false answers 55.5%
+  voicing gate < 0.9: voiced answered 99.8%, gross_all 1.8%, false answers 87.5%
+
+[transfer] synthetic + vocadito -> MDB-stem-synth  (n=64335, best lens acf)
+  consensus                        7.3%
+  q2                              18.2%
+  routed                          11.2%
+  most_confident                   4.5%
+  chooser_disagreement             3.3%   gap closed +62%
+  chooser_state                    3.3%   gap closed +62%
+  chooser_unpitched                3.4%   gap closed +61%
+  chooser_unpitched_abstain        4.4%   gap closed +46%
+  best_lens                        9.9%
+  hindsight                        0.9%
+  chooser_disagreement_abstain answers 99.3%, gross when answering 2.9%; picks stft 41%, acf 19%, cepstrum 40%
+  chooser_disagreement - consensus      -4.0%  CI95 [-4.5%, -3.5%]
+  chooser_disagreement - best_lens      -6.6%  CI95 [-7.6%, -5.6%]
+  chooser_disagreement - most_confident -1.1%  CI95 [-1.6%, -0.7%]
+  chooser_state_abstain answers 99.2%, gross when answering 2.8%; picks stft 40%, acf 20%, cepstrum 40%
+  chooser_state - consensus      -4.0%  CI95 [-4.5%, -3.5%]
+  chooser_state - best_lens      -6.6%  CI95 [-7.7%, -5.6%]
+  chooser_state - most_confident -1.2%  CI95 [-1.6%, -0.7%]
+  chooser_unpitched_abstain answers 97.8%, gross when answering 2.2%; picks stft 38%, acf 33%, cepstrum 30%
+  chooser_unpitched - consensus      -4.0%  CI95 [-4.4%, -3.5%]
+  chooser_unpitched - best_lens      -6.6%  CI95 [-7.6%, -5.5%]
+  chooser_unpitched - most_confident -1.1%  CI95 [-1.6%, -0.7%]
+  false answers on unpitched frames: {'consensus': '99%', 'q2': '0%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '27%', 'chooser_state': '100%', 'chooser_state_abstain': '82%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '10%'}
+  voicing gate < 0.3: voiced answered 92.0%, gross_all 9.8%, false answers 0.0%
+  voicing gate < 0.5: voiced answered 95.4%, gross_all 6.6%, false answers 0.0%
+  voicing gate < 0.7: voiced answered 97.3%, gross_all 4.9%, false answers 0.0%
+  voicing gate < 0.9: voiced answered 99.1%, gross_all 3.6%, false answers 0.0%
+
+[transfer] synthetic -> vocadito  (n=17955, best lens acf)
+  consensus                        5.6%
+  q2                              16.3%
+  routed                           6.0%
+  most_confident                   3.7%
+  chooser_disagreement             3.5%   gap closed +40%
+  chooser_state                    3.9%   gap closed +32%
+  chooser_unpitched                3.3%   gap closed +43%
+  chooser_unpitched_abstain        3.5%   gap closed +40%
+  best_lens                        4.2%
+  hindsight                        0.4%
+  chooser_disagreement_abstain answers 98.5%, gross when answering 2.0%; picks stft 84%, acf 16%, cepstrum 0%
+  chooser_disagreement - consensus      -2.1%  CI95 [-2.9%, -1.3%]
+  chooser_disagreement - best_lens      -0.7%  CI95 [-2.1%, +0.7%]
+  chooser_disagreement - most_confident -0.2%  CI95 [-1.0%, +0.6%]
+  chooser_state_abstain answers 99.1%, gross when answering 3.1%; picks stft 85%, acf 15%, cepstrum 0%
+  chooser_state - consensus      -1.7%  CI95 [-2.5%, -1.0%]
+  chooser_state - best_lens      -0.3%  CI95 [-1.8%, +1.3%]
+  chooser_state - most_confident +0.2%  CI95 [-0.8%, +1.2%]
+  chooser_unpitched_abstain answers 98.1%, gross when answering 1.6%; picks stft 86%, acf 14%, cepstrum 0%
+  chooser_unpitched - consensus      -2.2%  CI95 [-3.1%, -1.5%]
+  chooser_unpitched - best_lens      -0.9%  CI95 [-2.2%, +0.5%]
+  chooser_unpitched - most_confident -0.3%  CI95 [-1.1%, +0.4%]
+  false answers on unpitched frames: {'consensus': '36%', 'q2': '7%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '92%', 'chooser_state': '100%', 'chooser_state_abstain': '85%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '53%'}
+  voicing gate < 0.3: voiced answered 94.9%, gross_all 7.3%, false answers 33.8%
+  voicing gate < 0.5: voiced answered 97.0%, gross_all 5.5%, false answers 48.0%
+  voicing gate < 0.7: voiced answered 98.3%, gross_all 4.5%, false answers 64.4%
+  voicing gate < 0.9: voiced answered 99.5%, gross_all 3.8%, false answers 87.0%
+
+[transfer] synthetic -> MDB-stem-synth  (n=64335, best lens acf)
+  consensus                        7.3%
+  q2                              18.2%
+  routed                          11.2%
+  most_confident                   4.5%
+  chooser_disagreement             3.8%   gap closed +54%
+  chooser_state                    4.1%   gap closed +50%
+  chooser_unpitched                3.8%   gap closed +54%
+  chooser_unpitched_abstain        4.4%   gap closed +45%
+  best_lens                        9.9%
+  hindsight                        0.9%
+  chooser_disagreement_abstain answers 98.7%, gross when answering 2.9%; picks stft 84%, acf 16%, cepstrum 0%
+  chooser_disagreement - consensus      -3.5%  CI95 [-4.0%, -3.0%]
+  chooser_disagreement - best_lens      -6.1%  CI95 [-7.3%, -4.9%]
+  chooser_disagreement - most_confident -0.7%  CI95 [-1.1%, -0.2%]
+  chooser_state_abstain answers 99.3%, gross when answering 3.5%; picks stft 85%, acf 14%, cepstrum 0%
+  chooser_state - consensus      -3.3%  CI95 [-3.8%, -2.7%]
+  chooser_state - best_lens      -5.9%  CI95 [-7.1%, -4.6%]
+  chooser_state - most_confident -0.4%  CI95 [-1.0%, +0.1%]
+  chooser_unpitched_abstain answers 97.8%, gross when answering 2.3%; picks stft 86%, acf 14%, cepstrum 0%
+  chooser_unpitched - consensus      -3.5%  CI95 [-4.0%, -3.0%]
+  chooser_unpitched - best_lens      -6.1%  CI95 [-7.3%, -4.9%]
+  chooser_unpitched - most_confident -0.6%  CI95 [-1.1%, -0.2%]
+  false answers on unpitched frames: {'consensus': '99%', 'q2': '0%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '25%', 'chooser_state': '100%', 'chooser_state_abstain': '67%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '22%'}
+  voicing gate < 0.3: voiced answered 93.8%, gross_all 8.6%, false answers 14.4%
+  voicing gate < 0.5: voiced answered 95.6%, gross_all 7.1%, false answers 17.1%
+  voicing gate < 0.7: voiced answered 96.8%, gross_all 6.1%, false answers 28.8%
+  voicing gate < 0.9: voiced answered 98.5%, gross_all 4.7%, false answers 55.1%
+
+[within] vocadito  (n=17955, best lens acf)
+  consensus                        5.6%
+  q2                              16.3%
+  routed                           6.0%
+  most_confident                   3.7%
+  chooser_disagreement             1.6%   gap closed +77%
+  chooser_state                    1.6%   gap closed +77%
+  chooser_unpitched                1.5%   gap closed +79%
+  chooser_unpitched_abstain        2.6%   gap closed +58%
+  best_lens                        4.2%
+  hindsight                        0.4%
+  chooser_disagreement_abstain answers 99.8%, gross when answering 1.4%; picks stft 51%, acf 22%, cepstrum 27%
+  chooser_disagreement - consensus      -4.0%  CI95 [-5.3%, -2.7%]
+  chooser_disagreement - best_lens      -2.6%  CI95 [-3.2%, -2.1%]
+  chooser_disagreement - most_confident -2.1%  CI95 [-2.8%, -1.5%]
+  chooser_state_abstain answers 99.8%, gross when answering 1.4%; picks stft 48%, acf 24%, cepstrum 28%
+  chooser_state - consensus      -4.0%  CI95 [-5.3%, -2.7%]
+  chooser_state - best_lens      -2.6%  CI95 [-3.3%, -2.1%]
+  chooser_state - most_confident -2.1%  CI95 [-2.8%, -1.4%]
+  chooser_unpitched_abstain answers 98.5%, gross when answering 1.1%; picks stft 38%, acf 62%, cepstrum 0%
+  chooser_unpitched - consensus      -4.1%  CI95 [-5.4%, -2.8%]
+  chooser_unpitched - best_lens      -2.7%  CI95 [-3.3%, -2.1%]
+  chooser_unpitched - most_confident -2.2%  CI95 [-2.9%, -1.5%]
+  false answers on unpitched frames: {'consensus': '36%', 'q2': '7%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '86%', 'chooser_state': '100%', 'chooser_state_abstain': '84%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '36%'}
+
+[within] MDB-stem-synth  (n=64335, best lens acf)
+  consensus                        7.3%
+  q2                              18.2%
+  routed                          11.2%
+  most_confident                   4.5%
+  chooser_disagreement             3.2%   gap closed +64%
+  chooser_state                    3.2%   gap closed +64%
+  chooser_unpitched                3.2%   gap closed +64%
+  chooser_unpitched_abstain        4.1%   gap closed +49%
+  best_lens                        9.9%
+  hindsight                        0.9%
+  chooser_disagreement_abstain answers 98.3%, gross when answering 2.5%; picks stft 43%, acf 11%, cepstrum 46%
+  chooser_disagreement - consensus      -4.1%  CI95 [-4.6%, -3.7%]
+  chooser_disagreement - best_lens      -6.7%  CI95 [-7.8%, -5.7%]
+  chooser_disagreement - most_confident -1.3%  CI95 [-1.7%, -0.9%]
+  chooser_state_abstain answers 98.4%, gross when answering 2.5%; picks stft 45%, acf 11%, cepstrum 44%
+  chooser_state - consensus      -4.1%  CI95 [-4.6%, -3.7%]
+  chooser_state - best_lens      -6.7%  CI95 [-7.8%, -5.7%]
+  chooser_state - most_confident -1.3%  CI95 [-1.7%, -0.9%]
+  chooser_unpitched_abstain answers 98.3%, gross when answering 2.5%; picks stft 43%, acf 11%, cepstrum 45%
+  chooser_unpitched - consensus      -4.1%  CI95 [-4.6%, -3.7%]
+  chooser_unpitched - best_lens      -6.8%  CI95 [-7.8%, -5.7%]
+  chooser_unpitched - most_confident -1.3%  CI95 [-1.7%, -0.9%]
+  false answers on unpitched frames: {'consensus': '99%', 'q2': '0%', 'chooser_disagreement': '100%', 'chooser_disagreement_abstain': '16%', 'chooser_state': '100%', 'chooser_state_abstain': '100%', 'chooser_unpitched': '100%', 'chooser_unpitched_abstain': '14%'}
+
+weights (standardised; + = more likely wrong):
+  stft     {'bias': -3.397, 'divergence': 0.762, 'overall': 0.38, 'own_conf': -0.705, 'others_conf': 0.914, 'closest_dist': 0.92, 'octave_rel': 0.323}
+  acf      {'bias': -2.895, 'divergence': 0.337, 'overall': 0.196, 'own_conf': -0.927, 'others_conf': 0.039, 'closest_dist': 0.336, 'octave_rel': -0.14}
+  cepstrum {'bias': -2.07, 'divergence': 0.829, 'overall': 0.325, 'own_conf': -0.93, 'others_conf': -0.582, 'closest_dist': 1.577, 'octave_rel': -0.244}
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp048_lens_chooser.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp048_summary.json

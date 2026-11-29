@@ -1,0 +1,23 @@
+===========================================================================
+EXPERIMENT 033 — FRAMEWORK-ASSISTED DSP IMPROVEMENT
+===========================================================================
+
+1. Generating dynamic 5.0s test sweep...
+
+2. Running Baseline vs. Framework-Assisted YIN across 215 frames...
+
+3. Evaluating tracking metrics...
+
+Segment Name                     | YIN Baseline GER   | YIN Assisted GER   | Improvement 
+------------------------------------------------------------------------------------------
+Segment 1 (Clean Harmonic)       | 0.00            % | 0.00            % | +0.00     %
+Segment 2 (Noise Collapse)       | 2.33            % | 0.00            % | +2.33     %
+Segment 3 (Vibrato Sweep)        | 0.00            % | 0.00            % | +0.00     %
+Segment 4 (Transient Distortion) | 0.00            % | 0.00            % | +0.00     %
+Segment 5 (Clean Harmonic)       | 0.00            % | 0.00            % | +0.00     %
+Overall (All 5.0s)               | 0.47            % | 0.00            % | +0.47     %
+
+4. Generating YIN performance comparison plots...
+
+Saved YIN comparison plot: /Users/user/Documents/representation-fragility-lab/results/exp033_framework_assisted_dsp.png
+===========================================================================

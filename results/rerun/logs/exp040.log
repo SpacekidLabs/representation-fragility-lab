@@ -1,0 +1,40 @@
+================================================================================
+EXPERIMENT 040 — FRAMEWORK GENERALIZATION CHALLENGE
+================================================================================
+
+1. Synthesizing 500 multi-parametric frames & computing eta-squared...
+
+State Compatibility Index (η²) Scores:
+  Pitch Tracking           : η² = 0.7656
+  Onset Detection          : η² = 0.9702
+  Spectral Denoising       : η² = 0.6746
+  Voicing Detection        : η² = 0.7540
+  Source Separation        : η² = 0.4962
+  Beat Tracking            : η² = 0.5062
+  Timbre Classification    : η² = 0.1765
+  Dynamic Compression      : η² = 0.1326
+  EQ Matching              : η² = 0.4121
+  RT60 Estimation          : η² = 0.0000
+
+2. Evaluating Baseline vs. Adaptive implementations on test signals...
+
+Framework Benefit (ΔP) Scores:
+  Pitch Tracking           : Baseline=0.7442, Adaptive=0.9186, ΔP=+0.1744
+  Onset Detection          : Baseline=0.6000, Adaptive=1.0000, ΔP=+0.4000
+  Spectral Denoising       : Baseline=0.6907, Adaptive=0.9301, ΔP=+0.2394
+  Voicing Detection        : Baseline=0.7619, Adaptive=0.9881, ΔP=+0.2262
+  Source Separation        : Baseline=1.0000, Adaptive=1.0000, ΔP=+0.0000
+  Beat Tracking            : Baseline=0.5217, Adaptive=0.5217, ΔP=+0.0000
+  Timbre Classification    : Baseline=0.3667, Adaptive=0.3000, ΔP=-0.0667
+  Dynamic Compression      : Baseline=0.9126, Adaptive=0.0436, ΔP=-0.8691
+  EQ Matching              : Baseline=0.8706, Adaptive=0.6222, ΔP=-0.2484
+  RT60 Estimation          : Baseline=0.9762, Adaptive=0.5000, ΔP=-0.4762
+
+Hypothesis Verification:
+  Pearson Correlation Coefficient (r) : 0.8629
+  Linear Regression Line              : ΔP = 1.051 * η² + -0.576
+
+Saved generalization challenge plot: /Users/user/Documents/representation-fragility-lab/results/exp040_generalization_challenge.png
+================================================================================
+FINISHED Exp 040 — Framework Generalization Challenge
+================================================================================

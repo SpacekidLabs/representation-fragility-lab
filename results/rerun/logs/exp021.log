@@ -1,0 +1,24 @@
+============================================================
+EXPERIMENT 021 — NOTE STABILIZATION
+============================================================
+Loading: /Users/user/Documents/representation-fragility-lab/Clean_vocal.wav
+Duration: 1.91s
+
+Window: 4096 samples (186 ms)
+Hop:    256 samples (11.6 ms)
+Hold:   3 frames (35 ms minimum note duration)
+
+Running UNSTABILIZED tuner (baseline — old behaviour)...
+/Users/user/Documents/representation-fragility-lab/.venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+Running STABILIZED tuner (NoteTracker fix)...
+
+Saved audio outputs.
+
+Target note changes (unstabilized): 26 over 149 frames
+Target note changes (stabilized)  : 15 over 149 frames
+Jitter reduction: 42.3%
+
+Generating diagnostic plot...
+Plot saved: /Users/user/Documents/representation-fragility-lab/results/exp021_note_stabilization.png
+============================================================

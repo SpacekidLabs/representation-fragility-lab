@@ -1,0 +1,41 @@
+
+Exp 042 — 3240 frames, gross error = >50 cents
+
+rep        err rate     assumption    state_model      self_conf     divergence disagree_model       combined
+stft           4.3%          0.581          0.883          0.879          0.987          0.987          0.996
+acf            6.9%          0.776          0.778          0.814          0.833          0.949          0.946
+cepstrum      26.7%          0.756          0.797          0.854          0.954          0.985          0.986
+
+By signal type (pooled over lenses): AUC divergence vs assumption
+  glide           err   9.9%  div 0.929  assumption 0.819
+  harmonic        err  14.5%  div 0.922  assumption 0.822
+  pulse_train     err  12.8%  div 0.976  assumption 0.507
+  vibrato         err   8.4%  div 0.953  assumption 0.787
+
+By perturbation family (pooled over lenses): AUC divergence vs assumption
+  clean           err   2.2%  div 1.000  assumption 0.775
+  clipping        err   6.0%  div 0.996  assumption 0.832
+  lowpass         err   3.3%  div 1.000  assumption 0.898
+  lowpass+noise   err  33.3%  div 0.772  assumption 0.843
+  missing_fund    err  30.0%  div 0.941  assumption 0.320
+  noise           err  22.9%  div 0.842  assumption 0.752
+  pitch_shift     err   6.4%  div 0.978  assumption 0.653
+  time_stretch    err   3.1%  div 0.995  assumption 0.741
+
+Answer quality (gross error rate when answering / abstain rate)
+  stft                   4.3%  abstain  0.0%
+  acf                    6.9%  abstain  0.0%
+  cepstrum              26.7%  abstain  0.0%
+  engine_routed          9.1%  abstain  0.0%
+  consensus              0.6%  abstain 11.2%
+  oracle_best_single     0.1%  abstain  0.0%
+
+Unpitched noise (90 frames): false 'voiced' rate
+  stft                   0.0%
+  acf                    0.0%
+  cepstrum               0.0%
+  any_single_lens        0.0%
+  consensus              0.0%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp042_disagreement_prediction.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp042_summary.json

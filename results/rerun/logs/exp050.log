@@ -1,0 +1,81 @@
+Probing synthetic
+Probing vocadito
+Probing mdb_stem_synth
+Evaluating synthetic
+Evaluating vocadito
+Evaluating mdb_stem_synth
+
+synthetic: 1069 probed of 1069 disagreement frames (3240 rows), rebuild mismatches 0
+  q2 answers 72%, gross on its answers 2.2%; on those frames: legacy 2.2%, q2 2.2%, best_lens 15.4%, oracle 0.4%, count 1.9%, lowpass_count 0.4%, prior_vote 22.2%, prior 5.4%, learned 2.3%
+  unpitched: 90 frames (cached 90, mismatch 0), 100% reach the prober, AUC 0.98
+    abstain below 6 follows: answer 98%, gross_all 4.8%, false answers 16%
+    abstain below 8 follows: answer 87%, gross_all 15.2%, false answers 2%
+    abstain below 10 follows: answer 47%, gross_all 54.0%, false answers 1%
+  whole dataset (33% disagree): legacy 6.5%, count 2.1%, lowpass_count 1.4%, learned 1.8%
+  gross error on disagreement frames: legacy 16.2%, q2 29.1%, best_lens 13.0%, oracle 0.3%, count 2.9%, lowpass_count 0.6%, prior_vote 20.4%, prior 4.1%, learned 1.8%
+  count - q2: -26.2 pts [-29.8, -23.0]
+  lowpass_count - q2: -28.5 pts [-32.2, -25.3]
+  prior - q2: -25.0 pts [-28.9, -21.3]
+  learned - q2: -27.3 pts [-31.1, -24.0]
+  prior_vote - q2: -8.7 pts [-12.6, -4.6]
+  count - legacy: -13.3 pts [-15.7, -11.2]
+  lowpass_count - legacy: -15.6 pts [-18.3, -13.4]
+  prior - legacy: -12.1 pts [-15.0, -9.6]
+  learned - legacy: -14.4 pts [-16.9, -12.4]
+  prior_vote - legacy: +4.2 pts [+1.3, +7.5]
+  count - best lens (stft): -10.1 pts [-13.8, -7.0]
+  lowpass_count - best lens (stft): -12.4 pts [-15.9, -9.4]
+  learned - best lens (stft): -11.2 pts [-14.8, -8.2]
+  cost: 18.5 extra lens reads per frame, 6.9x the base reads (1.1 ms -> +7.3 ms)
+
+vocadito: 6000 probed of 6102 disagreement frames (17955 rows), rebuild mismatches 0
+  q2 answers 63%, gross on its answers 4.0%; on those frames: legacy 3.9%, q2 4.0%, best_lens 4.5%, oracle 0.7%, count 3.9%, lowpass_count 2.1%, prior_vote 37.0%, prior 15.2%, learned 2.8%
+  unpitched: 1781 frames (cached 1781, mismatch 0), 97% reach the prober, AUC 0.93
+    abstain below 6 follows: answer 96%, gross_all 7.8%, false answers 35%
+    abstain below 8 follows: answer 86%, gross_all 16.7%, false answers 14%
+    abstain below 10 follows: answer 54%, gross_all 46.4%, false answers 2%
+  whole dataset (34% disagree): legacy 5.6%, count 2.3%, lowpass_count 2.0%, learned 1.9%
+  gross error on disagreement frames: legacy 14.5%, q2 39.9%, best_lens 11.6%, oracle 1.2%, count 5.0%, lowpass_count 3.9%, prior_vote 43.5%, prior 16.0%, learned 3.7%
+  count - q2: -34.9 pts [-38.9, -30.2]
+  lowpass_count - q2: -36.0 pts [-40.3, -31.2]
+  prior - q2: -23.9 pts [-28.3, -21.0]
+  learned - q2: -36.2 pts [-40.5, -31.0]
+  prior_vote - q2: +3.6 pts [-6.4, +12.0]
+  count - legacy: -9.5 pts [-11.9, -6.9]
+  lowpass_count - legacy: -10.6 pts [-13.2, -7.7]
+  prior - legacy: +1.5 pts [-2.2, +4.4]
+  learned - legacy: -10.8 pts [-13.4, -7.6]
+  prior_vote - legacy: +29.0 pts [+17.4, +39.0]
+  count - best lens (acf): -6.6 pts [-9.3, -4.7]
+  lowpass_count - best lens (acf): -7.7 pts [-10.2, -6.0]
+  learned - best lens (acf): -7.9 pts [-10.0, -6.4]
+  cost: 18.8 extra lens reads per frame, 7.0x the base reads (1.1 ms -> +7.7 ms)
+
+mdb_stem_synth: 6000 probed of 24668 disagreement frames (64335 rows), rebuild mismatches 0
+  q2 answers 61%, gross on its answers 5.0%; on those frames: legacy 5.0%, q2 5.0%, best_lens 6.9%, oracle 1.0%, count 4.6%, lowpass_count 2.6%, prior_vote 38.4%, prior 16.2%, learned 4.5%
+  unpitched: 292 frames (cached 292, mismatch 0), 99% reach the prober, AUC 0.98
+    abstain below 6 follows: answer 92%, gross_all 13.2%, false answers 6%
+    abstain below 8 follows: answer 78%, gross_all 25.4%, false answers 1%
+    abstain below 10 follows: answer 50%, gross_all 50.3%, false answers 0%
+  whole dataset (38% disagree): legacy 7.3%, count 3.5%, lowpass_count 2.7%, learned 2.9%
+  gross error on disagreement frames: legacy 17.6%, q2 42.5%, best_lens 24.1%, oracle 2.3%, count 7.4%, lowpass_count 5.6%, prior_vote 38.5%, prior 15.7%, learned 6.0%
+  count - q2: -35.0 pts [-37.4, -32.7]
+  lowpass_count - q2: -36.9 pts [-39.4, -34.5]
+  prior - q2: -26.8 pts [-30.8, -23.0]
+  learned - q2: -36.4 pts [-39.1, -34.0]
+  prior_vote - q2: -3.9 pts [-9.5, +1.7]
+  count - legacy: -10.1 pts [-11.5, -8.9]
+  lowpass_count - legacy: -12.0 pts [-13.4, -10.6]
+  prior - legacy: -1.9 pts [-4.9, +1.0]
+  learned - legacy: -11.6 pts [-12.9, -10.3]
+  prior_vote - legacy: +20.9 pts [+16.0, +26.0]
+  count - best lens (acf): -16.7 pts [-19.6, -14.1]
+  lowpass_count - best lens (acf): -18.5 pts [-21.7, -15.6]
+  learned - best lens (acf): -18.1 pts [-21.2, -15.3]
+  cost: 19.1 extra lens reads per frame, 7.1x the base reads (1.1 ms -> +7.8 ms)
+
+prior without one probe (real data): {"shift": {"vocadito": 0.16683333333333333, "mdb_stem_synth": 0.1665}, "noise": {"vocadito": 0.125, "mdb_stem_synth": 0.13333333333333333}, "lowpass": {"vocadito": 0.37383333333333335, "mdb_stem_synth": 0.32283333333333336}, "highpass": {"vocadito": 0.11433333333333333, "mdb_stem_synth": 0.13733333333333334}}
+prior with one probe only (real data): {"none": {"vocadito": 0.43516666666666665, "mdb_stem_synth": 0.38533333333333336}, "shift": {"vocadito": 0.0765, "mdb_stem_synth": 0.154}, "noise": {"vocadito": 0.41133333333333333, "mdb_stem_synth": 0.3393333333333333}, "lowpass": {"vocadito": 0.04633333333333333, "mdb_stem_synth": 0.0625}, "highpass": {"vocadito": 0.21066666666666667, "mdb_stem_synth": 0.205}}
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp050_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp050_probing.png

@@ -1,0 +1,35 @@
+============================================================
+RUNNING EXPERIMENT 018: META-REPRESENTATION & META-COGNITION
+============================================================
+Collecting training data across multiple signal classes...
+Collected 474 training sample frames.
+Training meta-representation layer using closed-form least-squares...
+
+Learned Meta-Layer Coefficients Matrix (W):
+---------------------------------------------------------------------------
+Feature Name          W_acf          W_cep          W_stft         
+---------------------------------------------------------------------------
+Bias                  -0.3860        0.2853         1.1007         
+ACF Conf              -1.4772        0.4201         1.0571         
+ACF Peak Ratio        2.8126         -0.1465        -2.6661        
+ACF Jitter            0.0000         -0.0000        -0.0000        
+Cep Conf              0.6829         -0.5717        -0.1111        
+Cep DC Shift (c0)     0.0575         -0.0595        0.0020         
+Cep Velocity          0.1246         -0.1400        0.0154         
+STFT Conf             -1.0890        -0.8197        1.9087         
+STFT Peak Ratio       2.5341         1.4062         -3.9403        
+STFT Velocity         -0.1974        -0.3623        0.5596         
+---------------------------------------------------------------------------
+
+Physical Analysis:
+
+Evaluating on unseen Experiment 017 test signal...
+------------------------------------------------------------
+Simulation completed! Plot saved to: /Users/user/Documents/representation-fragility-lab/results/exp018_meta_representation.png
+------------------------------------------------------------
+Mean Reactive Pitch Error: 62.83 Hz
+Mean Adaptive Pitch Error: 41.34 Hz
+Mean Meta Pitch Error: 6.81 Hz
+Segment 1 Mean Error -> Reactive: 1.15 Hz | Adaptive: 1.01 Hz | Meta: 1.55 Hz
+Segment 2 Mean Error -> Reactive: 7.63 Hz | Adaptive: 11.53 Hz | Meta: 16.05 Hz
+Segment 3 Mean Error -> Reactive: 204.17 Hz | Adaptive: 125.92 Hz | Meta: 1.43 Hz

@@ -137,6 +137,8 @@ flowchart TB
 
 Every experiment, with numbers and caveats: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
+Which of those numbers still hold on the current code: [docs/RERUN_REPORT.md](docs/RERUN_REPORT.md) (re-run of all 61 experiments, issue #38; 195 of 204 claims hold, the Exp 042 and 044 headlines above changed with the quorum default, #39).
+
 ## Quick start
 
 ```bash

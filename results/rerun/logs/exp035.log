@@ -1,0 +1,30 @@
+========================================================================
+EXPERIMENT 035 — FRAMEWORK LIMITS: WHERE DOES THE ENGINE STOP WORKING?
+========================================================================
+Case A (HPSS) SDR (Harmonic Recovery):
+  Baseline Fitzgerald: 14.25 dB
+  Framework-assisted : 12.74 dB
+  Delta              : -1.51 dB
+Case B (Compression) Dynamic Range Ratio:
+  Unprocessed        : 24.08 dB
+  Baseline Compressor: 11.41 dB
+  Framework-assisted : 7.83 dB
+  Delta              : -3.58 dB
+Case C (EQ Matching) LSD to Target:
+  Unprocessed        : 5.62 dB
+  Baseline Matching  : 1.45 dB
+  Framework-assisted : 7.35 dB
+  Delta              : +5.90 dB
+Case D (RT60 Estimation) MAE Error:
+  Schroeder Baseline : 1.244 s
+  Framework-assisted : 1.491 s
+  Delta              : +0.246 s
+Case E (Timbre Classification) Test Accuracy (Chance = 33.3%):
+  Baseline features  : 100.0%
+  Framework features : 100.0%
+  Delta              : +0.0%
+
+Saved dashboard plot to /Users/user/Documents/representation-fragility-lab/results/exp035_framework_limits.png
+========================================================================
+FINISHED Exp 035 — Framework Limits
+========================================================================

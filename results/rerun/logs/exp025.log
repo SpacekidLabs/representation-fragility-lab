@@ -1,0 +1,44 @@
+============================================================
+EXPERIMENT 025 — LEARNING THE FAILURE MANIFOLD
+============================================================
+Generating training dataset (sweeps under noise, filtering, clipping)...
+/Users/user/Documents/representation-fragility-lab/src/representations/stft.py:20: UserWarning: n_fft=2048 is too large for input signal of length=1024
+  stft_complex = librosa.stft(signal)
+Data gathered. Training matrix X: (1272, 13), Labels Y: (1272, 3)
+Training Ridge models to predict error from 12 failure descriptors...
+Training complete.
+
+Generating vibrato test signal...
+Condition               Estimator       Mean Abs Error (semitones)
+------------------------------------------------------------------
+Clean                   STFT-only                            0.891
+Clean                   ACF-only                             0.922
+Clean                   Cep-only                             3.402
+Clean                   Reactive Hybrid                         1.634
+Clean                   Manifold Learned                         0.986 ◀
+Correlation (True vs Pred Error) -> STFT: 0.47 | ACF: 0.13 | Cepstrum: 0.58
+
+Noisy (σ=0.20)          STFT-only                            0.893
+Noisy (σ=0.20)          ACF-only                             0.909
+Noisy (σ=0.20)          Cep-only                             1.810
+Noisy (σ=0.20)          Reactive Hybrid                         0.894
+Noisy (σ=0.20)          Manifold Learned                         0.895 ◀
+Correlation (True vs Pred Error) -> STFT: 0.28 | ACF: 0.10 | Cepstrum: -0.08
+
+Filtered (LP=400Hz)     STFT-only                            0.891
+Filtered (LP=400Hz)     ACF-only                             0.925
+Filtered (LP=400Hz)     Cep-only                             3.921
+Filtered (LP=400Hz)     Reactive Hybrid                         1.796
+Filtered (LP=400Hz)     Manifold Learned                         0.925 ◀
+Correlation (True vs Pred Error) -> STFT: 0.52 | ACF: 0.10 | Cepstrum: -0.15
+
+Distorted (clip=0.10)   STFT-only                            0.891
+Distorted (clip=0.10)   ACF-only                             0.924
+Distorted (clip=0.10)   Cep-only                             5.936
+Distorted (clip=0.10)   Reactive Hybrid                         0.869
+Distorted (clip=0.10)   Manifold Learned                         0.894 ◀
+Correlation (True vs Pred Error) -> STFT: 0.35 | ACF: 0.19 | Cepstrum: 0.64
+
+Generating summary and diagnostics plot...
+Saved plot: /Users/user/Documents/representation-fragility-lab/results/exp025_learning_failure_manifold.png
+============================================================

@@ -1,0 +1,23 @@
+================================================================================
+EXPERIMENT 041 — EXTERNAL VALIDATION
+================================================================================
+
+Evaluating YIN Pitch Tracking...
+Evaluating pYIN Pitch Tracking...
+Evaluating Onset Detection...
+Evaluating HPSS...
+Evaluating Wiener Filtering...
+
+Comparative Results:
+  librosa.yin                  : Baseline=0.6977, Assisted=0.7558, ΔP=+0.0581
+  librosa.pyin                 : Baseline=0.9769, Assisted=0.9907, ΔP=+0.0139
+  librosa.onset.onset_detect   : Baseline=0.4286, Assisted=0.4800, ΔP=+0.0514
+  librosa.effects.hpss         : Baseline=0.6112, Assisted=0.6218, ΔP=+0.0106
+  scipy.signal.wiener          : Baseline=0.4906, Assisted=0.5165, ΔP=+0.0259
+
+Average Performance Benefit (ΔP_avg): +0.0320
+
+Saved external validation plot: /Users/user/Documents/representation-fragility-lab/results/exp041_external_validation.png
+================================================================================
+FINISHED Exp 041 — External Validation
+================================================================================

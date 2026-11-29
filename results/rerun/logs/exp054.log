@@ -1,0 +1,203 @@
+replay check: (0, 861)
+quorum tracker check: (0, 861)
+vocadito
+mdb_stem_synth
+
+=== vocadito / clean -: 22898 hops; best single lens_acf 7.0%; contexts onset 20%, offset 17%, transition 13%, vibrato 31%, stable 20%
+  fixed_yin                            7.6%  (20%:  2.0%)
+  adaptive_yin_raw                     7.4%  (20%:  2.0%)
+  lens_stft                           13.2%  (20%: 12.1%)
+  lens_acf                             7.0%  (20%:  1.6%)
+  lens_cepstrum                       11.9%  (20%:  7.8%)
+  quorum                               8.1%  (20%:  6.8%)  Δ +1.2% [+0.0%, +2.5%]
+  tracker                             24.2%  (20%:  3.1%)  Δ +17.2% [+15.1%, +19.2%]
+  tracker_lag2_removed                 8.8%  (20%:  1.9%)  Δ +1.8% [+1.1%, +2.6%]
+  no_octave                           24.3%  (20%:  3.1%)  Δ +17.3% [+15.3%, +19.3%]
+  no_cont                             23.9%  (20%:  2.4%)  Δ +16.9% [+14.9%, +18.7%]
+  no_octave_no_cont                   23.7%  (20%:  2.2%)  Δ +16.7% [+14.7%, +18.6%]
+  no_gates                            24.2%  (20%:  3.1%)  Δ +17.2% [+15.1%, +19.2%]
+  no_median                            8.1%  (20%:  2.7%)  Δ +1.1% [+0.6%, +1.8%]
+  median3                             14.8%  (20%:  2.9%)  Δ +7.8% [+6.7%, +8.9%]
+  median5_centred                      9.3%  (20%:  2.7%)  Δ +2.3% [+1.6%, +3.1%]
+  no_hyst                             24.2%  (20%:  3.1%)  Δ +17.2% [+15.2%, +19.2%]
+  fixed_yin_input                     24.3%  (20%:  3.0%)  Δ +17.3% [+15.2%, +19.3%]
+  fix_quorum_input                    23.7%  (20%:  2.4%)  Δ +16.7% [+14.7%, +18.7%]
+  fix_no_median_no_cont                7.6%  (20%:  2.3%)  Δ +0.7% [+0.1%, +1.4%]
+  fix_no_median_no_cont_no_octave      7.4%  (20%:  2.0%)  Δ +0.4% [-0.2%, +1.2%]
+  fix_quorum_no_median_no_cont         5.7%  (20%:  1.6%)  Δ -1.2% [-1.6%, -0.9%]
+  fix_fyin_no_median_no_cont           7.8%  (20%:  2.3%)  Δ +0.8% [+0.3%, +1.5%]
+  fix_fyin_median3_centred             7.9%  (20%:  2.2%)  Δ +0.9% [+0.3%, +1.6%]
+  fix_quorum_fyin_no_median_no_cont    5.9%  (20%:  1.6%)  Δ -1.1% [-1.5%, -0.8%]
+  quorum_tracker                       5.6%  (20%:  1.4%)  Δ -1.4% [-1.8%, -1.1%]
+    vs fixed YIN tracker                            +16.6% [+14.5%, +18.7%]
+    vs fixed YIN tracker_lag2_removed               +1.2% [+0.8%, +1.6%]
+    vs fixed YIN quorum                             +0.6% [-0.6%, +1.9%]
+    vs fixed YIN fix_quorum_input                   +16.2% [+14.0%, +18.4%]
+    vs fixed YIN fix_no_median_no_cont              +0.1% [-0.1%, +0.3%]
+    vs fixed YIN fix_no_median_no_cont_no_octave    -0.1% [-0.3%, -0.0%]
+    vs fixed YIN fix_quorum_no_median_no_cont       -1.8% [-2.7%, -1.2%]
+    vs fixed YIN fix_fyin_no_median_no_cont         +0.2% [+0.0%, +0.5%]
+    vs fixed YIN fix_fyin_median3_centred           +0.3% [+0.1%, +0.6%]
+    vs fixed YIN fix_quorum_fyin_no_median_no_cont  -1.7% [-2.6%, -1.1%]
+    vs fixed YIN quorum_tracker                     -2.0% [-2.9%, -1.4%]
+  by context (fixed_yin / tracker / no_median / fix_fyin_no_median_no_cont):
+    onset        9.3%  26.3%  13.1%  11.5%
+    offset      12.1%  26.6%  11.5%  11.7%
+    transition  16.5%  65.5%  17.0%  16.4%
+    vibrato      3.4%  17.9%   3.2%   3.3%
+    stable       2.8%   3.4%   2.3%   2.4%
+  by f0 range (fixed_yin / tracker / adaptive_yin_raw):
+    low   (21%)   8.0%  28.4%   7.4%
+    mid   (78%)   7.2%  22.9%   7.2%
+    high  (1%)  23.0%  31.5%  23.0%
+  tracker's extra errors by context: onset 20%, offset 15%, transition 36%, vibrato 26%, stable 2%
+
+=== vocadito / noise 10 dB: 22898 hops; best single fixed_yin 9.1%; contexts onset 20%, offset 17%, transition 13%, vibrato 31%, stable 20%
+  fixed_yin                            9.1%  (20%:  3.0%)
+  adaptive_yin_raw                    18.0%  (20%:  3.4%)
+  lens_stft                           13.3%  (20%: 12.2%)
+  lens_acf                             9.4%  (20%:  1.7%)
+  lens_cepstrum                       29.9%  (20%: 17.4%)
+  quorum                              20.8%  (20%: 20.1%)  Δ +11.6% [+6.3%, +17.4%]
+  tracker                             22.6%  (20%:  3.2%)  Δ +13.4% [+11.3%, +15.4%]
+  tracker_lag2_removed                17.4%  (20%:  2.8%)  Δ +8.2% [+6.5%, +9.8%]
+  no_octave                           22.7%  (20%:  3.2%)  Δ +13.6% [+11.5%, +15.5%]
+  no_cont                             22.2%  (20%:  2.9%)  Δ +13.1% [+11.0%, +15.1%]
+  no_octave_no_cont                   22.2%  (20%:  3.0%)  Δ +13.1% [+11.1%, +15.1%]
+  no_gates                            22.6%  (20%:  3.2%)  Δ +13.4% [+11.3%, +15.4%]
+  no_median                           17.9%  (20%:  3.0%)  Δ +8.7% [+7.0%, +10.5%]
+  median3                             19.3%  (20%:  3.1%)  Δ +10.2% [+8.3%, +12.1%]
+  median5_centred                     17.5%  (20%:  3.0%)  Δ +8.4% [+6.7%, +10.1%]
+  no_hyst                             22.5%  (20%:  3.1%)  Δ +13.4% [+11.3%, +15.4%]
+  fixed_yin_input                     24.9%  (20%:  3.5%)  Δ +15.7% [+13.6%, +17.9%]
+  fix_quorum_input                    23.0%  (20%:  2.7%)  Δ +13.9% [+11.6%, +16.1%]
+  fix_no_median_no_cont               17.9%  (20%:  3.1%)  Δ +8.7% [+7.0%, +10.4%]
+  fix_no_median_no_cont_no_octave     18.0%  (20%:  3.4%)  Δ +8.8% [+7.2%, +10.5%]
+  fix_quorum_no_median_no_cont         9.3%  (20%:  2.7%)  Δ +0.1% [-1.7%, +2.0%]
+  fix_fyin_no_median_no_cont           9.1%  (20%:  2.9%)  Δ -0.0% [-0.3%, +0.2%]
+  fix_fyin_median3_centred             9.2%  (20%:  2.9%)  Δ +0.0% [-0.3%, +0.3%]
+  fix_quorum_fyin_no_median_no_cont    7.5%  (20%:  2.3%)  Δ -1.7% [-3.2%, -0.8%]
+  quorum_tracker                       7.3%  (20%:  2.3%)  Δ -1.8% [-3.4%, -0.9%]
+    vs fixed YIN tracker                            +13.4% [+11.3%, +15.4%]
+    vs fixed YIN tracker_lag2_removed               +8.2% [+6.5%, +9.8%]
+    vs fixed YIN quorum                             +11.6% [+6.3%, +17.4%]
+    vs fixed YIN fix_quorum_input                   +13.9% [+11.6%, +16.1%]
+    vs fixed YIN fix_no_median_no_cont              +8.7% [+7.0%, +10.4%]
+    vs fixed YIN fix_no_median_no_cont_no_octave    +8.8% [+7.2%, +10.5%]
+    vs fixed YIN fix_quorum_no_median_no_cont       +0.1% [-1.7%, +2.0%]
+    vs fixed YIN fix_fyin_no_median_no_cont         -0.0% [-0.3%, +0.2%]
+    vs fixed YIN fix_fyin_median3_centred           +0.0% [-0.3%, +0.3%]
+    vs fixed YIN fix_quorum_fyin_no_median_no_cont  -1.7% [-3.2%, -0.8%]
+    vs fixed YIN quorum_tracker                     -1.8% [-3.4%, -0.9%]
+  by context (fixed_yin / tracker / no_median / fix_fyin_no_median_no_cont):
+    onset       10.0%  18.4%  20.4%  12.4%
+    offset      17.2%  29.2%  24.5%  15.5%
+    transition  17.4%  54.6%  40.2%  17.4%
+    vibrato      4.6%  20.1%  12.9%   4.4%
+    stable       3.3%   4.3%   3.4%   2.8%
+  by f0 range (fixed_yin / tracker / adaptive_yin_raw):
+    low   (21%)   8.7%  24.6%  19.9%
+    mid   (78%)   9.2%  21.8%  17.3%
+    high  (1%)  19.4%  35.1%  32.9%
+  tracker's extra errors by context: onset 12%, offset 18%, transition 32%, vibrato 34%, stable 4%
+
+=== mdb_stem_synth / clean -: 99879 hops; best single lens_cepstrum 7.0%; contexts onset 7%, offset 6%, transition 20%, vibrato 32%, stable 36%
+  fixed_yin                           12.1%  (20%:  4.2%)
+  adaptive_yin_raw                    12.2%  (20%:  4.2%)
+  lens_stft                           15.1%  (20%: 11.8%)
+  lens_acf                            12.8%  (20%:  5.1%)
+  lens_cepstrum                        7.0%  (20%:  3.0%)
+  quorum                               9.5%  (20%:  7.7%)  Δ +2.5% [+1.8%, +3.3%]
+  tracker                             22.3%  (20%:  6.6%)  Δ +15.3% [+13.6%, +17.2%]
+  tracker_lag2_removed                14.0%  (20%:  5.2%)  Δ +7.0% [+5.7%, +8.3%]
+  no_octave                           22.3%  (20%:  6.6%)  Δ +15.4% [+13.7%, +17.2%]
+  no_cont                             22.2%  (20%:  5.8%)  Δ +15.2% [+13.5%, +17.0%]
+  no_octave_no_cont                   22.1%  (20%:  5.7%)  Δ +15.1% [+13.4%, +16.9%]
+  no_gates                            22.3%  (20%:  6.6%)  Δ +15.3% [+13.6%, +17.2%]
+  no_median                           13.8%  (20%:  5.9%)  Δ +6.9% [+5.7%, +8.2%]
+  median3                             17.4%  (20%:  6.3%)  Δ +10.5% [+9.0%, +12.0%]
+  median5_centred                     14.6%  (20%:  6.0%)  Δ +7.7% [+6.4%, +9.1%]
+  no_hyst                             22.3%  (20%:  6.7%)  Δ +15.3% [+13.6%, +17.2%]
+  fixed_yin_input                     22.2%  (20%:  6.5%)  Δ +15.3% [+13.6%, +17.2%]
+  fix_quorum_input                    21.9%  (20%:  6.2%)  Δ +14.9% [+13.3%, +16.8%]
+  fix_no_median_no_cont               13.2%  (20%:  5.3%)  Δ +6.3% [+5.1%, +7.5%]
+  fix_no_median_no_cont_no_octave     12.9%  (20%:  5.0%)  Δ +6.0% [+4.8%, +7.2%]
+  fix_quorum_no_median_no_cont         9.5%  (20%:  4.7%)  Δ +2.5% [+1.6%, +3.6%]
+  fix_fyin_no_median_no_cont          13.1%  (20%:  5.3%)  Δ +6.1% [+5.0%, +7.3%]
+  fix_fyin_median3_centred            13.0%  (20%:  5.2%)  Δ +6.0% [+5.0%, +7.2%]
+  fix_quorum_fyin_no_median_no_cont    9.6%  (20%:  4.7%)  Δ +2.6% [+1.7%, +3.6%]
+  quorum_tracker                       9.4%  (20%:  4.7%)  Δ +2.4% [+1.5%, +3.5%]
+    vs fixed YIN tracker                            +10.2% [+9.1%, +11.4%]
+    vs fixed YIN tracker_lag2_removed               +1.9% [+1.3%, +2.5%]
+    vs fixed YIN quorum                             -2.6% [-3.2%, -2.1%]
+    vs fixed YIN fix_quorum_input                   +9.8% [+8.7%, +11.0%]
+    vs fixed YIN fix_no_median_no_cont              +1.2% [+0.6%, +1.8%]
+    vs fixed YIN fix_no_median_no_cont_no_octave    +0.9% [+0.3%, +1.5%]
+    vs fixed YIN fix_quorum_no_median_no_cont       -2.6% [-3.3%, -1.8%]
+    vs fixed YIN fix_fyin_no_median_no_cont         +1.0% [+0.5%, +1.6%]
+    vs fixed YIN fix_fyin_median3_centred           +0.9% [+0.4%, +1.5%]
+    vs fixed YIN fix_quorum_fyin_no_median_no_cont  -2.5% [-3.2%, -1.7%]
+    vs fixed YIN quorum_tracker                     -2.7% [-3.5%, -1.9%]
+  by context (fixed_yin / tracker / no_median / fix_fyin_no_median_no_cont):
+    onset       23.8%  32.0%  28.7%  26.1%
+    offset      21.2%  32.7%  24.3%  22.7%
+    transition  34.5%  60.0%  37.7%  35.6%
+    vibrato      6.1%  17.3%   7.3%   6.8%
+    stable       1.4%   2.5%   2.1%   2.3%
+  by f0 range (fixed_yin / tracker / adaptive_yin_raw):
+    low   (32%)  10.7%  18.6%  10.4%
+    mid   (44%)  13.4%  24.6%  13.8%
+    high  (24%)  11.5%  22.8%  11.4%
+  tracker's extra errors by context: onset 6%, offset 6%, transition 51%, vibrato 32%, stable 5%
+
+=== mdb_stem_synth / noise 10 dB: 99879 hops; best single lens_stft 15.6%; contexts onset 7%, offset 6%, transition 20%, vibrato 32%, stable 36%
+  fixed_yin                           15.9%  (20%:  7.4%)
+  adaptive_yin_raw                    22.7%  (20%:  9.0%)
+  lens_stft                           15.6%  (20%: 12.3%)
+  lens_acf                            18.2%  (20%:  6.3%)
+  lens_cepstrum                       40.8%  (20%: 26.7%)
+  quorum                              28.0%  (20%: 27.0%)  Δ +12.4% [+10.3%, +14.7%]
+  tracker                             24.5%  (20%:  8.8%)  Δ +8.9% [+5.6%, +11.8%]
+  tracker_lag2_removed                22.3%  (20%:  8.8%)  Δ +6.7% [+3.5%, +9.6%]
+  no_octave                           24.6%  (20%:  8.8%)  Δ +9.0% [+5.6%, +11.9%]
+  no_cont                             24.4%  (20%:  8.7%)  Δ +8.8% [+5.4%, +11.7%]
+  no_octave_no_cont                   24.6%  (20%:  8.9%)  Δ +9.0% [+5.6%, +11.9%]
+  no_gates                            24.5%  (20%:  8.8%)  Δ +8.9% [+5.6%, +11.8%]
+  no_median                           22.8%  (20%:  8.6%)  Δ +7.2% [+3.9%, +10.2%]
+  median3                             23.0%  (20%:  8.7%)  Δ +7.4% [+4.2%, +10.3%]
+  median5_centred                     22.4%  (20%:  8.6%)  Δ +6.8% [+3.5%, +9.7%]
+  no_hyst                             24.6%  (20%:  8.9%)  Δ +8.9% [+5.6%, +11.9%]
+  fixed_yin_input                     24.1%  (20%:  8.1%)  Δ +8.4% [+4.7%, +11.6%]
+  fix_quorum_input                    23.7%  (20%:  7.6%)  Δ +8.1% [+4.8%, +11.1%]
+  fix_no_median_no_cont               23.1%  (20%:  9.3%)  Δ +7.5% [+4.2%, +10.6%]
+  fix_no_median_no_cont_no_octave     23.5%  (20%:  9.9%)  Δ +7.9% [+4.6%, +10.9%]
+  fix_quorum_no_median_no_cont        16.0%  (20%:  7.7%)  Δ +0.4% [-2.5%, +2.9%]
+  fix_fyin_no_median_no_cont          16.0%  (20%:  7.6%)  Δ +0.4% [-3.1%, +3.4%]
+  fix_fyin_median3_centred            15.8%  (20%:  7.5%)  Δ +0.2% [-3.3%, +3.1%]
+  fix_quorum_fyin_no_median_no_cont   14.3%  (20%:  7.1%)  Δ -1.3% [-4.6%, +1.4%]
+  quorum_tracker                      14.7%  (20%:  7.6%)  Δ -0.9% [-4.2%, +1.9%]
+    vs fixed YIN tracker                            +8.7% [+7.4%, +9.8%]
+    vs fixed YIN tracker_lag2_removed               +6.4% [+5.5%, +7.4%]
+    vs fixed YIN quorum                             +12.2% [+9.5%, +15.3%]
+    vs fixed YIN fix_quorum_input                   +7.9% [+6.6%, +9.0%]
+    vs fixed YIN fix_no_median_no_cont              +7.2% [+6.2%, +8.3%]
+    vs fixed YIN fix_no_median_no_cont_no_octave    +7.6% [+6.5%, +8.7%]
+    vs fixed YIN fix_quorum_no_median_no_cont       +0.1% [-0.6%, +0.9%]
+    vs fixed YIN fix_fyin_no_median_no_cont         +0.1% [-0.3%, +0.7%]
+    vs fixed YIN fix_fyin_median3_centred           -0.1% [-0.6%, +0.4%]
+    vs fixed YIN fix_quorum_fyin_no_median_no_cont  -1.6% [-2.1%, -1.0%]
+    vs fixed YIN quorum_tracker                     -1.2% [-1.8%, -0.6%]
+  by context (fixed_yin / tracker / no_median / fix_fyin_no_median_no_cont):
+    onset       27.5%  32.5%  35.8%  30.0%
+    offset      40.0%  41.8%  40.4%  37.7%
+    transition  35.9%  56.6%  53.2%  36.9%
+    vibrato      8.3%  20.8%  17.0%   8.1%
+    stable       5.7%   6.0%   6.1%   5.5%
+  by f0 range (fixed_yin / tracker / adaptive_yin_raw):
+    low   (32%)  12.3%  20.2%  19.1%
+    mid   (44%)  16.6%  26.3%  24.7%
+    high  (24%)  19.3%  26.9%  23.8%
+  tracker's extra errors by context: onset 4%, offset 6%, transition 41%, vibrato 38%, stable 10%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp054_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp054_tracker_on_real_data.png

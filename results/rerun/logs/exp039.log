@@ -1,0 +1,28 @@
+===========================================================================
+EXPERIMENT 039 — FRAMEWORK V1 VALIDATION
+===========================================================================
+
+[Step 0] Verifying FrameworkState V1 properties...
+✓ FrameworkState V1 properties verified successfully.
+
+[Step 1] Validating AdaptiveDenoiser...
+  Denoiser - Static:   SegSNR=8.21 dB, LSD=18.53 dB
+  Denoiser - Adaptive: SegSNR=8.58 dB, LSD=18.19 dB
+✓ AdaptiveDenoiser validation complete.
+
+[Step 2] Validating AdaptivePitchTracker...
+  Pitch Tracker - Baseline GER: 0.00%
+  Pitch Tracker - Adaptive GER: 0.78%
+✓ AdaptivePitchTracker validation complete.
+
+[Step 3] Validating AdaptiveOnsetDetector...
+  Onset Detector - Baseline F1: 0.421
+  Onset Detector - Adaptive F1: 0.471
+✓ AdaptiveOnsetDetector validation complete.
+
+[Step 4] Plotting Framework V1 Validation Dashboard...
+
+Saved Framework V1 validation dashboard plot to /Users/user/Documents/representation-fragility-lab/results/exp039_framework_v1.png
+===========================================================================
+FINISHED Exp 039 — Framework V1 Validation
+===========================================================================

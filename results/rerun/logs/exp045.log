@@ -1,0 +1,71 @@
+Audio: vocadito
+Audio: mdb_stem_synth
+Images: BSDS500
+
+=== vocadito: 17955 frames from 40 tracks ===
+  stft      gross  14.3%  AUC assumption 0.489  state 0.363  self 0.850  divergence 0.985  disagree 0.989
+  acf       gross   4.2%  AUC assumption 0.804  state 0.772  self 0.885  divergence 0.737  disagree 0.859
+  cepstrum  gross  22.5%  AUC assumption 0.768  state 0.793  self 0.837  divergence 0.933  disagree 0.980
+  stft                 gross  14.3%  abstain   0.0%  when answering  14.3%
+  acf                  gross   4.2%  abstain   0.0%  when answering   4.2%
+  cepstrum             gross  22.5%  abstain   0.0%  when answering  22.5%
+  engine_routed        gross   6.0%  abstain   0.0%  when answering   6.0%
+  consensus            gross   5.6%  abstain   3.6%  when answering   2.0%
+  oracle_best_single   gross   0.4%  abstain   0.0%  when answering   0.4%
+  family clean      gross   7.0%  AUC div 0.983  assumption 0.511
+  family clipping   gross   9.3%  AUC div 0.981  assumption 0.577
+  family noise      gross  17.3%  AUC div 0.893  assumption 0.741
+  co-failure lift: {'STFT+ACF': 1.77, 'STFT+CEP': 0.85, 'ACF+CEP': 3.04}
+  NMI: {'nmi_true_failure_vs_disagreement_patterns': 0.581, 'nmi_true_failure_vs_disagreement_clusters': 0.539, 'nmi_true_failure_vs_engine_regions': 0.086, 'nmi_true_failure_vs_state_kmeans_same_k': 0.159, 'nmi_disagreement_patterns_vs_engine_regions': 0.167, 'pattern_from_z1z2_knn_accuracy': 0.577, 'pattern_majority_baseline': 0.355}
+  significance: {'best_single_lens': 'acf', 'consensus_minus_best_lens': {'diff': 0.013756613756613759, 'ci95': [-0.0018939484616599632, 0.029951700460383056]}, 'consensus_minus_engine_routed': {'diff': -0.004399888610414925, 'ci95': [-0.014402264515078334, 0.005760442899317665]}, 'consensus_when_answering_minus_best_lens_same_frames': {'diff': -0.011096341674854071, 'ci95': [-0.02120440831464812, -0.0013795267223632556]}}
+  unpitched: {'n_frames': 1781, 'stft': {'false_voiced_rate': 0.11791128579449747}, 'acf': {'false_voiced_rate': 0.2549129702414374}, 'cepstrum': {'false_voiced_rate': 0.120157215047726}, 'any_single_lens': {'false_voiced_rate': 0.3627175743964065}, 'consensus': {'false_voiced_rate': 0.3627175743964065}, 'mean_overall_disagreement': 0.4701399231972617}
+
+=== mdb_stem_synth: 64335 frames from 227 tracks ===
+  stft      gross  13.3%  AUC assumption 0.550  state 0.654  self 0.861  divergence 0.969  disagree 0.987
+  acf       gross   9.9%  AUC assumption 0.805  state 0.820  self 0.865  divergence 0.770  disagree 0.903
+  cepstrum  gross  26.2%  AUC assumption 0.786  state 0.861  self 0.859  divergence 0.938  disagree 0.981
+  stft                 gross  13.3%  abstain   0.0%  when answering  13.3%
+  acf                  gross   9.9%  abstain   0.0%  when answering   9.9%
+  cepstrum             gross  26.2%  abstain   0.0%  when answering  26.2%
+  engine_routed        gross  11.2%  abstain   0.0%  when answering  11.2%
+  consensus            gross   7.3%  abstain   5.1%  when answering   2.3%
+  oracle_best_single   gross   0.9%  abstain   0.0%  when answering   0.9%
+  family clean      gross   5.2%  AUC div 0.985  assumption 0.423
+  family clipping   gross   8.6%  AUC div 0.979  assumption 0.545
+  family noise      gross  22.8%  AUC div 0.854  assumption 0.742
+  co-failure lift: {'STFT+ACF': 1.5, 'STFT+CEP': 0.72, 'ACF+CEP': 2.61}
+  NMI: {'nmi_true_failure_vs_disagreement_patterns': 0.535, 'nmi_true_failure_vs_disagreement_clusters': 0.527, 'nmi_true_failure_vs_engine_regions': 0.12, 'nmi_true_failure_vs_state_kmeans_same_k': 0.148, 'nmi_disagreement_patterns_vs_engine_regions': 0.235, 'pattern_from_z1z2_knn_accuracy': 0.636, 'pattern_majority_baseline': 0.422}
+  significance: {'best_single_lens': 'acf', 'consensus_minus_best_lens': {'diff': -0.026144400404134613, 'ci95': [-0.03774383713236236, -0.014962492765139918]}, 'consensus_minus_engine_routed': {'diff': -0.03864148597186602, 'ci95': [-0.049430610238860924, -0.028306475659295297]}, 'consensus_when_answering_minus_best_lens_same_frames': {'diff': -0.05590418298297642, 'ci95': [-0.06659627238677088, -0.04540141539269732]}}
+  unpitched: {'n_frames': 292, 'stft': {'false_voiced_rate': 0.0}, 'acf': {'false_voiced_rate': 0.15753424657534246}, 'cepstrum': {'false_voiced_rate': 0.9691780821917808}, 'any_single_lens': {'false_voiced_rate': 0.9897260273972602}, 'consensus': {'false_voiced_rate': 0.9897260273972602}, 'mean_overall_disagreement': 0.7328726048977623}
+
+Tracker (vocadito):
+  clean -    n= 22898  fixed YIN {'ger_20pct': 0.02030745043235217, 'ger_50c': 0.0755524499956328, 'no_estimate': 0.0}  adaptive {'ger_20pct': 0.03070137129880339, 'ger_50c': 0.2418551838588523, 'no_estimate': 8.734387282732117e-05}  adaptive, lag-compensated {'ger_20pct': 0.018568682278923453, 'ger_50c': 0.0872509612023768, 'no_estimate': 0.0}
+  noise 10 dB n= 22898  fixed YIN {'ger_20pct': 0.029871604506943837, 'ger_50c': 0.09149270678661892, 'no_estimate': 0.0}  adaptive {'ger_20pct': 0.03153113809066294, 'ger_50c': 0.22565289544938422, 'no_estimate': 0.0}  adaptive, lag-compensated {'ger_20pct': 0.027569031807060468, 'ger_50c': 0.17314750087382033, 'no_estimate': 0.0}
+
+Tracker (mdb_stem_synth):
+  clean -    n= 99879  fixed YIN {'ger_20pct': 0.042311196547822866, 'ger_50c': 0.12068603009641667, 'no_estimate': 0.0}  adaptive {'ger_20pct': 0.06596982348641857, 'ger_50c': 0.22292974499143964, 'no_estimate': 0.007579170796663964}  adaptive, lag-compensated {'ger_20pct': 0.049955862290345876, 'ger_50c': 0.13799053045501966, 'no_estimate': 0.007633817510633176}
+  noise 10 dB n= 99879  fixed YIN {'ger_20pct': 0.07427987865317033, 'ger_50c': 0.15873206579961754, 'no_estimate': 0.0}  adaptive {'ger_20pct': 0.08776619709848917, 'ger_50c': 0.245306821253717, 'no_estimate': 0.006788213738623735}  adaptive, lag-compensated {'ger_20pct': 0.08672056817269883, 'ger_50c': 0.2215211459754434, 'no_estimate': 0.006961720568172699}
+
+=== BSDS500: 514 patches from 164 images, 3084 analysed rows ===
+  tensor  gross  36.5%  self 0.751  divergence 0.812  disagree 0.918
+  hog     gross  33.2%  self 0.730  divergence 0.660  disagree 0.908
+  fft     gross  25.6%  self 0.511  divergence 0.827  disagree 0.898
+  gabor   gross  19.4%  self 0.668  divergence 0.811  disagree 0.868
+  radon   gross  18.1%  self 0.823  divergence 0.698  disagree 0.887
+  tensor               gross  36.5%  abstain   0.0%
+  hog                  gross  33.2%  abstain   0.0%
+  fft                  gross  25.6%  abstain   0.0%
+  gabor                gross  19.4%  abstain   0.0%
+  radon                gross  18.1%  abstain   0.0%
+  most_confident       gross  22.5%  abstain   0.0%
+  consensus            gross  24.4%  abstain   6.0%
+  learned_pick         gross  16.4%  abstain   0.0%
+  learned_consensus    gross  16.8%  abstain   0.0%
+  oracle_best_single   gross   6.4%  abstain   0.0%
+  atlas: {'tensor': {'clean 0': 0.32, 'noise 0.1': 0.32, 'noise 0.3': 0.47, 'blur 2.5': 0.22, 'jpeg 20': 0.32, 'occlusion 0.25': 0.54}, 'hog': {'clean 0': 0.2, 'noise 0.1': 0.29, 'noise 0.3': 0.56, 'blur 2.5': 0.18, 'jpeg 20': 0.23, 'occlusion 0.25': 0.52}, 'fft': {'clean 0': 0.15, 'noise 0.1': 0.15, 'noise 0.3': 0.2, 'blur 2.5': 0.16, 'jpeg 20': 0.14, 'occlusion 0.25': 0.74}, 'gabor': {'clean 0': 0.09, 'noise 0.1': 0.09, 'noise 0.3': 0.19, 'blur 2.5': 0.1, 'jpeg 20': 0.09, 'occlusion 0.25': 0.61}, 'radon': {'clean 0': 0.1, 'noise 0.1': 0.1, 'noise 0.3': 0.11, 'blur 2.5': 0.12, 'jpeg 20': 0.1, 'occlusion 0.25': 0.56}}
+  lift: {'tensor+hog': 1.9, 'tensor+fft': 1.67, 'tensor+gabor': 2.0, 'tensor+radon': 1.87, 'hog+fft': 1.78, 'hog+gabor': 2.17, 'hog+radon': 1.87, 'fft+gabor': 3.02, 'fft+radon': 3.01, 'gabor+radon': 3.0}
+  significance: {'best_single_lens': 'radon', 'learned_pick_minus_best_lens': {'diff': -0.016536964980544744, 'ci95': [-0.0354864563604798, 0.0010230285487403431]}, 'consensus_minus_best_lens': {'diff': 0.062905317769131, 'ci95': [0.043346814874600896, 0.08122749523909666]}}
+  lift within condition: {'tensor+hog': 1.69, 'tensor+fft': 1.41, 'tensor+gabor': 1.62, 'tensor+radon': 1.57, 'hog+fft': 1.44, 'hog+gabor': 1.65, 'hog+radon': 1.51, 'fft+gabor': 1.67, 'fft+radon': 1.69, 'gabor+radon': 1.59}
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp045_real_data.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp045_summary.json

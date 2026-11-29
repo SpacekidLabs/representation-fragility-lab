@@ -1,0 +1,11 @@
+============================================================
+RUNNING EXPERIMENT 016: FAILURE FORECASTING
+============================================================
+Generating Harmonic Stack (440 Hz)...
+Processing 122 frames...
+------------------------------------------------------------
+Simulation completed! Plot saved to: /Users/user/Documents/representation-fragility-lab/results/exp016_failure_forecasting.png
+------------------------------------------------------------
+SUCCESS: Failure Forecast Alert triggered at Frame 36 (t=0.929s)
+Actual c_0 threshold crossing at Frame 38 (t=0.975s)
+Alert was raised 2 frames (46.4 ms) BEFORE actual threshold crossing!

@@ -1,0 +1,99 @@
+Sequences: synthetic
+Sequences: vocadito
+Sequences: mdb_stem_synth
+Evaluating cv_synthetic
+Evaluating cv_vocadito
+Evaluating cv_mdb_stem_synth
+Evaluating transfer_to_vocadito
+Evaluating transfer_to_mdb_stem_synth
+synthetic: {'n_sequences': 168, 'n_hops': 14280, 'n_tracks': 42, 'voiced_targets': 14280, 'lens_error_rate': {'stft': 0.08046218487394959, 'acf': 0.06995798319327731, 'cepstrum': 0.19019607843137254}, 'n_onsets': {'stft': 46, 'acf': 120, 'cepstrum': 127}}
+vocadito: {'n_sequences': 160, 'n_hops': 70148, 'n_tracks': 40, 'voiced_targets': 28676, 'lens_error_rate': {'stft': 0.2361207978797601, 'acf': 0.0694308829683359, 'cepstrum': 0.18492816292369926}, 'n_onsets': {'stft': 210, 'acf': 235, 'cepstrum': 458}}
+mdb_stem_synth: {'n_sequences': 920, 'n_hops': 389404, 'n_tracks': 230, 'voiced_targets': 157524, 'lens_error_rate': {'stft': 0.20852695462278764, 'acf': 0.08888169421802392, 'cepstrum': 0.16895838094512583}, 'n_onsets': {'stft': 1318, 'acf': 1317, 'cepstrum': 1515}}
+
+cv_synthetic
+  stft      k=0: AUC 0.951 -> 0.961 (+0.010 [+0.002, +0.023]); before failure nan -> nan; onsets caught 87% -> 93% (n=46, base 8%)
+  stft      k=1: AUC 0.900 -> 0.935 (+0.035 [+0.022, +0.054]); before failure 0.465 -> 0.717; onsets caught 4% -> 22% (n=46, base 8%)
+  stft      k=2: AUC 0.874 -> 0.911 (+0.037 [+0.023, +0.055]); before failure 0.458 -> 0.646; onsets caught 7% -> 24% (n=46, base 8%)
+  stft      k=4: AUC 0.831 -> 0.875 (+0.045 [+0.020, +0.073]); before failure 0.442 -> 0.572; onsets caught 17% -> 28% (n=46, base 8%)
+  stft      k=8: AUC 0.797 -> 0.827 (+0.030 [+0.012, +0.051]); before failure 0.524 -> 0.599; onsets caught 27% -> 32% (n=41, base 8%)
+  acf       k=0: AUC 0.946 -> 0.946 (-0.000 [-0.009, +0.012]); before failure nan -> nan; onsets caught 95% -> 99% (n=120, base 7%)
+  acf       k=1: AUC 0.879 -> 0.916 (+0.037 [-0.000, +0.082]); before failure 0.965 -> 0.965; onsets caught 88% -> 87% (n=120, base 7%)
+  acf       k=2: AUC 0.848 -> 0.896 (+0.048 [-0.001, +0.099]); before failure 0.964 -> 0.966; onsets caught 84% -> 86% (n=120, base 7%)
+  acf       k=4: AUC 0.818 -> 0.851 (+0.033 [-0.003, +0.070]); before failure 0.952 -> 0.957; onsets caught 80% -> 84% (n=119, base 7%)
+  acf       k=8: AUC 0.744 -> 0.755 (+0.011 [+0.002, +0.020]); before failure 0.927 -> 0.946; onsets caught 65% -> 76% (n=110, base 7%)
+  cepstrum  k=0: AUC 0.985 -> 0.991 (+0.006 [+0.001, +0.012]); before failure nan -> nan; onsets caught 86% -> 94% (n=127, base 19%)
+  cepstrum  k=1: AUC 0.943 -> 0.971 (+0.028 [+0.016, +0.043]); before failure 0.878 -> 0.959; onsets caught 37% -> 61% (n=127, base 19%)
+  cepstrum  k=2: AUC 0.945 -> 0.971 (+0.026 [+0.015, +0.040]); before failure 0.890 -> 0.959; onsets caught 31% -> 62% (n=127, base 19%)
+  cepstrum  k=4: AUC 0.942 -> 0.968 (+0.026 [+0.014, +0.040]); before failure 0.870 -> 0.947; onsets caught 45% -> 64% (n=123, base 19%)
+  cepstrum  k=8: AUC 0.933 -> 0.961 (+0.028 [+0.016, +0.043]); before failure 0.867 -> 0.936; onsets caught 37% -> 57% (n=120, base 19%)
+
+cv_vocadito
+  stft      k=0: AUC 0.990 -> 0.992 (+0.003 [+0.001, +0.005]); before failure nan -> nan; onsets caught 85% -> 86% (n=210, base 24%)
+  stft      k=1: AUC 0.919 -> 0.942 (+0.023 [+0.016, +0.029]); before failure 0.559 -> 0.715; onsets caught 13% -> 11% (n=210, base 24%)
+  stft      k=2: AUC 0.870 -> 0.903 (+0.033 [+0.022, +0.041]); before failure 0.515 -> 0.679; onsets caught 8% -> 7% (n=210, base 24%)
+  stft      k=4: AUC 0.793 -> 0.847 (+0.054 [+0.042, +0.065]); before failure 0.501 -> 0.676; onsets caught 11% -> 10% (n=210, base 24%)
+  stft      k=8: AUC 0.743 -> 0.796 (+0.053 [+0.040, +0.062]); before failure 0.495 -> 0.605; onsets caught 16% -> 21% (n=210, base 24%)
+  acf       k=0: AUC 0.907 -> 0.927 (+0.020 [+0.012, +0.029]); before failure nan -> nan; onsets caught 71% -> 80% (n=235, base 7%)
+  acf       k=1: AUC 0.877 -> 0.885 (+0.008 [+0.002, +0.014]); before failure 0.881 -> 0.885; onsets caught 53% -> 49% (n=235, base 7%)
+  acf       k=2: AUC 0.840 -> 0.845 (+0.005 [+0.001, +0.010]); before failure 0.865 -> 0.858; onsets caught 39% -> 38% (n=235, base 7%)
+  acf       k=4: AUC 0.774 -> 0.798 (+0.024 [+0.014, +0.035]); before failure 0.827 -> 0.822; onsets caught 19% -> 33% (n=235, base 7%)
+  acf       k=8: AUC 0.733 -> 0.760 (+0.027 [+0.018, +0.035]); before failure 0.791 -> 0.792; onsets caught 21% -> 25% (n=235, base 7%)
+  cepstrum  k=0: AUC 0.981 -> 0.982 (+0.002 [+0.001, +0.003]); before failure nan -> nan; onsets caught 89% -> 88% (n=458, base 18%)
+  cepstrum  k=1: AUC 0.882 -> 0.893 (+0.010 [+0.006, +0.014]); before failure 0.819 -> 0.831; onsets caught 12% -> 13% (n=458, base 18%)
+  cepstrum  k=2: AUC 0.822 -> 0.850 (+0.028 [+0.021, +0.036]); before failure 0.801 -> 0.802; onsets caught 3% -> 7% (n=458, base 18%)
+  cepstrum  k=4: AUC 0.756 -> 0.809 (+0.053 [+0.040, +0.065]); before failure 0.791 -> 0.788; onsets caught 4% -> 11% (n=458, base 18%)
+  cepstrum  k=8: AUC 0.732 -> 0.776 (+0.044 [+0.033, +0.055]); before failure 0.752 -> 0.746; onsets caught 12% -> 19% (n=458, base 18%)
+
+cv_mdb_stem_synth
+  stft      k=0: AUC 0.991 -> 0.994 (+0.003 [+0.002, +0.004]); before failure nan -> nan; onsets caught 92% -> 95% (n=1318, base 21%)
+  stft      k=1: AUC 0.943 -> 0.960 (+0.017 [+0.014, +0.020]); before failure 0.635 -> 0.778; onsets caught 20% -> 17% (n=1318, base 21%)
+  stft      k=2: AUC 0.912 -> 0.937 (+0.025 [+0.021, +0.030]); before failure 0.604 -> 0.762; onsets caught 12% -> 14% (n=1318, base 21%)
+  stft      k=4: AUC 0.873 -> 0.903 (+0.029 [+0.025, +0.034]); before failure 0.584 -> 0.712; onsets caught 18% -> 21% (n=1318, base 21%)
+  stft      k=8: AUC 0.820 -> 0.849 (+0.029 [+0.024, +0.034]); before failure 0.551 -> 0.656; onsets caught 19% -> 19% (n=1317, base 21%)
+  acf       k=0: AUC 0.947 -> 0.954 (+0.007 [+0.004, +0.011]); before failure nan -> nan; onsets caught 76% -> 90% (n=1317, base 9%)
+  acf       k=1: AUC 0.920 -> 0.928 (+0.008 [+0.004, +0.012]); before failure 0.909 -> 0.919; onsets caught 58% -> 55% (n=1317, base 9%)
+  acf       k=2: AUC 0.894 -> 0.902 (+0.008 [+0.003, +0.014]); before failure 0.893 -> 0.901; onsets caught 51% -> 48% (n=1317, base 9%)
+  acf       k=4: AUC 0.852 -> 0.866 (+0.014 [+0.008, +0.022]); before failure 0.862 -> 0.865; onsets caught 37% -> 41% (n=1316, base 9%)
+  acf       k=8: AUC 0.807 -> 0.823 (+0.017 [+0.011, +0.024]); before failure 0.821 -> 0.827; onsets caught 29% -> 37% (n=1314, base 9%)
+  cepstrum  k=0: AUC 0.987 -> 0.989 (+0.002 [+0.001, +0.002]); before failure nan -> nan; onsets caught 95% -> 93% (n=1515, base 17%)
+  cepstrum  k=1: AUC 0.950 -> 0.957 (+0.007 [+0.006, +0.008]); before failure 0.929 -> 0.940; onsets caught 46% -> 43% (n=1515, base 17%)
+  cepstrum  k=2: AUC 0.933 -> 0.947 (+0.014 [+0.012, +0.016]); before failure 0.921 -> 0.935; onsets caught 30% -> 36% (n=1515, base 17%)
+  cepstrum  k=4: AUC 0.910 -> 0.931 (+0.021 [+0.018, +0.022]); before failure 0.911 -> 0.926; onsets caught 26% -> 37% (n=1515, base 17%)
+  cepstrum  k=8: AUC 0.888 -> 0.909 (+0.021 [+0.019, +0.024]); before failure 0.894 -> 0.912; onsets caught 28% -> 37% (n=1511, base 17%)
+
+transfer_to_vocadito
+  stft      k=0: AUC 0.991 -> 0.992 (+0.001 [-0.000, +0.003]); before failure nan -> nan; onsets caught 86% -> 85% (n=210, base 24%)
+  stft      k=1: AUC 0.930 -> 0.944 (+0.013 [+0.009, +0.018]); before failure 0.668 -> 0.741; onsets caught 14% -> 10% (n=210, base 24%)
+  stft      k=2: AUC 0.886 -> 0.906 (+0.020 [+0.014, +0.025]); before failure 0.643 -> 0.711; onsets caught 8% -> 6% (n=210, base 24%)
+  stft      k=4: AUC 0.812 -> 0.850 (+0.039 [+0.030, +0.047]); before failure 0.630 -> 0.711; onsets caught 11% -> 10% (n=210, base 24%)
+  stft      k=8: AUC 0.760 -> 0.800 (+0.040 [+0.029, +0.048]); before failure 0.590 -> 0.651; onsets caught 15% -> 21% (n=210, base 24%)
+  acf       k=0: AUC 0.924 -> 0.936 (+0.013 [+0.007, +0.019]); before failure nan -> nan; onsets caught 73% -> 80% (n=235, base 7%)
+  acf       k=1: AUC 0.893 -> 0.893 (+0.000 [-0.005, +0.006]); before failure 0.892 -> 0.893; onsets caught 51% -> 43% (n=235, base 7%)
+  acf       k=2: AUC 0.847 -> 0.846 (-0.001 [-0.007, +0.007]); before failure 0.874 -> 0.868; onsets caught 36% -> 33% (n=235, base 7%)
+  acf       k=4: AUC 0.784 -> 0.799 (+0.015 [+0.006, +0.025]); before failure 0.847 -> 0.837; onsets caught 13% -> 23% (n=235, base 7%)
+  acf       k=8: AUC 0.736 -> 0.756 (+0.019 [+0.010, +0.029]); before failure 0.809 -> 0.801; onsets caught 19% -> 22% (n=235, base 7%)
+  cepstrum  k=0: AUC 0.980 -> 0.982 (+0.001 [+0.000, +0.002]); before failure nan -> nan; onsets caught 89% -> 87% (n=458, base 18%)
+  cepstrum  k=1: AUC 0.882 -> 0.887 (+0.005 [+0.001, +0.009]); before failure 0.824 -> 0.831; onsets caught 14% -> 9% (n=458, base 18%)
+  cepstrum  k=2: AUC 0.823 -> 0.846 (+0.023 [+0.017, +0.031]); before failure 0.803 -> 0.812; onsets caught 2% -> 4% (n=458, base 18%)
+  cepstrum  k=4: AUC 0.757 -> 0.801 (+0.045 [+0.034, +0.055]); before failure 0.794 -> 0.794; onsets caught 5% -> 9% (n=458, base 18%)
+  cepstrum  k=8: AUC 0.729 -> 0.766 (+0.038 [+0.029, +0.046]); before failure 0.759 -> 0.756; onsets caught 14% -> 17% (n=458, base 18%)
+
+transfer_to_mdb_stem_synth
+  stft      k=0: AUC 0.991 -> 0.994 (+0.002 [+0.002, +0.003]); before failure nan -> nan; onsets caught 92% -> 95% (n=1318, base 21%)
+  stft      k=1: AUC 0.945 -> 0.960 (+0.015 [+0.013, +0.018]); before failure 0.647 -> 0.778; onsets caught 22% -> 17% (n=1318, base 21%)
+  stft      k=2: AUC 0.915 -> 0.937 (+0.022 [+0.018, +0.026]); before failure 0.622 -> 0.762; onsets caught 14% -> 13% (n=1318, base 21%)
+  stft      k=4: AUC 0.876 -> 0.902 (+0.026 [+0.021, +0.030]); before failure 0.596 -> 0.713; onsets caught 18% -> 20% (n=1318, base 21%)
+  stft      k=8: AUC 0.821 -> 0.848 (+0.026 [+0.022, +0.031]); before failure 0.553 -> 0.655; onsets caught 19% -> 19% (n=1317, base 21%)
+  acf       k=0: AUC 0.941 -> 0.953 (+0.012 [+0.008, +0.016]); before failure nan -> nan; onsets caught 76% -> 90% (n=1317, base 9%)
+  acf       k=1: AUC 0.917 -> 0.925 (+0.008 [+0.004, +0.012]); before failure 0.908 -> 0.915; onsets caught 58% -> 56% (n=1317, base 9%)
+  acf       k=2: AUC 0.898 -> 0.898 (+0.000 [-0.005, +0.007]); before failure 0.897 -> 0.893; onsets caught 51% -> 51% (n=1317, base 9%)
+  acf       k=4: AUC 0.856 -> 0.860 (+0.003 [-0.003, +0.011]); before failure 0.865 -> 0.852; onsets caught 33% -> 43% (n=1316, base 9%)
+  acf       k=8: AUC 0.808 -> 0.811 (+0.003 [-0.005, +0.014]); before failure 0.821 -> 0.808; onsets caught 26% -> 33% (n=1314, base 9%)
+  cepstrum  k=0: AUC 0.987 -> 0.989 (+0.002 [+0.001, +0.003]); before failure nan -> nan; onsets caught 94% -> 91% (n=1515, base 17%)
+  cepstrum  k=1: AUC 0.951 -> 0.957 (+0.006 [+0.005, +0.007]); before failure 0.929 -> 0.940; onsets caught 44% -> 35% (n=1515, base 17%)
+  cepstrum  k=2: AUC 0.934 -> 0.945 (+0.011 [+0.010, +0.013]); before failure 0.925 -> 0.933; onsets caught 26% -> 29% (n=1515, base 17%)
+  cepstrum  k=4: AUC 0.911 -> 0.929 (+0.018 [+0.016, +0.021]); before failure 0.917 -> 0.925; onsets caught 24% -> 35% (n=1515, base 17%)
+  cepstrum  k=8: AUC 0.887 -> 0.907 (+0.020 [+0.017, +0.023]); before failure 0.904 -> 0.908; onsets caught 22% -> 36% (n=1511, base 17%)
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp051_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp051_disagreement_over_time.png

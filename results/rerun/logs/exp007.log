@@ -1,0 +1,15 @@
+Running Low-Pass Filter Fragility Experiment...
+Cutoff (Hz)    STFT Sim       ACF Sim        Cepstrum Sim   
+------------------------------------------------------------
+3000           1.0000         1.0000         0.9870         
+2500           0.9996         0.9999         0.9806         
+2000           0.9937         0.9984         0.9774         
+1500           0.9621         0.9859         0.9592         
+1000           0.8694         0.9312         0.8994         
+750            0.7409         0.8080         0.8495         
+500            0.6771         0.7990         0.7336         
+400            0.6761         0.7990         0.8928         
+300            0.6716         0.7990         0.9638         
+200            0.1411         0.1413         0.9666         
+------------------------------------------------------------
+Experiment complete! Graph saved to: /Users/user/Documents/representation-fragility-lab/results/exp007_filter_fragility.png

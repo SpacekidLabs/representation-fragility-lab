@@ -1,0 +1,40 @@
+Part 1: audio
+  synthetic: 1069 disagreement frames in 7 s, reading mismatch 0
+  vocadito: 6000 disagreement frames in 25 s, reading mismatch 0
+  mdb_stem_synth: 6000 disagreement frames in 205 s, reading mismatch 0
+Part 2: images
+  synthetic / blur 1.5: 30.0% in 33 s
+  synthetic / blur 3: 24.7% in 25 s
+  synthetic / rotate 30: 28.9% in 23 s
+  synthetic / blur 1.5 + rotate 30: 29.1% in 41 s
+  synthetic / blur 1.5, 3 + rotate 30, 60: 24.3% in 72 s
+  bsds / blur 1.5: 30.2% in 64 s
+  bsds / blur 3: 30.7% in 60 s
+  bsds / rotate 30: 29.9% in 60 s
+  bsds / blur 1.5 + rotate 30: 29.3% in 101 s
+  bsds / blur 1.5, 3 + rotate 30, 60: 28.1% in 185 s
+
+=== Audio: core Prober (low-pass) vs Exp 050 'lowpass count', disagreement frames
+  synthetic: n 1069, mismatch 0, core 0.6% vs Exp 050 0.6% (diff +0.0% [+0.0%, +0.0%]), same choice 100.0%; ref legacy 16.2%, q2 29.1%, best lens 13.0%, oracle 0.3%
+    voicing AUC 0.948 (90 of 90 unpitched frames probed); min_score 0.33: answer 99.7%, gross_all 0.7%, false 65.6%, min_score 0.67: answer 98.1%, gross_all 2.3%, false 12.2%, min_score 1.00: answer 27.2%, gross_all 72.8%, false 0.0%
+  vocadito: n 6000, mismatch 0, core 3.8% vs Exp 050 3.9% (diff -0.1% [-0.2%, +0.0%]), same choice 99.9%; ref legacy 14.5%, q2 39.9%, best lens 11.6%, oracle 1.2%
+    voicing AUC 0.897 (1726 of 1781 unpitched frames probed); min_score 0.33: answer 99.6%, gross_all 4.0%, false 81.9%, min_score 0.67: answer 93.4%, gross_all 8.7%, false 22.8%, min_score 1.00: answer 44.2%, gross_all 55.9%, false 2.4%
+  mdb_stem_synth: n 6000, mismatch 0, core 5.6% vs Exp 050 5.6% (diff +0.0% [-0.1%, +0.1%]), same choice 99.9%; ref legacy 17.6%, q2 42.5%, best lens 24.1%, oracle 2.3%
+    voicing AUC 0.979 (289 of 292 unpitched frames probed); min_score 0.33: answer 98.7%, gross_all 6.2%, false 28.0%, min_score 0.67: answer 92.0%, gross_all 10.2%, false 1.0%, min_score 1.00: answer 33.9%, gross_all 66.3%, false 0.0%
+
+=== Images (probe set chosen on synthetic: blur 1.5, 3 + rotate 30, 60)
+  synthetic: 543 of 2288 patches disagree; legacy 37.6%, q2 47.1%, best lens 18.8% (radon), oracle 5.3%; reading mismatch 0
+    blur 1.5                      30.0%  vs legacy -7.6% [-11.7%, -3.3%]  vs best lens +11.2% [+6.9%, +15.8%]  unoriented AUC 0.830  (33 s)
+    blur 3                        24.7%  vs legacy -12.9% [-17.9%, -7.5%]  vs best lens +5.9% [+3.5%, +8.6%]  unoriented AUC 0.854  (25 s)
+    rotate 30                     28.9%  vs legacy -8.7% [-12.3%, -5.3%]  vs best lens +10.1% [+5.3%, +14.7%]  unoriented AUC 0.774  (23 s)
+    blur 1.5 + rotate 30          29.1%  vs legacy -8.5% [-12.5%, -4.4%]  vs best lens +10.3% [+6.1%, +14.8%]  unoriented AUC 0.854  (41 s)
+    blur 1.5, 3 + rotate 30, 60   24.3%  vs legacy -13.3% [-17.8%, -8.7%]  vs best lens +5.5% [+2.3%, +8.8%]  unoriented AUC 0.900  (72 s)
+  bsds: 1651 of 3084 patches disagree; legacy 41.1%, q2 65.4%, best lens 29.9% (radon), oracle 11.6%; reading mismatch 0
+    blur 1.5                      30.2%  vs legacy -10.9% [-13.5%, -8.4%]  vs best lens +0.4% [-3.3%, +3.9%]  unoriented AUC 0.803  (64 s)
+    blur 3                        30.7%  vs legacy -10.4% [-13.1%, -7.9%]  vs best lens +0.8% [-2.6%, +4.1%]  unoriented AUC 0.822  (60 s)
+    rotate 30                     29.9%  vs legacy -11.3% [-13.9%, -8.5%]  vs best lens +0.0% [-3.9%, +3.8%]  unoriented AUC 0.755  (60 s)
+    blur 1.5 + rotate 30          29.3%  vs legacy -11.9% [-14.7%, -9.1%]  vs best lens -0.6% [-4.4%, +3.2%]  unoriented AUC 0.820  (101 s)
+    blur 1.5, 3 + rotate 30, 60   28.1%  vs legacy -13.0% [-15.6%, -10.4%]  vs best lens -1.8% [-5.4%, +1.9%]  unoriented AUC 0.851  (185 s)
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp057_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp057_probing_in_core.png

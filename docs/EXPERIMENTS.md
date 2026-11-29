@@ -1857,6 +1857,18 @@ Exp 061:      Probes along the candidate's line through the centre see past the 
 
 ## Running the experiments
 
+Re-run every experiment and check its documented claims (issue #38; about 3 hours, most of it
+Exp 051, 057, 060 and 061). Results go to `results/rerun/`, the recorded ones are left as
+they are, and the report is [RERUN_REPORT.md](RERUN_REPORT.md). The claims checked are in
+`src/experiments/rerun_claims.py`.
+
+```bash
+.venv/bin/python -m src.experiments.rerun_all                     # run all, then compare
+.venv/bin/python -m src.experiments.rerun_all run --only 042,044  # some experiments
+.venv/bin/python -m src.experiments.rerun_all compare             # rewrite the report only
+.venv/bin/python -m src.experiments.rerun_all run --fresh         # without data/processed caches
+```
+
 ```bash
 # Run any individual experiment
 .venv/bin/python3 src/experiments/exp001_noise_fragility.py

@@ -1,0 +1,157 @@
+{
+  "n_frames": 3240,
+  "gross_cents": 50.0,
+  "per_rep": {
+    "stft": {
+      "gross_error_rate": 0.043209876543209874,
+      "auc": {
+        "assumption": 0.5810506912442396,
+        "state_model": 0.8825069124423963,
+        "self_conf": 0.8795,
+        "divergence": 0.9871013824884792,
+        "disagree_model": 0.9866935483870968,
+        "combined": 0.9964423963133641
+      },
+      "spearman_divergence_vs_log_error": 0.2914896225670623
+    },
+    "acf": {
+      "gross_error_rate": 0.06882716049382716,
+      "auc": {
+        "assumption": 0.7756896272393655,
+        "state_model": 0.7784854434735304,
+        "self_conf": 0.8140923407120487,
+        "divergence": 0.8333984848192083,
+        "disagree_model": 0.9487062103981772,
+        "combined": 0.9458509403365979
+      },
+      "spearman_divergence_vs_log_error": 0.42686956145700383
+    },
+    "cepstrum": {
+      "gross_error_rate": 0.26666666666666666,
+      "auc": {
+        "assumption": 0.7558693610487592,
+        "state_model": 0.7973421522321985,
+        "self_conf": 0.853856368468637,
+        "divergence": 0.9544441326848734,
+        "disagree_model": 0.9846960149332834,
+        "combined": 0.9857608687180447
+      },
+      "spearman_divergence_vs_log_error": 0.7858020214731783
+    }
+  },
+  "fusion": {
+    "stft": {
+      "gross_error_rate": 0.043209876543209874,
+      "abstain_rate": 0.0,
+      "gross_error_rate_when_answering": 0.043209876543209874
+    },
+    "acf": {
+      "gross_error_rate": 0.06882716049382716,
+      "abstain_rate": 0.0,
+      "gross_error_rate_when_answering": 0.06882716049382716
+    },
+    "cepstrum": {
+      "gross_error_rate": 0.26666666666666666,
+      "abstain_rate": 0.0,
+      "gross_error_rate_when_answering": 0.26666666666666666
+    },
+    "engine_routed": {
+      "gross_error_rate": 0.09074074074074075,
+      "abstain_rate": 0.0,
+      "gross_error_rate_when_answering": 0.09074074074074075
+    },
+    "consensus": {
+      "gross_error_rate": 0.11728395061728394,
+      "abstain_rate": 0.11172839506172838,
+      "gross_error_rate_when_answering": 0.006254343293954135
+    },
+    "oracle_best_single": {
+      "gross_error_rate": 0.000925925925925926,
+      "abstain_rate": 0.0,
+      "gross_error_rate_when_answering": 0.000925925925925926
+    }
+  },
+  "by_family": {
+    "clean": {
+      "gross_error_rate": 0.022222222222222223,
+      "auc_divergence": 1.0,
+      "auc_assumption": 0.7747790404040404
+    },
+    "clipping": {
+      "gross_error_rate": 0.06018518518518518,
+      "auc_divergence": 0.9958772262220538,
+      "auc_assumption": 0.8315574081091323
+    },
+    "lowpass": {
+      "gross_error_rate": 0.03333333333333333,
+      "auc_divergence": 1.0,
+      "auc_assumption": 0.8978998155243366
+    },
+    "lowpass+noise": {
+      "gross_error_rate": 0.3333333333333333,
+      "auc_divergence": 0.7717746913580247,
+      "auc_assumption": 0.8434104938271605
+    },
+    "missing_fund": {
+      "gross_error_rate": 0.3,
+      "auc_divergence": 0.9407864654778235,
+      "auc_assumption": 0.3204487556339408
+    },
+    "noise": {
+      "gross_error_rate": 0.2285185185185185,
+      "auc_divergence": 0.8420111561447887,
+      "auc_assumption": 0.7524001895408614
+    },
+    "pitch_shift": {
+      "gross_error_rate": 0.06419753086419754,
+      "auc_divergence": 0.9775281611528314,
+      "auc_assumption": 0.6534211995128881
+    },
+    "time_stretch": {
+      "gross_error_rate": 0.030555555555555555,
+      "auc_divergence": 0.9950507944777286,
+      "auc_assumption": 0.740962634945443
+    }
+  },
+  "by_signal": {
+    "glide": {
+      "gross_error_rate": 0.09876543209876543,
+      "auc_divergence": 0.928605403348554,
+      "auc_assumption": 0.8191709474885844
+    },
+    "harmonic": {
+      "gross_error_rate": 0.144718792866941,
+      "auc_divergence": 0.9221413382639663,
+      "auc_assumption": 0.8218884089587521
+    },
+    "pulse_train": {
+      "gross_error_rate": 0.12757201646090535,
+      "auc_divergence": 0.9756733110164334,
+      "auc_assumption": 0.507275182592818
+    },
+    "vibrato": {
+      "gross_error_rate": 0.08384773662551441,
+      "auc_divergence": 0.9525289094497817,
+      "auc_assumption": 0.7867056144786654
+    }
+  },
+  "unpitched_noise": {
+    "n_frames": 90,
+    "stft": {
+      "false_voiced_rate": 0.0
+    },
+    "acf": {
+      "false_voiced_rate": 0.0
+    },
+    "cepstrum": {
+      "false_voiced_rate": 0.0
+    },
+    "any_single_lens": {
+      "false_voiced_rate": 0.0
+    },
+    "consensus": {
+      "false_voiced_rate": 0.0
+    },
+    "mean_overall_disagreement": 0.35195202265081854
+  }
+}

@@ -1,0 +1,165 @@
+synthetic audio: within-dataset cross-validation (3240 rows)
+synthetic images: within-dataset cross-validation (2288 rows)
+vocadito: within-dataset cross-validation (17955 rows)
+MDB-stem-synth: within-dataset cross-validation (64335 rows)
+BSDS500: within-dataset cross-validation (3084 rows)
+vocadito: transfer from synthetic audio
+MDB-stem-synth: transfer from synthetic audio
+BSDS500: transfer from synthetic images
+
+[within] synthetic audio: n=3240  best lens stft 4.3%  hindsight 0.1%
+  method     gross_all  answer gross|ans false_ans
+  legacy          6.5%   94.4%      1.0%      0.0%
+  q2             11.7%   88.8%      0.6%      0.0%
+  rel_q2         11.7%   88.8%      0.6%      0.0%
+  family_q2      11.7%   88.8%      0.6%      0.0%
+  family_q1       6.5%   94.4%      0.9%      0.0%
+  table_q1        6.8%   94.4%      1.3%      0.0%
+  table_abstain      6.9%   94.3%      1.2%      0.0%
+  family_q2_minus_q2           -0.0%  CI95 [-0.1%, +0.0%]
+  family_q2_minus_rel_q2       +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_best_lens    +7.4%  CI95 [+5.8%, +9.1%]
+  family_q1_minus_best_lens    +2.2%  CI95 [+1.3%, +3.1%]
+  table_q1_minus_legacy        +0.3%  CI95 [-0.6%, +1.1%]
+  table_q1_minus_family_q1     +0.3%  CI95 [-0.2%, +0.9%]
+  table_q1_minus_best_lens     +2.5%  CI95 [+1.7%, +3.3%]
+  ceiling: trusted-group oracle 6.1%, all-trusted oracle 0.1%; gate loss 5.6% (100% with the best lens marked blind)
+
+[within] synthetic images: n=2288  best lens radon 4.8%  hindsight 1.4%
+  method     gross_all  answer gross|ans false_ans
+  legacy          9.8%   97.9%      7.9%     47.8%
+  q2             15.1%   90.5%      6.2%      3.3%
+  rel_q2         15.0%   90.5%      6.1%      3.3%
+  family_q2      15.8%   90.5%      7.0%      3.3%
+  family_q1       9.7%   97.9%      7.8%     47.8%
+  table_q1        6.8%   97.9%      4.8%     47.8%
+  table_abstain      8.7%   93.9%      2.8%      5.6%
+  family_q2_minus_q2           +0.7%  CI95 [+0.3%, +1.1%]
+  family_q2_minus_rel_q2       +0.7%  CI95 [+0.4%, +1.1%]
+  family_q2_minus_best_lens    +11.0%  CI95 [+8.8%, +13.2%]
+  family_q1_minus_best_lens    +4.9%  CI95 [+3.7%, +6.3%]
+  table_q1_minus_legacy        -3.1%  CI95 [-4.2%, -2.1%]
+  table_q1_minus_family_q1     -3.0%  CI95 [-4.2%, -1.9%]
+  table_q1_minus_best_lens     +2.0%  CI95 [+1.2%, +2.7%]
+  ceiling: trusted-group oracle 5.6%, all-trusted oracle 1.6%; gate loss 2.6% (98% with the best lens marked blind)
+
+[within] vocadito: n=17955  best lens acf 4.2%  hindsight 0.4%
+  method     gross_all  answer gross|ans false_ans
+  legacy          5.6%   96.4%      2.0%     36.3%
+  q2             16.3%   84.6%      1.0%      6.6%
+  rel_q2         16.3%   84.6%      1.0%      6.6%
+  family_q2      16.3%   84.6%      1.0%      6.6%
+  family_q1       5.4%   96.4%      1.8%     36.3%
+  table_q1        5.4%   96.4%      1.9%     36.3%
+  table_abstain     10.6%   90.9%      1.7%     25.5%
+  family_q2_minus_q2           -0.0%  CI95 [-0.0%, +0.0%]
+  family_q2_minus_rel_q2       -0.0%  CI95 [-0.0%, +0.0%]
+  family_q2_minus_best_lens    +12.1%  CI95 [+9.0%, +15.3%]
+  family_q1_minus_best_lens    +1.2%  CI95 [+0.2%, +2.4%]
+  table_q1_minus_legacy        -0.1%  CI95 [-0.7%, +0.5%]
+  table_q1_minus_family_q1     +0.0%  CI95 [+0.0%, +0.1%]
+  table_q1_minus_best_lens     +1.2%  CI95 [+0.2%, +2.4%]
+  ceiling: trusted-group oracle 4.3%, all-trusted oracle 0.4%; gate loss 2.7% (100% with the best lens marked blind)
+
+[within] MDB-stem-synth: n=64335  best lens acf 9.9%  hindsight 0.9%
+  method     gross_all  answer gross|ans false_ans
+  legacy          7.3%   94.9%      2.3%     99.0%
+  q2             18.2%   83.2%      1.6%      0.0%
+  rel_q2         18.2%   83.2%      1.6%      0.0%
+  family_q2      18.2%   83.2%      1.6%      0.0%
+  family_q1       7.7%   94.9%      2.7%     99.0%
+  table_q1       10.2%   94.9%      5.3%     99.0%
+  table_abstain     17.6%   84.8%      2.8%      0.0%
+  family_q2_minus_q2           +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_rel_q2       +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_best_lens    +8.2%  CI95 [+7.3%, +9.2%]
+  family_q1_minus_best_lens    -2.3%  CI95 [-3.3%, -1.3%]
+  table_q1_minus_legacy        +2.9%  CI95 [+2.3%, +3.5%]
+  table_q1_minus_family_q1     +2.5%  CI95 [+1.9%, +3.2%]
+  table_q1_minus_best_lens     +0.3%  CI95 [-0.8%, +1.4%]
+  ceiling: trusted-group oracle 5.8%, all-trusted oracle 0.9%; gate loss 2.8% (100% with the best lens marked blind)
+
+[within] BSDS500: n=3084  best lens radon 18.1%  hindsight 6.4%
+  method     gross_all  answer gross|ans false_ans
+  legacy         24.4%   94.0%     19.6%     47.8%
+  q2             42.3%   67.2%     14.1%      3.3%
+  rel_q2         41.8%   67.2%     13.4%      3.3%
+  family_q2      41.8%   67.2%     13.4%      3.3%
+  family_q1      22.8%   94.0%     17.9%     47.8%
+  table_q1       21.8%   94.0%     16.8%     47.8%
+  table_abstain     25.0%   85.0%     11.8%      5.6%
+  family_q2_minus_q2           -0.5%  CI95 [-0.9%, -0.1%]
+  family_q2_minus_rel_q2       +0.0%  CI95 [-0.1%, +0.1%]
+  family_q2_minus_best_lens    +23.7%  CI95 [+21.1%, +26.0%]
+  family_q1_minus_best_lens    +4.8%  CI95 [+2.9%, +6.5%]
+  table_q1_minus_legacy        -2.6%  CI95 [-3.5%, -1.6%]
+  table_q1_minus_family_q1     -1.0%  CI95 [-1.6%, -0.4%]
+  table_q1_minus_best_lens     +3.7%  CI95 [+2.2%, +5.2%]
+  ceiling: trusted-group oracle 19.6%, all-trusted oracle 8.0%; gate loss 6.2% (93% with the best lens marked blind)
+
+[transfer] vocadito: n=17955  best lens acf 4.2%  hindsight 0.4%
+  method     gross_all  answer gross|ans false_ans
+  legacy          5.6%   96.4%      2.0%     36.3%
+  q2             16.3%   84.6%      1.0%      6.6%
+  rel_q2         16.3%   84.6%      1.0%      6.6%
+  family_q2      16.3%   84.6%      1.0%      6.6%
+  family_q1       6.5%   96.4%      2.9%     36.3%
+  table_q1        9.8%   96.4%      6.4%     36.3%
+  table_abstain     10.2%   95.9%      6.4%     12.4%
+  family_q2_minus_q2           -0.0%  CI95 [-0.0%, +0.0%]
+  family_q2_minus_rel_q2       +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_best_lens    +12.1%  CI95 [+9.0%, +15.3%]
+  family_q1_minus_best_lens    +2.3%  CI95 [+0.3%, +4.3%]
+  table_q1_minus_legacy        +4.2%  CI95 [+2.4%, +6.1%]
+  table_q1_minus_family_q1     +3.3%  CI95 [+1.9%, +4.7%]
+  table_q1_minus_best_lens     +5.6%  CI95 [+2.3%, +9.0%]
+  ceiling: trusted-group oracle 4.3%, all-trusted oracle 0.4%; gate loss 2.7% (100% with the best lens marked blind)
+
+[transfer] MDB-stem-synth: n=64335  best lens acf 9.9%  hindsight 0.9%
+  method     gross_all  answer gross|ans false_ans
+  legacy          7.3%   94.9%      2.3%     99.0%
+  q2             18.2%   83.2%      1.6%      0.0%
+  rel_q2         18.2%   83.2%      1.6%      0.0%
+  family_q2      18.2%   83.2%      1.6%      0.0%
+  family_q1       7.8%   94.9%      2.9%     99.0%
+  table_q1        9.6%   94.9%      4.7%     99.0%
+  table_abstain     10.2%   94.2%      4.7%      0.0%
+  family_q2_minus_q2           +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_rel_q2       +0.0%  CI95 [+0.0%, +0.0%]
+  family_q2_minus_best_lens    +8.2%  CI95 [+7.3%, +9.2%]
+  family_q1_minus_best_lens    -2.1%  CI95 [-3.3%, -0.9%]
+  table_q1_minus_legacy        +2.2%  CI95 [+1.7%, +2.8%]
+  table_q1_minus_family_q1     +1.7%  CI95 [+1.3%, +2.2%]
+  table_q1_minus_best_lens     -0.4%  CI95 [-1.9%, +1.1%]
+  ceiling: trusted-group oracle 5.8%, all-trusted oracle 0.9%; gate loss 2.8% (100% with the best lens marked blind)
+
+[transfer] BSDS500: n=3084  best lens radon 18.1%  hindsight 6.4%
+  method     gross_all  answer gross|ans false_ans
+  legacy         24.4%   94.0%     19.6%     47.8%
+  q2             42.3%   67.2%     14.1%      3.3%
+  rel_q2         42.2%   67.2%     13.9%      3.3%
+  family_q2      42.0%   67.2%     13.7%      3.3%
+  family_q1      23.5%   94.0%     18.7%     47.8%
+  table_q1       21.8%   94.0%     16.8%     47.8%
+  table_abstain     26.4%   83.0%     11.3%      5.6%
+  family_q2_minus_q2           -0.3%  CI95 [-0.6%, -0.0%]
+  family_q2_minus_rel_q2       -0.2%  CI95 [-0.4%, +0.1%]
+  family_q2_minus_best_lens    +23.9%  CI95 [+21.3%, +26.3%]
+  family_q1_minus_best_lens    +5.5%  CI95 [+3.7%, +7.1%]
+  table_q1_minus_legacy        -2.6%  CI95 [-3.5%, -1.6%]
+  table_q1_minus_family_q1     -1.8%  CI95 [-2.5%, -1.0%]
+  table_q1_minus_best_lens     +3.7%  CI95 [+2.2%, +5.1%]
+  ceiling: trusted-group oracle 19.6%, all-trusted oracle 8.0%; gate loss 6.2% (93% with the best lens marked blind)
+
+failure correlation, synthetic audio: {'acf+stft': 0.032, 'cepstrum+stft': 0.0, 'acf+cepstrum': 0.178}
+
+failure correlation, synthetic images: {'hog+tensor': 0.686, 'fft+tensor': 0.347, 'gabor+tensor': 0.462, 'radon+tensor': 0.259, 'fft+hog': 0.278, 'gabor+hog': 0.375, 'hog+radon': 0.201, 'fft+gabor': 0.64, 'fft+radon': 0.672, 'gabor+radon': 0.565}
+
+failure correlation, vocadito: {'acf+stft': 0.065, 'cepstrum+stft': 0.0, 'acf+cepstrum': 0.229}
+
+failure correlation, MDB-stem-synth: {'acf+stft': 0.065, 'cepstrum+stft': 0.0, 'acf+cepstrum': 0.318}
+
+failure correlation, BSDS500: {'hog+tensor': 0.483, 'fft+tensor': 0.3, 'gabor+tensor': 0.37, 'radon+tensor': 0.31, 'fft+hog': 0.324, 'gabor+hog': 0.406, 'hog+radon': 0.286, 'fft+gabor': 0.582, 'fft+radon': 0.553, 'gabor+radon': 0.459}
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp047_family_fusion.png
+Saved /Users/user/Documents/representation-fragility-lab/results/exp047_summary.json

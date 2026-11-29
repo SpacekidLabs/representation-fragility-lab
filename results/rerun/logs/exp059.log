@@ -1,0 +1,59 @@
+BSDS500: 3 s
+synthetic: 6 s
+check (cached confidences reproduced, mismatches): {'bsds': 0, 'synthetic': 0}
+
+lens        lo white  blob max      hi  median  rule            clean trusted white → white+blob
+tensor         0.086     0.148   0.974   0.994  rule            100% → 100%
+hog            0.171     0.189   0.904   0.972  rule            100% → 100%
+fft            0.038     0.609   0.506   0.893  hi = clean median 100% → 75%
+gabor          0.505     0.591   0.997   1.000  rule            100% → 100%
+radon          0.575     0.865   0.984   0.996  rule            100% → 100%
+cnn_aug        0.284     0.779   0.803   0.989  rule            100% → 97%
+cnn_photo      0.345     0.485   0.363   0.932  hi = clean median 96% → 73%
+
+=== BSDS500 (n = 3084, null 90)
+  [white] exp055 pool: answer 69.4%, gross_all 41.0%, false 3.3% | radon lead: gross_all 26.6%, false 5.6%
+     + cnn_photo vs exp055 pool  cov  2.9%, right on unanswered 56.8%, Δgross_all  -8.9% [-10.2%, -7.7%], Δabstain -10.0%, false 3.3% → 7.8%, gross_all 32.0%  admitted False
+     + cnn_photo vs classic pool cov  3.6%, right on unanswered 56.9%, Δgross_all  -9.6% [-10.9%, -8.4%], Δabstain -10.8%, false 3.3% → 7.8%, gross_all 32.7%  admitted False
+  [photo lens recalibrated] exp055 pool: answer 69.4%, gross_all 41.0%, false 3.3% | radon lead: gross_all 26.6%, false 5.6%
+     + cnn_photo vs exp055 pool  cov  2.9%, right on unanswered 56.8%, Δgross_all  -1.4% [-2.1%, -0.8%], Δabstain  -1.1%, false 3.3% → 3.3%, gross_all 39.5%  admitted True
+     + cnn_photo vs classic pool cov  3.6%, right on unanswered 56.9%, Δgross_all  -1.6% [-2.3%, -0.9%], Δabstain  -1.5%, false 3.3% → 3.3%, gross_all 40.8%  admitted True
+  [all recalibrated] exp055 pool: answer 42.8%, gross_all 59.6%, false 0.0% | radon lead: gross_all 50.2%, false 0.0%
+     + cnn_photo vs exp055 pool  cov  2.9%, right on unanswered 60.9%, Δgross_all  -6.2% [-7.3%, -5.1%], Δabstain  -6.3%, false 0.0% → 0.0%, gross_all 53.4%  admitted True
+     + cnn_photo vs classic pool cov  3.6%, right on unanswered 61.3%, Δgross_all  -6.5% [-7.6%, -5.5%], Δabstain  -6.6%, false 0.0% → 0.0%, gross_all 53.8%  admitted True
+
+=== synthetic (n = 2288, null 90)
+  [white] exp055 pool: answer 91.3%, gross_all 14.1%, false 3.3% | radon lead: gross_all 9.8%, false 5.6%
+     + cnn_photo vs exp055 pool  cov  0.9%, right on unanswered 61.6%, Δgross_all  -3.4% [-4.5%, -2.3%], Δabstain  -3.0%, false 3.3% → 7.8%, gross_all 10.8%  admitted False
+     + cnn_photo vs classic pool cov  1.1%, right on unanswered 63.9%, Δgross_all  -4.2% [-5.3%, -3.1%], Δabstain  -3.5%, false 3.3% → 7.8%, gross_all 10.9%  admitted False
+  [photo lens recalibrated] exp055 pool: answer 91.3%, gross_all 14.1%, false 3.3% | radon lead: gross_all 9.8%, false 5.6%
+     + cnn_photo vs exp055 pool  cov  0.9%, right on unanswered 61.6%, Δgross_all  -1.2% [-1.7%, -0.7%], Δabstain  -0.7%, false 3.3% → 3.3%, gross_all 12.9%  admitted True
+     + cnn_photo vs classic pool cov  1.1%, right on unanswered 63.9%, Δgross_all  -1.5% [-2.1%, -1.0%], Δabstain  -1.0%, false 3.3% → 3.3%, gross_all 13.5%  admitted True
+  [all recalibrated] exp055 pool: answer 84.7%, gross_all 19.1%, false 0.0% | radon lead: gross_all 18.2%, false 0.0%
+     + cnn_photo vs exp055 pool  cov  0.9%, right on unanswered 54.6%, Δgross_all  -2.2% [-2.8%, -1.7%], Δabstain  -1.3%, false 0.0% → 0.0%, gross_all 17.0%  admitted True
+     + cnn_photo vs classic pool cov  1.1%, right on unanswered 56.8%, Δgross_all  -2.8% [-3.5%, -2.2%], Δabstain  -2.1%, false 0.0% → 0.0%, gross_all 17.1%  admitted True
+
+sweep of cnn_photo's raw trust threshold (BSDS500, Exp 055 pool on the old rule):
+  t 0.300: trusted on photos 81.5%, Δgross_all -10.4%, false 11.1%
+  t 0.325: trusted on photos 79.3%, Δgross_all  -9.7%, false 11.1%
+  t 0.350: trusted on photos 77.2%, Δgross_all  -9.0%, false  7.8%
+  t 0.375: trusted on photos 74.9%, Δgross_all  -8.3%, false  7.8%
+  t 0.400: trusted on photos 72.9%, Δgross_all  -7.7%, false  7.8%
+  t 0.425: trusted on photos 70.8%, Δgross_all  -7.2%, false  6.7%
+  t 0.450: trusted on photos 68.6%, Δgross_all  -6.6%, false  6.7%
+  t 0.475: trusted on photos 66.4%, Δgross_all  -6.1%, false  6.7%
+  t 0.500: trusted on photos 63.6%, Δgross_all  -5.3%, false  6.7%
+  t 0.525: trusted on photos 61.0%, Δgross_all  -4.4%, false  5.6%
+  t 0.550: trusted on photos 58.7%, Δgross_all  -3.9%, false  4.4%
+  t 0.575: trusted on photos 56.0%, Δgross_all  -3.4%, false  3.3%
+  t 0.600: trusted on photos 53.8%, Δgross_all  -2.9%, false  3.3%
+  t 0.625: trusted on photos 51.2%, Δgross_all  -2.1%, false  3.3%
+  t 0.650: trusted on photos 49.0%, Δgross_all  -1.8%, false  3.3%
+  t 0.675: trusted on photos 46.3%, Δgross_all  -1.5%, false  3.3%
+  t 0.700: trusted on photos 44.5%, Δgross_all  -1.4%, false  3.3%
+  t 0.725: trusted on photos 41.8%, Δgross_all  -1.3%, false  3.3%
+  t 0.750: trusted on photos 39.6%, Δgross_all  -1.1%, false  3.3%
+  t 0.775: trusted on photos 37.2%, Δgross_all  -1.1%, false  3.3%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp059_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp059_recalibrated_photo_lens.png

@@ -1,0 +1,56 @@
+===========================================================================
+EXPERIMENT 030 — UNIVERSAL AUDIO STATE SPACE
+===========================================================================
+
+Loading and synthesizing diverse signal categories (10 classes)...
+Loading Speech ('libri1')...
+Loading Vocals ('Clean_vocal.wav')...
+Loading Piano ('pistachio')...
+Loading Drums ('choice')...
+Synthesizing plucked guitar notes (Karplus-Strong)...
+Loading Environmental example ('robin')...
+Synthesizing Synth waves (Saw/Square)...
+Synthesizing FM waves...
+Synthesizing Granular textures...
+Generating Noise waves (White/Pink)...
+
+Signal Classes Loaded:
+ - Speech         : 200 frames
+ - Vocals         : 200 frames
+ - Piano          : 200 frames
+ - Drums          : 200 frames
+ - Guitar         : 200 frames
+ - Environmental  : 200 frames
+ - Synths         : 200 frames
+ - FM Tone        : 200 frames
+ - Granular       : 200 frames
+ - Noise          : 200 frames
+
+Extracting 10 physical descriptors across all 2,000 frames...
+
+Constructing Universal Audio State Space (PCA)...
+PCA explained variance ratios -> PC1: 37.86%, PC2: 25.36%, Total: 63.22%
+
+Running DBSCAN density verification on Audio State Space...
+DBSCAN found 4 clusters + noise.
+
+PC1 & PC2 Axis Correlation to Physical Properties:
+Physical Descriptor  | PC1 (r)  | PC2 (r) 
+--------------------------------------------
+Spectral Entropy     | 0.923    | -0.185  
+Spectral Flatness    | 0.911    | -0.247  
+ZCR                  | 0.634    | 0.316   
+Harmonic Ratio       | -0.232   | -0.626  
+Crest Factor         | 0.202    | 0.843   
+Periodicity          | -0.016   | -0.415  
+Spectral Rolloff     | 0.866    | -0.246  
+Sparsity             | -0.912   | -0.112  
+Kurtosis             | 0.071    | 0.841   
+Modulation           | -0.141   | 0.534   
+
+Projecting degradation trajectories from Exp 029 onto the Audio State Space...
+
+Generating Universal Audio State Space plots...
+
+Saved universal state space plot: /Users/user/Documents/representation-fragility-lab/results/exp030_universal_audio_state_space.png
+===========================================================================

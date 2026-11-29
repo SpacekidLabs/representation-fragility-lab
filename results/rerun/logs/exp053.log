@@ -1,0 +1,69 @@
+core changes: {'diff_since_exp051': 'src/core/__init__.py   |   9 +++\n src/core/admission.py  | 163 +++++++++++++++++++++++++++++++++++++++++++++++++\n src/core/generic.py    | 135 +++++++++++++++++++++++++++++++++++++---\n src/core/interfaces.py |  23 +++++++\n 4 files changed, 321 insertions(+), 9 deletions(-)', 'uncommitted': 'none'}
+
+=== synthetic: 1260 windows in 42 groups, 90 nulls
+  gross: fft 33.6%, acf 37.1%, wavelet 44.4%, peaks 36.5%
+  atlas: clean - | noise 10 dB | noise 0 dB | baseline 3x | mains 60 Hz | muscle 0 dB | motion 1/s | clipping 30% | lowpass 4 Hz | dropout 2x0.8 s
+    fft       23.8%  25.4%  32.5%  33.3%  24.6%  24.6%  80.2%  45.2%  19.0%  27.0%
+    acf       31.0%  34.1%  33.3%  36.5%  35.7%  34.9%  75.4%  30.2%  28.6%  31.0%
+    wavelet   33.3%  31.7%  36.5% 100.0%  33.3%  33.3%  90.5%  23.8%  26.2%  35.7%
+    peaks     18.3%  31.7%  38.9%  18.3%  29.4%  28.6%  96.0%  35.7%  42.1%  26.2%
+  by signal: fft: ecg 27%, ecg_tall_t 27%, ecg_rsa 14%, bigeminy 41%, ppg 3%, steps 90%; acf: ecg 10%, ecg_tall_t 7%, ecg_rsa 15%, bigeminy 95%, ppg 7%, steps 88%; wavelet: ecg 37%, ecg_tall_t 19%, ecg_rsa 30%, bigeminy 63%, ppg 17%, steps 100%; peaks: ecg 10%, ecg_tall_t 10%, ecg_rsa 10%, bigeminy 99%, ppg 52%, steps 39%
+  prediction AUC (self conf / divergence / disagreement model):
+    fft      0.471 / 0.598 / 0.639  (base rate 33.6%)
+    acf      0.581 / 0.658 / 0.753  (base rate 37.1%)
+    wavelet  0.297 / 0.680 / 0.778  (base rate 44.4%)
+    peaks    0.635 / 0.732 / 0.692  (base rate 36.5%)
+  legacy                   42.0% (answers 98%, wrong when answering 40.6%)
+  q2                       51.4% (answers 71%, wrong when answering 31.7%)
+  table_q1                 34.4% (answers 98%, wrong when answering 32.9%)
+  best lens fft 33.6%; hindsight 14.5%
+    legacy_minus_best_lens: +8.41% [-1.35%, +18.02%]
+    q2_minus_best_lens: +17.86% [+7.54%, +28.89%]
+    table_q1_minus_best_lens: +0.87% [-9.21%, +11.67%]
+    q2_answered_minus_best_lens_same_frames: -0.45% [-10.13%, +10.83%]
+  co-failure lift (within condition) / phi:
+    fft+acf        1.92 (2.08) / 0.50
+    fft+wavelet    1.85 (2.16) / 0.54
+    fft+peaks      1.41 (1.18) / 0.22
+    acf+wavelet    1.84 (2.14) / 0.58
+    acf+peaks      1.91 (2.06) / 0.53
+    wavelet+peaks  1.39 (1.43) / 0.27
+  failure sets: none 448 ['lowpass 4 Hz (72)', 'clean - (65)', 'noise 10 dB (56)']; fft+acf+wavelet+peaks 183 ['motion 1/s (79)', 'lowpass 4 Hz (23)', 'noise 0 dB (18)']; wavelet 111 ['baseline 3x (56)', 'dropout 2x0.8 s (13)', 'clean - (12)']; fft+acf+wavelet 107 ['mains 60 Hz (18)', 'clean - (17)', 'muscle 0 dB (17)']; peaks 102 ['noise 0 dB (15)', 'muscle 0 dB (15)', 'mains 60 Hz (15)']; acf+wavelet+peaks 71 ['baseline 3x (16)', 'noise 0 dB (8)', 'mains 60 Hz (7)']
+  nulls: lens confident {'fft': 0.022222222222222223, 'acf': 0.0, 'wavelet': 0.3333333333333333, 'peaks': 0.0}, legacy 33%, q2 2%
+
+=== mitdb: 20160 windows in 48 groups, 90 nulls
+  gross: fft 65.4%, acf 37.5%, wavelet 63.7%, peaks 13.0%
+  atlas: clean - | em 6 dB | em 0 dB | ma 6 dB | ma 0 dB | bw 6 dB | bw 0 dB
+    fft       60.4%  64.2%  76.5%  62.7%  71.0%  60.4%  62.3%
+    acf       24.5%  26.1%  50.8%  28.3%  55.7%  25.9%  51.1%
+    wavelet   45.2%  54.0%  78.3%  61.7%  81.6%  52.0%  73.2%
+    peaks     12.2%  12.6%  16.2%  12.0%  13.9%  11.9%  12.3%
+  by signal: fft: ecg 65%; acf: ecg 37%; wavelet: ecg 64%; peaks: ecg 13%
+  irregular share 40%: fft 57.9% / 76.5%; acf 22.7% / 59.3%; wavelet 55.9% / 75.3%; peaks 1.5% / 30.0%
+  prediction AUC (self conf / divergence / disagreement model):
+    fft      0.611 / 0.886 / 0.915  (base rate 65.4%)
+    acf      0.707 / 0.795 / 0.911  (base rate 37.5%)
+    wavelet  0.461 / 0.837 / 0.934  (base rate 63.7%)
+    peaks    0.888 / 0.580 / 0.904  (base rate 13.0%)
+  legacy                   37.4% (answers 80%, wrong when answering 21.3%)
+  q2                       65.2% (answers 37%, wrong when answering 6.2%)
+  table_q1                 32.3% (answers 80%, wrong when answering 14.9%)
+  table_q1_from_synthetic  32.3% (answers 80%, wrong when answering 14.9%)
+  best lens peaks 13.0%; hindsight 9.2%
+    legacy_minus_best_lens: +24.36% [+18.27%, +30.70%]
+    q2_minus_best_lens: +52.22% [+44.63%, +59.69%]
+    table_q1_minus_best_lens: +19.25% [+12.99%, +25.83%]
+    table_q1_from_synthetic_minus_best_lens: +19.26% [+13.05%, +25.90%]
+    q2_answered_minus_best_lens_same_frames: +4.68% [+3.12%, +6.76%]
+  co-failure lift (within condition) / phi:
+    fft+acf        1.24 (1.25) / 0.26
+    fft+wavelet    1.27 (1.29) / 0.49
+    fft+peaks      1.33 (1.34) / 0.18
+    acf+wavelet    1.38 (1.42) / 0.40
+    acf+peaks      2.10 (2.34) / 0.33
+    wavelet+peaks  1.36 (1.41) / 0.19
+  failure sets: fft+wavelet 4558 ['ma 6 dB (741)', 'em 6 dB (736)', 'em 0 dB (714)']; none 4099 ['clean - (912)', 'bw 6 dB (808)', 'em 6 dB (755)']; fft+acf+wavelet 4000 ['ma 0 dB (965)', 'em 0 dB (945)', 'bw 0 dB (737)']; fft 2092 ['clean - (481)', 'em 6 dB (426)', 'bw 6 dB (415)']; fft+acf+wavelet+peaks 1846 ['em 0 dB (321)', 'ma 0 dB (317)', 'bw 0 dB (262)']; wavelet 1298 ['bw 0 dB (292)', 'ma 0 dB (259)', 'ma 6 dB (253)']
+  nulls: lens confident {'fft': 0.6111111111111112, 'acf': 0.5222222222222223, 'wavelet': 1.0, 'peaks': 0.011111111111111112}, legacy 100%, q2 70%
+
+Saved /Users/user/Documents/representation-fragility-lab/results/exp053_summary.json
+Saved /Users/user/Documents/representation-fragility-lab/results/exp053_timeseries_medium.png

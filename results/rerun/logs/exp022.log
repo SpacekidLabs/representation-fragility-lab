@@ -1,0 +1,26 @@
+============================================================
+EXPERIMENT 022 — CONFIDENCE-GATED NOTE TRACKING
+============================================================
+Loaded: 1.91s  (22050 Hz)
+
+Running UNSTABILIZED (original)...
+/Users/user/Documents/representation-fragility-lab/.venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+Running SIMPLE NoteTracker (Exp 021)...
+Running CONFIDENCE-GATED NoteTracker (Exp 022)...
+
+Saved: real_clean_conf_gated.wav
+
+                                  Unstab    Simple  Conf-Gated
+Target note changes                   26        15          27
+Active correction frames             149       149         116
+Total frames                         149       149         149
+
+Conf-Gated state breakdown:
+  UNDECIDED :   19 frames (12.8%)
+  TRACKING  :   14 frames (9.4%)
+  LOCKED    :  116 frames (77.9%)
+
+Generating plot...
+Plot saved: /Users/user/Documents/representation-fragility-lab/results/exp022_confidence_gated.png
+============================================================

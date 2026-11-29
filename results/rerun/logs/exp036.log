@@ -1,0 +1,21 @@
+========================================================================
+EXPERIMENT 036 — STATE-SPACE THEORY VALIDATION: MEASURING η²
+========================================================================
+Synthesizing validation dataset of 500 audio frames...
+
+Computing η² for all 10 tasks...
+Task: Pitch Tracking          η² = 0.766
+Task: Voicing Detection       η² = 0.754
+Task: Onset Detection         η² = 0.970
+Task: Spectral Denoising      η² = 0.675
+Task: Source Separation       η² = 0.496
+Task: Dynamic Compression     η² = 0.133
+Task: EQ Matching             η² = 0.412
+Task: RT60 Estimation         η² = 0.000
+Task: Beat Tracking           η² = 0.506
+Task: Speaker/Timbre ID       η² = 0.176
+
+Saved dashboard plot to /Users/user/Documents/representation-fragility-lab/results/exp036_theory_validation.png
+========================================================================
+FINISHED Exp 036 — Theory Validation
+========================================================================

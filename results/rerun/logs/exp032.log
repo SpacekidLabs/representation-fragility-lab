@@ -1,0 +1,59 @@
+===========================================================================
+EXPERIMENT 032 — FRAMEWORK API VERIFICATION
+===========================================================================
+
+1. Initializing RepresentationIntelligenceEngine...
+Engine loaded successfully.
+
+2. Loading vocal test audio and extracting frame sequence...
+
+3. Building dynamic test sequence (Clean -> Noisy -> Lowpass -> Clipped)...
+
+4. Streaming frame blocks through framework.analyze()...
+Frame | True Condition                      | Predicted Region       | Coords           | Primary Rep | Window Size
+--------------------------------------------------------------------------------------------------------------------
+0     | Clean (Periodic Harmonic)           | smooth_lowpass         | (1.06, -0.77)    | wavelet     | 2048       
+1     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.70, -0.70)    | wavelet     | 2048       
+2     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.64, -1.08)    | wavelet     | 2048       
+3     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.77, -1.29)    | wavelet     | 2048       
+4     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.66, -1.55)    | wavelet     | 2048       
+5     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.87, -1.53)    | wavelet     | 2048       
+6     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.35, -1.12)    | wavelet     | 2048       
+7     | Clean (Periodic Harmonic)           | smooth_lowpass         | (0.19, -1.17)    | wavelet     | 2048       
+8     | Clean (Periodic Harmonic)           | periodic_harmonic      | (-0.56, -1.23)   | wavelet     | 2048       
+9     | Clean (Periodic Harmonic)           | smooth_lowpass         | (-0.41, -1.50)   | wavelet     | 2048       
+10    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.63, -0.91)    | wavelet     | 4096       
+11    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.75, -0.84)    | cqt         | 4096       
+12    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.77, -0.70)    | cqt         | 4096       
+13    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.70, -0.86)    | cqt         | 4096       
+14    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.68, -1.01)    | cqt         | 4096       
+15    | Additive Noise (Noise Collapse)     | noise_collapse         | (4.80, -0.49)    | cqt         | 4096       
+16    | Additive Noise (Noise Collapse)     | noise_collapse         | (5.12, -0.58)    | cqt         | 4096       
+17    | Additive Noise (Noise Collapse)     | noise_collapse         | (5.21, 0.01)     | cqt         | 4096       
+18    | Additive Noise (Noise Collapse)     | noise_collapse         | (5.05, -0.64)    | cqt         | 4096       
+19    | Additive Noise (Noise Collapse)     | noise_collapse         | (5.18, -0.51)    | cqt         | 4096       
+20    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (3.01, 12.21)    | wavelet     | 4096       
+21    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (5.46, 25.56)    | wavelet     | 4096       
+22    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (2.31, 5.52)     | wavelet     | 4096       
+23    | Lowpass Filtered (Smooth Lowpass)   | periodic_harmonic      | (-0.95, -0.37)   | wavelet     | 2048       
+24    | Lowpass Filtered (Smooth Lowpass)   | periodic_harmonic      | (-1.88, -0.29)   | cqt         | 2048       
+25    | Lowpass Filtered (Smooth Lowpass)   | transient_overloaded   | (0.86, 2.07)     | wavelet     | 1024       
+26    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (1.55, 2.21)     | wavelet     | 4096       
+27    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (5.77, 27.08)    | wavelet     | 4096       
+28    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (5.03, 20.01)    | wavelet     | 4096       
+29    | Lowpass Filtered (Smooth Lowpass)   | noise_collapse         | (3.36, 10.08)    | wavelet     | 4096       
+30    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (2.67, -3.17)    | wavelet     | 4096       
+31    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (2.88, -3.18)    | wavelet     | 4096       
+32    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (2.79, -3.14)    | wavelet     | 4096       
+33    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (2.69, -3.18)    | wavelet     | 4096       
+34    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.00, -3.04)    | wavelet     | 4096       
+35    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.27, -2.75)    | wavelet     | 4096       
+36    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.50, -2.62)    | wavelet     | 4096       
+37    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.65, -2.53)    | wavelet     | 4096       
+38    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.43, -2.63)    | wavelet     | 4096       
+39    | Hard Clipped (Transient / Overloaded) | noise_collapse         | (3.26, -2.86)    | wavelet     | 4096       
+
+5. Plotting state space trajectory...
+
+Saved Framework API verification plot: /Users/user/Documents/representation-fragility-lab/results/exp032_framework_api.png
+===========================================================================

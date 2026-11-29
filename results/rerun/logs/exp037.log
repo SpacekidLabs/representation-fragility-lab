@@ -1,0 +1,23 @@
+========================================================================
+EXPERIMENT 037 — REAL PLUGIN INTEGRATION: STATE-SPACE DENOISER
+========================================================================
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp037_vocal_noisy.wav
+Processing with Static Denoiser...
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp037_vocal_static.wav
+Processing with State-Space Adaptive Denoiser...
+  Saved: /Users/user/Documents/representation-fragility-lab/results/exp037_vocal_adaptive.wav
+
+----------------------------------------
+METRICS PERFORMANCE:
+  Noisy Input        : SegSNR =  1.50 dB, LSD = 30.60 dB
+  Static Baseline    : SegSNR =  8.21 dB, LSD = 18.53 dB
+  State-Space Adapt. : SegSNR =  8.58 dB, LSD = 18.19 dB
+  Delta LSD          : -0.34 dB (lower is better)
+  Delta SegSNR       : +0.38 dB (higher is better)
+----------------------------------------
+
+
+Saved dashboard plot to /Users/user/Documents/representation-fragility-lab/results/exp037_plugin_integration.png
+========================================================================
+FINISHED Exp 037 — Plugin Integration
+========================================================================

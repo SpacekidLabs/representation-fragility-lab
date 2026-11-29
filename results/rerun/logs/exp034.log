@@ -1,0 +1,36 @@
+========================================================================
+EXPERIMENT 034 — FRAMEWORK VALIDATION: FIVE DSP TASKS, ONE ENGINE
+========================================================================
+
+── CASE 1  Pitch Tracking (Reference — Exp 033) ──────────────────────
+  Noise-collapse GER:  Baseline=2.33%  Assisted=0.00%  Δ=+2.33%
+
+── CASE 2  Onset Detection ────────────────────────────────────────────
+  Clean               baseline=0.250  assisted=0.316  Δ=+0.066
+  Noisy σ=0.30        baseline=0.270  assisted=0.368  Δ=+0.098
+  LP 400 Hz           baseline=0.143  assisted=0.286  Δ=+0.143
+  Clip 0.08           baseline=0.174  assisted=0.296  Δ=+0.122
+
+── CASE 3  Voicing Detection ──────────────────────────────────────────
+  ZCR Baseline : acc=0.921  F1=0.943
+  Framework    : acc=0.963  F1=0.972  Δacc=+0.042
+
+── CASE 4  Transient Detection ────────────────────────────────────────
+  HFC Baseline : F1=0.439  (26 detected, 15 GT)
+  Framework    : F1=0.462  (18 detected)
+  Δ = +0.023
+
+── CASE 5  Spectral Denoising ─────────────────────────────────────────
+  σ=0.05  noisy=20.8 dB  baseline=30.7 dB  assisted=28.5 dB  Δ=-2.2 dB
+  σ=0.10  noisy=14.9 dB  baseline=25.0 dB  assisted=23.6 dB  Δ=-1.4 dB
+  σ=0.20  noisy=8.8 dB  baseline=19.3 dB  assisted=19.2 dB  Δ=-0.1 dB
+  σ=0.30  noisy=5.3 dB  baseline=16.2 dB  assisted=16.5 dB  Δ=+0.2 dB
+  σ=0.45  noisy=1.7 dB  baseline=12.5 dB  assisted=12.9 dB  Δ=+0.4 dB
+  σ=0.60  noisy=-0.7 dB  baseline=10.6 dB  assisted=10.8 dB  Δ=+0.2 dB
+
+========================================================================
+RESULT: 4/5 tasks improved  (zero retraining — same engine)
+========================================================================
+
+Saved: /Users/user/Documents/representation-fragility-lab/results/exp034_framework_validation.png
+========================================================================

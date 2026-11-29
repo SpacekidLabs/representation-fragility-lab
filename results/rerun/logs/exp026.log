@@ -1,0 +1,46 @@
+============================================================
+EXPERIMENT 026 — CROSS-TASK TRANSFER OF FAILURE MANIFOLD
+============================================================
+Training failure models on pitch tracking data (Exp 025 sweeps)...
+/Users/user/Documents/representation-fragility-lab/src/representations/stft.py:20: UserWarning: n_fft=2048 is too large for input signal of length=1024
+  stft_complex = librosa.stft(signal)
+Pitch failure models trained.
+
+Training task-specific onset meta-layer baseline (Exp 024 sequences)...
+Onset baseline meta-layer trained.
+
+Synthesising onset test sequence...
+Test sequence: 8 notes, 2.47s total
+Condition               Detector         P       R      F1
+--------------------------------------------------------
+Clean                   STFT         1.000   1.000   1.000
+Clean                   ACF          1.000   0.875   0.933
+Clean                   Cepstrum     0.800   1.000   0.889
+Clean                   Reactive     1.000   1.000   1.000
+Clean                   Meta         0.889   1.000   0.941 ◀
+Clean                   Cross        1.000   1.000   1.000 ★
+
+Noisy (σ=0.15)          STFT         1.000   1.000   1.000
+Noisy (σ=0.15)          ACF          0.000   0.000   0.000
+Noisy (σ=0.15)          Cepstrum     0.222   0.500   0.308
+Noisy (σ=0.15)          Reactive     0.000   0.000   0.000
+Noisy (σ=0.15)          Meta         0.125   0.125   0.125 ◀
+Noisy (σ=0.15)          Cross        0.000   0.000   0.000 ★
+
+Filtered (LP=400Hz)     STFT         1.000   0.625   0.769
+Filtered (LP=400Hz)     ACF          1.000   0.875   0.933
+Filtered (LP=400Hz)     Cepstrum     0.500   0.750   0.600
+Filtered (LP=400Hz)     Reactive     0.778   0.875   0.824
+Filtered (LP=400Hz)     Meta         0.800   1.000   0.889 ◀
+Filtered (LP=400Hz)     Cross        1.000   1.000   1.000 ★
+
+Distorted (clip=0.08)   STFT         1.000   1.000   1.000
+Distorted (clip=0.08)   ACF          1.000   0.875   0.933
+Distorted (clip=0.08)   Cepstrum     0.471   1.000   0.640
+Distorted (clip=0.08)   Reactive     1.000   1.000   1.000
+Distorted (clip=0.08)   Meta         1.000   1.000   1.000 ◀
+Distorted (clip=0.08)   Cross        0.875   0.875   0.875 ★
+
+Generating transferability plots...
+Saved plot: /Users/user/Documents/representation-fragility-lab/results/exp026_cross_task_transfer.png
+============================================================

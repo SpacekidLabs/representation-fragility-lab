@@ -1,0 +1,32 @@
+============================================================
+EXPERIMENT 023 — RETUNE DYNAMICS ATLAS
+============================================================
+Loaded: 1.91s
+
+  Retune    0 ms  (alpha=1.0000) ...
+/Users/user/Documents/representation-fragility-lab/.venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+  Retune   15 ms  (alpha=0.5388) ...
+  Retune   30 ms  (alpha=0.3209) ...
+  Retune   60 ms  (alpha=0.1759) ...
+  Retune  120 ms  (alpha=0.0922) ...
+  Retune  250 ms  (alpha=0.0454) ...
+  Retune  500 ms  (alpha=0.0230) ...
+
+Generating diagnostic plot...
+Plot saved: /Users/user/Documents/representation-fragility-lab/results/exp023_retune_atlas.png
+Listen test: /Users/user/Documents/representation-fragility-lab/listen_test/exp023.html
+
+============================================================
+RETUNE DYNAMICS ATLAS COMPLETE
+============================================================
+
+  Speed (ms)     alpha  Character
+           0    1.0000  instant snap
+          15    0.5388  hard pop
+          30    0.3209  modern pop
+          60    0.1759  balanced
+         120    0.0922  natural
+         250    0.0454  transparent
+         500    0.0230  barely audible
+

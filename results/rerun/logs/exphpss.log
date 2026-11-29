@@ -1,0 +1,5 @@
+signal           fitz15  acf_gate    lib31   region  fixed81   regions used by 'region'
+A (Exp 035)       14.25     12.74     7.29     7.46     0.14   periodic_harmonic 70%, smooth_lowpass 25%, transition_zone 3%, transient_overloaded 2%
+               acf_gate − fitz15 = -1.51 dB,  region − lib31 = +0.18 dB,  region − fixed81 = +7.33 dB
+B (Exp 041)       16.96     14.84    16.53    16.82    16.82   noise_collapse 98%, transient_overloaded 1%, transition_zone 1%
+               acf_gate − fitz15 = -2.12 dB,  region − lib31 = +0.29 dB,  region − fixed81 = +0.00 dB
