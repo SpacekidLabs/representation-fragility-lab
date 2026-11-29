@@ -8,7 +8,7 @@
       "exp001_stft_noise_fragility.png"
     ],
     "script": "src/experiments/exp001_noise_fragility.py",
-    "seconds": 1.5,
+    "seconds": 1.4,
     "skipped_datasets": []
   },
   "002": {
@@ -44,7 +44,7 @@
       "exp004_compare_all.png"
     ],
     "script": "src/experiments/exp004_compare_all.py",
-    "seconds": 1.6,
+    "seconds": 1.5,
     "skipped_datasets": []
   },
   "005": {
@@ -56,7 +56,7 @@
       "exp005_pitch_shift_fragility.png"
     ],
     "script": "src/experiments/exp005_pitch_shift_fragility.py",
-    "seconds": 1.8,
+    "seconds": 1.6,
     "skipped_datasets": []
   },
   "006": {
@@ -68,7 +68,7 @@
       "exp006_time_stretch_fragility.png"
     ],
     "script": "src/experiments/exp006_time_stretch_fragility.py",
-    "seconds": 1.7,
+    "seconds": 1.6,
     "skipped_datasets": []
   },
   "007": {
@@ -80,7 +80,7 @@
       "exp007_filter_fragility.png"
     ],
     "script": "src/experiments/exp007_filter_fragility.py",
-    "seconds": 1.5,
+    "seconds": 1.4,
     "skipped_datasets": []
   },
   "008": {
@@ -92,7 +92,7 @@
       "exp008_harmonic_removal_fragility.png"
     ],
     "script": "src/experiments/exp008_harmonic_removal_fragility.py",
-    "seconds": 1.5,
+    "seconds": 1.4,
     "skipped_datasets": []
   },
   "009": {

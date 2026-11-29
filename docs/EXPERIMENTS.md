@@ -42,29 +42,61 @@ Three audio representations are studied throughout:
 
 ### Phase 1 — Blind Spot Atlas (Exp 001–013)
 
+**How to read Exp 001–008 (issue #40).** These sweeps compare each lens's whole output vector
+(spectrogram, all 22 050 ACF lags, all cepstral coefficients) with the clean version by cosine
+similarity, clipped to [0, 1]. On the clean 440 Hz signals used here, that score is dominated by
+one or two terms rather than by the pitch information: the ACF of a full-second tone is a huge
+full-length cosine that added noise barely tilts, and the cepstrum is dominated by c₀ (the mean
+log spectrum), which sits at −23 for a clean tone because most of its spectrum is at the 1e-10
+log floor. Any change that lifts the floor flips c₀'s sign, so the raw cosine goes negative and is
+clipped to 0; any change that keeps the floor leaves c₀ alone, so the score stays near 1. The
+numbers below are what the scripts print; the ACF and cepstrum curves say more about the metric
+than about the lens. An earlier version of this section described orderings the scripts never
+produced (a noise crossover at σ ≈ 0.3, the cepstrum failing first under filtering and harmonic
+removal); the original June figures in `results/` already show the behaviour described here. The
+pitch-level failure signatures the project relies on come from Exp 012–013 (probes), Exp 017–018
+and Exp 042–043 (pitch error and shared failure families).
+
 #### Exp 001 — STFT Noise Fragility
-Swept Gaussian noise (σ = 0.0 → 1.0) against a harmonic stack. Found STFT cosine similarity collapses faster than ACF under noise. First confirmation that representations fail differently.
+Swept Gaussian noise (σ = 0.0 → 1.0, seeded) on a 440 Hz sine. STFT cosine similarity falls
+steadily: 0.92 at σ = 0.3, 0.82 at 0.5, 0.58 at 1.0.
 
 #### Exp 002 — ACF Noise Fragility
-Same sweep on ACF. ACF holds longer than STFT under moderate noise but collapses catastrophically at high noise due to lag peak ambiguity.
+Same sweep on the ACF. The score stays at 0.999 or above at every σ: the full-length ACF of the
+tone dwarfs what the noise adds (about half of the change is a single spike at lag 0). No collapse.
 
 #### Exp 003 — STFT vs ACF Comparison
-Side-by-side comparison of noise fragility curves. Established the "crossover point" (~σ = 0.3) where ACF becomes more fragile than STFT.
+Side by side: STFT drops to 0.58 at σ = 1.0 while the ACF stays at 0.999. There is no crossover;
+by this metric STFT is the more fragile lens over the whole sweep.
 
 #### Exp 004 — Compare All Three Representations
-Extended the comparison to include Cepstrum. Cepstrum shows a distinctive failure mode: its DC component (c₀) rises monotonically with noise, acting as a built-in danger signal.
+Adds the cepstrum. Its score is 0.000 for every σ ≥ 0.05: noise lifts the log-spectrum floor, c₀
+jumps from −23 to about +2, and the negative cosine is clipped to 0. That c₀ jump is a real and
+useful danger signal (c₀ tracks the noise floor), but the similarity curve itself is a clipping
+artefact, not a gradual failure.
 
 #### Exp 005 — Pitch Shift Fragility
-Swept pitch shifts (±0 to ±12 semitones). STFT degrades smoothly with shift; ACF shows octave-jump artifacts at specific intervals corresponding to harmonic aliasing in the lag domain.
+Swept pitch shifts of −6 … +6 semitones on a 440 Hz harmonic complex (5 partials). Any shift
+moves every spectral peak and ACF period, so STFT falls to 0.01–0.11 and the ACF to below 0.003 at
+every nonzero shift, with no octave structure. The cepstrum stays between 0.37 and 0.85 (0.01 at
+−6) because the shared log floor keeps c₀ similar. Whole-vector similarity cannot tell "a different
+pitch" from "a broken reading"; pitch-level error is measured from Exp 014 on.
 
 #### Exp 006 — Time Stretch Fragility
-Swept time stretch ratios. Found STFT is highly sensitive to temporal smearing; ACF is more robust to moderate stretching.
+Swept time-stretch ratios. The ACF is more robust than STFT (0.88 vs 0.71 at rate 2.0); the
+cepstrum is the most affected (0.31–0.62).
 
 #### Exp 007 — Filter Fragility
-Applied lowpass filters (cutoff 200 Hz → 4000 Hz). Cepstrum degrades when harmonics are removed; STFT degrades when the spectrum becomes sparse; ACF is robust to gentle filtering.
+Low-pass sweep from 3000 Hz down to 200 Hz on the same harmonic complex. The ACF holds up better
+than STFT under gentle filtering (0.93 vs 0.87 at 1000 Hz). At 200 Hz the cutoff is below the
+440 Hz fundamental: STFT and ACF fall to 0.14, while the cepstrum stays at 0.97 because the filter
+leaves the log floor, and so c₀, where it was.
 
 #### Exp 008 — Harmonic Removal Fragility
-Systematically removed harmonics (keep only 1st, 1st+2nd, etc.). Cepstrum fails first when only one harmonic remains. Confirmed that Cepstrum requires a minimum harmonic density.
+Removes overtones from the 5-partial complex (0 % → 100 %, the last step leaves the bare
+fundamental). STFT degrades first (0.67 at 100 %), then the ACF (0.80); the cepstrum stays at
+0.9997, again carried by c₀ (without c₀ its similarity at 100 % removal is 0.45). The claim that
+the cepstrum needs a minimum harmonic density is not shown by this script.
 
 #### Exp 009 — Signal Class Baselines
 Established baseline similarity scores across five signal classes: pure tone, harmonic stack, vocal-like (formants), drum-like (transient), and noise. Each representation has a unique "fingerprint" per signal class.

@@ -133,7 +133,7 @@ flowchart TB
 | | | | |
 |---|---|---|---|
 | ![](results/exp004_compare_all.png) | ![](results/exp012_targeted_probing.png) | ![](results/exp027_failure_manifold.png) | ![](results/exp031_assumption_surfaces.png) |
-| Exp 004: three lenses, three failure signatures | Exp 012: probes that blind one lens | Exp 027: failures form a 2-D manifold | Exp 031: nested safe zones per lens |
+| Exp 004: STFT drifts under noise; the flat ACF and zero cepstrum curves are metric artefacts (#40) | Exp 012: probes that blind one lens | Exp 027: failures form a 2-D manifold | Exp 031: nested safe zones per lens |
 | ![](results/exp015_self_aware_tracking.png) | ![](results/exp023_retune_atlas.png) | ![](results/exp034_framework_validation.png) | ![](results/exp041_external_validation.png) |
 | Exp 015: confidence warns before failure | Exp 023: retune dynamics | Exp 034: one engine, five DSP tasks | Exp 041: gains on external algorithms |
 

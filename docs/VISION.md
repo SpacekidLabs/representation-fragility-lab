@@ -96,7 +96,7 @@ The 41 audio experiments are the proof of concept for this vision:
 | Vision component | Status in audio | Evidence |
 |---|---|---|
 | Multiple representations | ✅ STFT, ACF, Cepstrum, CQT, Wavelet, Mel; a learned lens (CREPE) as an opt-in core `Representation` | Exp 001–013, 028, 031, 052 |
-| Blind-spot mapping | ✅ Each representation's failure signature mapped; probe signals that blind one lens and spare others. Probing to settle a disagreement is in the core (`Medium.probes`, `core.Prober`) | Exp 001–013, 050, 057 |
+| Blind-spot mapping | ✅ Each representation's failure signature mapped at the pitch level (Exp 012–013, 017–018, 042–043); probe signals that blind one lens and spare others. The first whole-vector sweeps (Exp 001–008) mostly measure the cosine metric, not the lens (#40). Probing to settle a disagreement is in the core (`Medium.probes`, `core.Prober`) | Exp 001–013, 050, 057 |
 | Self-confidence / failure forecasting | ✅ Per-representation confidence predicts failure before it happens. On real data, the history of disagreement predicts STFT and Cepstrum failures 4–8 frames (186–372 ms) ahead better than the current frame (+0.02–0.05 AUC), but most onsets are not foreseeable one frame ahead | Exp 015–016, 051 |
 | Comparison & fusion | ✅ Explicit disagreement (`src/framework/disagreement.py`): it predicts blind spots (AUC 0.95–0.99) and, when it answers, the consensus (quorum of two) beats any single lens. Where one lens is clearly better, an opt-in lead mode lets it answer and the others warn (Exp 056) | Exp 014, 017–018, 042, 056 |
 | Pattern discovery | ✅ Disagreement patterns: which lenses fail together and when | Exp 025–031, 043 |

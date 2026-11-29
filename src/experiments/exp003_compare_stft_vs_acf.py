@@ -36,9 +36,10 @@ def run_experiment():
     print(f"{'Noise Amount':<15}{'STFT Sim':<15}{'ACF Sim':<15}")
     print("-" * 45)
     
+    rng = np.random.default_rng(0)  # seeded noise, reproducible runs (#40)
     for amount in noise_amounts:
         # Add noise
-        noisy_signal = add_noise(clean_signal, amount)
+        noisy_signal = add_noise(clean_signal, amount, rng=rng)
         # Compute noisy representations
         noisy_stft = compute_stft(noisy_signal, sr)
         noisy_acf = compute_acf(noisy_signal)

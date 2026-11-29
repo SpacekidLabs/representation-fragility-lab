@@ -43,31 +43,29 @@ CLAIMS = [
     # ---------------- Exp 003 ----------------
     dict(
         exp="003", kind="relation", readme=False,
-        claim="Past the ~0.3 crossover ACF is more fragile than STFT (ACF sim < STFT sim at sigma=1.0)",
+        claim="No crossover: STFT is more fragile than ACF under noise (ACF sim > STFT sim at sigma=1.0)",
         where="EXPERIMENTS.md Phase 1 (Exp 003)",
         left=dict(source="log", pattern=r"(?m)^1\.00\s+[\d.]+\s+([\d.]+)"),   # ACF Sim at 1.00
-        op="<",
+        op=">",
         right=dict(source="log", pattern=r"(?m)^1\.00\s+([\d.]+)"),           # STFT Sim at 1.00
-        note="DISCREPANCY, expected to FAIL: the log shows ACF ~1.0 at every sigma and STFT 0.59 at 1.0; there "
-             "is no crossover. Also contradicts Exp 001's own 'STFT collapses faster than ACF'. Unseeded noise.",
+        note="Docs corrected in #40 (the old text claimed a crossover at sigma~0.3 that the script never showed). "
+             "ACF 0.999 vs STFT 0.58 at sigma=1.0. Seeded noise (#40).",
     ),
     # ---------------- Exp 004 ----------------
     dict(
         exp="004", kind="runs", readme=True,
         claim="Three-lens noise comparison runs and produces exp004_compare_all.png",
         where="EXPERIMENTS.md Phase 1 (Exp 004); README figure 'three lenses, three failure signatures'",
-        note="Docs claim Cepstrum c0 rises monotonically with noise; the script never prints c0. Note: Cepstrum "
-             "similarity prints 0.0000 for every sigma >= 0.05 (looks like a broken metric/clipping, not a "
-             "gradual failure); undocumented. Unseeded noise.",
+        note="Cepstrum similarity is 0.0000 for every sigma >= 0.05: noise flips the sign of c0 (-23 -> ~+2), "
+             "the cosine goes negative and is clipped to 0. Documented as a metric artefact in #40. Seeded noise.",
     ),
     # ---------------- Exp 005 ----------------
     dict(
         exp="005", kind="runs", readme=False,
         claim="Pitch shift sweep runs and produces exp005_pitch_shift_fragility.png",
         where="EXPERIMENTS.md Phase 1 (Exp 005)",
-        note="DISCREPANCY: docs say STFT degrades smoothly and ACF shows octave-jump artefacts; the log shows "
-             "STFT dropping to ~0.07 at +-1 semitone and ACF ~0.0005 at every nonzero shift (no structure). "
-             "Docs say +-12 semitones, script sweeps -6..+6. Nothing numeric documented.",
+        note="Docs corrected in #40: -6..+6 semitones; STFT 0.01-0.11 and ACF < 0.003 at every nonzero shift, "
+             "no octave structure; whole-vector similarity cannot tell a new pitch from a broken reading.",
     ),
     # ---------------- Exp 006 ----------------
     dict(
@@ -88,28 +86,28 @@ CLAIMS = [
         left=dict(source="log", pattern=r"(?m)^1000\s+[\d.]+\s+([\d.]+)"),
         op=">",
         right=dict(source="log", pattern=r"(?m)^1000\s+([\d.]+)"),
-        note="Holds (0.931 vs 0.869). Docs say cutoff 200->4000 Hz; script sweeps 3000->200.",
+        note="Holds (0.931 vs 0.869). Docs corrected to the script's sweep, 3000->200 Hz (#40).",
     ),
     dict(
         exp="007", kind="relation", readme=False,
-        claim="Cepstrum degrades when harmonics are filtered away (Cep sim < ACF sim at 200 Hz cutoff)",
+        claim="Below f0 (200 Hz cutoff) STFT and ACF collapse while the cepstrum stays high (Cep sim > ACF sim)",
         where="EXPERIMENTS.md Phase 1 (Exp 007)",
         left=dict(source="log", pattern=r"(?m)^200\s+[\d.]+\s+[\d.]+\s+([\d.]+)"),  # Cepstrum at 200
-        op="<",
+        op=">",
         right=dict(source="log", pattern=r"(?m)^200\s+[\d.]+\s+([\d.]+)"),          # ACF at 200
-        note="DISCREPANCY, expected to FAIL: at 200 Hz Cepstrum is 0.967 while STFT/ACF are 0.14; Cepstrum is "
-             "the most robust lens under heavy low-pass in this script. Deterministic.",
+        note="Docs corrected in #40: Cepstrum 0.967 vs STFT/ACF 0.14; the cepstrum score is carried by c0, which "
+             "a low-pass leaves at the log floor. Deterministic.",
     ),
     # ---------------- Exp 008 ----------------
     dict(
         exp="008", kind="relation", readme=False,
-        claim="Cepstrum fails first when harmonics are removed (Cep sim < STFT sim at 100% removal)",
+        claim="STFT degrades first when harmonics are removed; the cepstrum barely moves (Cep sim > STFT sim at 100% removal)",
         where="EXPERIMENTS.md Phase 1 (Exp 008)",
         left=dict(source="log", pattern=r"(?m)^100\.0\s+[\d.]+\s+[\d.]+\s+([\d.]+)"),  # Cepstrum
-        op="<",
+        op=">",
         right=dict(source="log", pattern=r"(?m)^100\.0\s+([\d.]+)"),                   # STFT
-        note="DISCREPANCY, expected to FAIL: log shows Cepstrum 0.9997 at 100% removal vs STFT 0.675, ACF 0.799; "
-             "Cepstrum is the most robust, STFT fails first. Deterministic.",
+        note="Docs corrected in #40: Cepstrum 0.9997 vs STFT 0.675, ACF 0.799 at 100% removal; without c0 the "
+             "cepstrum similarity is 0.45. Deterministic.",
     ),
     # ---------------- Exp 009 ----------------
     dict(
@@ -2271,7 +2269,8 @@ NOTES = """\
   analysis but not the extraction behind the caches; a fresh run is #45.
 - 12 real-data experiments (045-051, 054-056, 058, 059) rewrote their summary JSON byte
   for byte; 052, 053, 057, 060 and 061 wrote new JSON whose claims all hold.
-- Every changed claim is in Exp 001-036 (#40-#43). The two README headlines that had
+- Every changed claim is in Exp 020-036 (#41-#43). Exp 001-008 were re-documented to match
+  what the scripts print and their noise is now seeded (#40). The two README headlines that had
   changed (Exp 042, 044) moved because the core consensus has required a quorum of two
   since Exp 046 (#20); their numbers were re-recorded under the quorum and now hold (#39).
 - Exp 061 took 95 min here (the docs say about 30), Exp 060 22 min, Exp 051 20 min,
