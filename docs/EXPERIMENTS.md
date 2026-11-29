@@ -1203,7 +1203,7 @@ Every earlier experiment added lenses. This one removes them, one at a time and 
 - **The warning barely depends on any one lens.** The mean warning AUC changes by less than 0.07 for every drop. Cepstrum's one job is the consensus warning on synthetic audio: without it the overall disagreement predicts a wrong answer much worse (AUC −0.42); on real audio the loss is 0.06–0.08. On images, dropping tensor, HOG or cnn_aug slightly *raises* the warning AUC: they add noise to the divergence.
 - **Pairs.** In audio, dropping two lenses leaves two, so the quorum then needs both to agree, and abstention explodes (+41–58 pts for any two of STFT, ACF and CREPE). That is a property of a fixed quorum of 2, not of the lenses. The cheap pairs are STFT + Cepstrum (+6.5–8.7 pts) and ACF + Cepstrum on synthetic. On photos, the three global lenses back each other up: dropping FFT + Gabor costs 24.3 pts, 10.3 more than the two single drops added together; Gabor + Radon 10.1 more. Tensor + HOG together cost 0.7–1.4 pts.
 
-**What predicts value** (Spearman over all 22 lens × dataset points):
+**What predicts value** (Spearman over all 24 lens × dataset points):
 
 | Predictor | ρ with value | p |
 |---|---|---|
