@@ -91,14 +91,14 @@ Audio is the **first medium**, not the destination.
 
 ## 5. Where We Are — Audio as Medium #1
 
-The 41 audio experiments are the proof of concept for this vision:
+The 61 experiments across audio, image and text are the proof of concept for this vision:
 
 | Vision component | Status in audio | Evidence |
 |---|---|---|
 | Multiple representations | ✅ STFT, ACF, Cepstrum, CQT, Wavelet, Mel; a learned lens (CREPE) as an opt-in core `Representation` | Exp 001–013, 028, 031, 052 |
 | Blind-spot mapping | ✅ Each representation's failure signature mapped; probe signals that blind one lens and spare others. Probing to settle a disagreement is in the core (`Medium.probes`, `core.Prober`) | Exp 001–013, 050, 057 |
 | Self-confidence / failure forecasting | ✅ Per-representation confidence predicts failure before it happens. On real data, the history of disagreement predicts STFT and Cepstrum failures 4–8 frames (186–372 ms) ahead better than the current frame (+0.02–0.05 AUC), but most onsets are not foreseeable one frame ahead | Exp 015–016, 051 |
-| Comparison & fusion | ✅ Explicit disagreement (`src/framework/disagreement.py`): it predicts blind spots (AUC 0.95–0.99) and the consensus beats any single lens. Where one lens is clearly better, an opt-in lead mode lets it answer and the others warn (Exp 056) | Exp 014, 017–018, 042, 056 |
+| Comparison & fusion | ✅ Explicit disagreement (`src/framework/disagreement.py`): it predicts blind spots (AUC 0.95–0.99) and the consensus beats any single lens only on synthetic data and MDB; on vocadito (Exp 045) it ties the best lens (+0.014, CI [-0.002, +0.030]). Where one lens is clearly better, an opt-in lead mode lets it answer and the others warn (Exp 056) | Exp 014, 017–018, 042, 056 |
 | Pattern discovery | ✅ Disagreement patterns: which lenses fail together and when | Exp 025–031, 043 |
 | Using it in practice | ✅ Confidence-gated tuner, adaptive plugins, external algorithms. The adaptive pitch tracker's gain is synthetic only (Exp 054); on real audio a quorum tracker replaces it | Exp 019–024, 033–041, 054 |
 | Medium-agnostic core | ✅ Interfaces and generic loop in `src/core` ([design note](core_interfaces.md)); audio runs on it with 5 lenses (STFT, ACF, Cepstrum, CQT, wavelet) | Issues #4, #5 |
@@ -131,7 +131,7 @@ candidate pitch and keep the candidate the lenses still read. Where the lenses d
 this cuts gross errors from 14.5% to 3.9% (vocadito) and 17.6% to 5.6% (MDB-stem-synth)
 with no training, beating the best single lens on both real datasets. The same follow
 count also separates unpitched frames (AUC 0.93–0.98), so probing is the strongest
-candidate so far for the missing blind-spot / voicing detector; it is not in the core yet.
+candidate so far for the missing blind-spot / voicing detector; probing was moved into the core in Exp 057.
 Exp 051 looks at disagreement over time: the recent history adds a little warning
 4–8 frames ahead on real recordings, mostly for the STFT, whose blind spots build up
 gradually; ACF and Cepstrum failures mostly arrive without warning.
