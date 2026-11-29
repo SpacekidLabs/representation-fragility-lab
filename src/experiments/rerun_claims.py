@@ -2271,9 +2271,9 @@ NOTES = """\
   analysis but not the extraction behind the caches; a fresh run is #45.
 - 12 real-data experiments (045-051, 054-056, 058, 059) rewrote their summary JSON byte
   for byte; 052, 053, 057, 060 and 061 wrote new JSON whose claims all hold.
-- Every changed claim is in Exp 001-044. The two README headlines that changed (Exp 042,
-  044) moved because the core consensus has required a quorum of two since Exp 046 (#20);
-  the scripts were never updated (#39).
+- Every changed claim is in Exp 001-036 (#40-#43). The two README headlines that had
+  changed (Exp 042, 044) moved because the core consensus has required a quorum of two
+  since Exp 046 (#20); their numbers were re-recorded under the quorum and now hold (#39).
 - Exp 061 took 95 min here (the docs say about 30), Exp 060 22 min, Exp 051 20 min,
   Exp 057 18 min, Exp 045 11 min. The whole run took about 3 h.
 - Docs that overstate what an experiment prints, without a number changing, are listed

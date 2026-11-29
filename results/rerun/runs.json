@@ -541,7 +541,7 @@
       "exp042_summary.json"
     ],
     "script": "src/experiments/exp042_disagreement_prediction.py",
-    "seconds": 17.6,
+    "seconds": 16.1,
     "skipped_datasets": []
   },
   "043": {
@@ -566,7 +566,7 @@
       "exp044_summary.json"
     ],
     "script": "src/experiments/exp044_image_disagreement.py",
-    "seconds": 29.7,
+    "seconds": 27.4,
     "skipped_datasets": []
   },
   "045": {
