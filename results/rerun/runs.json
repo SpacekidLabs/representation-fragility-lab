@@ -470,7 +470,7 @@
       "exp036_theory_validation.png"
     ],
     "script": "src/experiments/exp036_theory_validation.py",
-    "seconds": 23.5,
+    "seconds": 5.8,
     "skipped_datasets": []
   },
   "037": {

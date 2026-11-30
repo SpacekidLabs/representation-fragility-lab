@@ -432,18 +432,20 @@ Formally evaluated the **Local State Hypothesis** by measuring the State Compati
 
 **Tasks and $\eta^2$ Scores (Ranked):**
 1. **Onset Detection**: $\eta^2 = 0.970$ (Clean frame transient coordinate $z_2 > 1.2$) — **Highly Compatible**
-2. **Spectral Denoising**: $\eta^2 = 0.874$ (Optimal subtraction alpha mapped to noise floor) — **Highly Compatible**
-3. **Pitch Tracking**: $\eta^2 = 0.766$ (Optimal window choice based on $f_0$ and SNR) — **Highly Compatible**
-4. **Voicing Detection**: $\eta^2 = 0.754$ (Clean signal periodic voicing state) — **Highly Compatible**
+2. **Pitch Tracking**: $\eta^2 = 0.766$ (Optimal window choice based on $f_0$ and SNR) — **Highly Compatible**
+3. **Voicing Detection**: $\eta^2 = 0.754$ (Clean signal periodic voicing state) — **Highly Compatible**
+4. **Spectral Denoising**: $\eta^2 = 0.675$ (Optimal subtraction alpha mapped to noise floor) — **Highly Compatible**
 5. **Beat Tracking**: $\eta^2 = 0.506$ (Beat grid alignment; transient-correlated) — **Partially Compatible**
 6. **Source Separation**: $\eta^2 = 0.496$ (Harmonic-to-percussive mixture ratio) — **Partially Compatible**
 7. **EQ Matching**: $\eta^2 = 0.412$ (Target reference filter applied; changes flatness/entropy) — **Partially Compatible**
-8. **Speaker/Timbre ID**: $\eta^2 = 0.297$ (Instrument source class; distinct spectral envelopes) — **Partially Compatible**
-9. **Dynamic Compression**: $\eta^2 = 0.146$ (Absolute gain level applied; amplitude-normalized coordinates) — **State-Space Blind**
+8. **Speaker/Timbre ID**: $\eta^2 = 0.176$ (Instrument source class; distinct spectral envelopes) — **State-Space Blind**
+9. **Dynamic Compression**: $\eta^2 = 0.133$ (Absolute gain level applied; amplitude-normalized coordinates) — **State-Space Blind**
 10. **RT60 Estimation**: $\eta^2 = 0.000$ (Environmental decay rate; long-term temporal context) — **State-Space Blind**
 
 **Key Finding**:
-The results **empirically validate the Local State Hypothesis**. The coordinates $(z_1, z_2)$ represent a complete description of instantaneous frame physics. Algorithms whose optimal settings are dictated by frame physics (Pitch, Voicing, Onsets, Denoising) are highly state-space compatible ($\eta^2 \ge 0.67$). Conversely, algorithms requiring global temporal context (RT60) or absolute amplitude (Compression) are fundamentally blind ($\eta^2 \le 0.15$).
+The results **empirically validate the Local State Hypothesis**. The coordinates $(z_1, z_2)$ represent a complete description of instantaneous frame physics. Algorithms whose optimal settings are dictated by frame physics (Pitch, Voicing, Onsets, Denoising) are highly state-space compatible ($\eta^2 \ge 0.67$). Conversely, algorithms requiring global temporal context (RT60) or absolute amplitude (Compression) are fundamentally blind ($\eta^2 \le 0.15$). Timbre ID is also low ($\eta^2 = 0.176$): the coordinates say little about the source class.
+
+**Corrected numbers (#43):** this section used to say 0.874 for Spectral Denoising, 0.146 for Dynamic Compression and 0.297 for Timbre ID. No code change moved them: the script is unchanged since the commit that added it (7796888), that commit gives 0.675, 0.133 and 0.176 when run today, as do the June and July commits that changed the framework and today's `main`, and the figure it committed (`results/exp036_theory_validation.png`) shows the same three numbers. The old text never matched the committed script, so it was the text that was wrong.
 
 ---
 

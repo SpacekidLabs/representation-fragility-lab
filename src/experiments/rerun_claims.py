@@ -676,9 +676,7 @@ CLAIMS = [
         where="EXPERIMENTS.md Phase 16 (Exp 036)", readme=False, kind="value",
         source="log", pattern=r"Task: Onset Detection\s+η² = ([\d.]+)",
         recorded=0.970, tol=0.01,
-        note="Seeded (default_rng(12345), sklearn random_state=42). Re-run reproduces onset/pitch/voicing/RT60 but "
-             "NOT Spectral Denoising (0.675 vs doc 0.874), Dynamic Compression (0.133 vs 0.146) or Timbre ID "
-             "(0.176 vs 0.297): doc numbers likely from an older script version.",
+        note="Seeded (default_rng(12345), sklearn random_state=42).",
     ),
     dict(
         exp="036",
@@ -690,11 +688,27 @@ CLAIMS = [
     ),
     dict(
         exp="036",
-        claim="Dynamic compression eta^2 = 0.146 (state-space blind)",
+        claim="Spectral denoising eta^2 = 0.675 (highly compatible)",
+        where="EXPERIMENTS.md Phase 16 (Exp 036)", readme=False, kind="value",
+        source="log", pattern=r"Task: Spectral Denoising\s+η² = ([\d.]+)",
+        recorded=0.675, tol=0.01,
+        note="Seeded. The docs said 0.874 until #43; the committed script and figure always gave 0.675.",
+    ),
+    dict(
+        exp="036",
+        claim="Timbre ID eta^2 = 0.176 (state-space blind)",
+        where="EXPERIMENTS.md Phase 16 (Exp 036)", readme=False, kind="value",
+        source="log", pattern=r"Task: Speaker/Timbre ID\s+η² = ([\d.]+)",
+        recorded=0.176, tol=0.01,
+        note="Seeded. The docs said 0.297 until #43.",
+    ),
+    dict(
+        exp="036",
+        claim="Dynamic compression eta^2 = 0.133 (state-space blind)",
         where="EXPERIMENTS.md Phase 16 (Exp 036)", readme=False, kind="value",
         source="log", pattern=r"Task: Dynamic Compression\s+η² = ([\d.]+)",
-        recorded=0.146, tol=0.01,
-        note="Seeded.",
+        recorded=0.133, tol=0.01,
+        note="Seeded. The docs said 0.146 until #43.",
     ),
     dict(
         exp="036",
@@ -2282,10 +2296,10 @@ NOTES = """\
   analysis but not the extraction behind the caches; a fresh run is #45.
 - 12 real-data experiments (045-051, 054-056, 058, 059) rewrote their summary JSON byte
   for byte; 052, 053, 057, 060 and 061 wrote new JSON whose claims all hold.
-- Every changed claim is in Exp 020 and 036 (#41, #43). Exp 001-008 were re-documented to match
+- The one changed claim is in Exp 020 (#41). Exp 001-008 were re-documented to match
   what the scripts print and their noise is now seeded (#40). Exp 025, 026 and 028-030 are
-  seeded, re-run and re-recorded (#42). The two README headlines that had
-  changed (Exp 042, 044) moved because the core consensus has required a quorum of two
+  seeded, re-run and re-recorded (#42). The Exp 036 docs now match its script and figure (#43).
+  The two README headlines that had changed (Exp 042, 044) moved because the core consensus has required a quorum of two
   since Exp 046 (#20); their numbers were re-recorded under the quorum and now hold (#39).
 - Exp 061 took 95 min here (the docs say about 30), Exp 060 22 min, Exp 051 20 min,
   Exp 057 18 min, Exp 045 11 min. The whole run took about 3 h.
