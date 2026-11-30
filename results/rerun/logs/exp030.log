@@ -29,7 +29,7 @@ Signal Classes Loaded:
 Extracting 10 physical descriptors across all 2,000 frames...
 
 Constructing Universal Audio State Space (PCA)...
-PCA explained variance ratios -> PC1: 37.86%, PC2: 25.36%, Total: 63.22%
+PCA explained variance ratios -> PC1: 37.83%, PC2: 25.32%, Total: 63.15%
 
 Running DBSCAN density verification on Audio State Space...
 DBSCAN found 4 clusters + noise.
@@ -37,20 +37,20 @@ DBSCAN found 4 clusters + noise.
 PC1 & PC2 Axis Correlation to Physical Properties:
 Physical Descriptor  | PC1 (r)  | PC2 (r) 
 --------------------------------------------
-Spectral Entropy     | 0.923    | -0.185  
-Spectral Flatness    | 0.911    | -0.247  
-ZCR                  | 0.634    | 0.316   
-Harmonic Ratio       | -0.232   | -0.626  
-Crest Factor         | 0.202    | 0.843   
-Periodicity          | -0.016   | -0.415  
-Spectral Rolloff     | 0.866    | -0.246  
-Sparsity             | -0.912   | -0.112  
-Kurtosis             | 0.071    | 0.841   
-Modulation           | -0.141   | 0.534   
+Spectral Entropy     | 0.922    | -0.184  
+Spectral Flatness    | 0.910    | -0.250  
+ZCR                  | 0.634    | 0.313   
+Harmonic Ratio       | -0.235   | -0.628  
+Crest Factor         | 0.198    | 0.840   
+Periodicity          | -0.036   | -0.429  
+Spectral Rolloff     | 0.866    | -0.252  
+Sparsity             | -0.912   | -0.115  
+Kurtosis             | 0.069    | 0.839   
+Modulation           | -0.143   | 0.524   
 
 Projecting degradation trajectories from Exp 029 onto the Audio State Space...
 
 Generating Universal Audio State Space plots...
 
-Saved universal state space plot: /Users/user/Documents/representation-fragility-lab/results/exp030_universal_audio_state_space.png
+Saved universal state space plot: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp030_universal_audio_state_space.png
 ===========================================================================

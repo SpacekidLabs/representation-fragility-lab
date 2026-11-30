@@ -36,13 +36,15 @@ from src.representations.stft import compute_stft
 # Karplus-Strong Guitar Pluck Synthesizer
 # ---------------------------------------------------------------------------
 
-def synthesize_karplus_strong(f0: float, sr: int, duration_samples: int) -> np.ndarray:
+def synthesize_karplus_strong(f0: float, sr: int, duration_samples: int,
+                              rng: np.random.Generator | None = None) -> np.ndarray:
     """
     Synthesize a plucked string (guitar-like) note using Karplus-Strong physical modeling.
+    Without rng the excitation comes from the global (unseeded) NumPy generator.
     """
     N = int(sr / f0)
     # White noise excitation buffer
-    ring_buffer = np.random.uniform(-1.0, 1.0, N)
+    ring_buffer = (rng if rng is not None else np.random).uniform(-1.0, 1.0, N)
     out = np.zeros(duration_samples)
     for i in range(duration_samples):
         val = ring_buffer[i % N]
@@ -427,7 +429,8 @@ def evaluate_predictions(Y_true: np.ndarray, Y_pred: np.ndarray) -> tuple[float,
 # High-energy Frame Extractor
 # ---------------------------------------------------------------------------
 
-def extract_high_energy_frames(y: np.ndarray, win: int = 1024, count: int = 400) -> list[np.ndarray]:
+def extract_high_energy_frames(y: np.ndarray, win: int = 1024, count: int = 400,
+                               rng: np.random.Generator | None = None) -> list[np.ndarray]:
     frames = []
     # Dynamic hop size to cover the audio track evenly
     hop = max(1, len(y) // (count * 2))
@@ -442,7 +445,7 @@ def extract_high_energy_frames(y: np.ndarray, win: int = 1024, count: int = 400)
                 break
     # Fill up with slight noise if file is too short/sparse
     while len(frames) < count:
-        frames.append(np.random.normal(0, 0.01, win))
+        frames.append((rng if rng is not None else np.random).normal(0, 0.01, win))
     return frames[:count]
 
 # ---------------------------------------------------------------------------
@@ -457,6 +460,7 @@ def run():
     win = 1024
     N_per_corpus = 400
     N_total = N_per_corpus * 5  # 2000 frames total
+    synth_rng = np.random.default_rng(42)  # plucks and padding; apart from rng so its draws stay the same
 
     print("\n[STRETCH TEST 2] Loading and synthesizing diverse signal corpora...")
     
@@ -464,22 +468,22 @@ def run():
     vocal_path = os.path.join(project_root, "Clean_vocal.wav")
     print(f"Loading real vocals from {vocal_path}...")
     y_voc, _ = librosa.load(vocal_path, sr=sr)
-    vocals_frames = extract_high_energy_frames(y_voc, win, N_per_corpus)
+    vocals_frames = extract_high_energy_frames(y_voc, win, N_per_corpus, synth_rng)
     
     # 2. Speech
     print("Loading Speech example ('libri1')...")
     y_sp, _ = librosa.load(librosa.example('libri1'), sr=sr)
-    speech_frames = extract_high_energy_frames(y_sp, win, N_per_corpus)
+    speech_frames = extract_high_energy_frames(y_sp, win, N_per_corpus, synth_rng)
     
     # 3. Piano
     print("Loading Piano example ('pistachio')...")
     y_pn, _ = librosa.load(librosa.example('pistachio'), sr=sr)
-    piano_frames = extract_high_energy_frames(y_pn, win, N_per_corpus)
+    piano_frames = extract_high_energy_frames(y_pn, win, N_per_corpus, synth_rng)
     
     # 4. Drums
     print("Loading Drums example ('choice')...")
     y_dr, _ = librosa.load(librosa.example('choice'), sr=sr)
-    drums_frames = extract_high_energy_frames(y_dr, win, N_per_corpus)
+    drums_frames = extract_high_energy_frames(y_dr, win, N_per_corpus, synth_rng)
     
     # 5. Guitar
     print("Synthesizing plucked guitar notes (Karplus-Strong)...")
@@ -488,8 +492,8 @@ def run():
     f0s = [82.4, 110.0, 146.8, 196.0, 246.9, 329.6]
     while len(guitar_frames) < N_per_corpus:
         f0 = rng.choice(f0s)
-        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr))
-        note_frames = extract_high_energy_frames(pluck, win, 20)
+        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr), synth_rng)
+        note_frames = extract_high_energy_frames(pluck, win, 20, synth_rng)
         guitar_frames.extend(note_frames)
     guitar_frames = guitar_frames[:N_per_corpus]
 

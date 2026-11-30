@@ -5,22 +5,22 @@ EXPERIMENT 029 — FAILURE TRAJECTORIES
 Loading corpus frames...
 
 Fitting Failure Manifold PCA projection...
-Total PCA Explained Variance (2D): 55.68%
+Total PCA Explained Variance (2D): 55.55%
 
 [TEST 1] Running pure NumPy DBSCAN on 2D coordinates...
 DBSCAN complete. Found 2 clusters + noise.
- - Noise      (Size: 115 ): STFT=0.312, ACF=0.238, Cep=0.166
- - Cluster 0  (Size: 1828): STFT=0.840, ACF=0.818, Cep=0.583
- - Cluster 1  (Size: 57  ): STFT=0.170, ACF=0.076, Cep=0.035
+ - Noise      (Size: 117 ): STFT=0.328, ACF=0.255, Cep=0.167
+ - Cluster 0  (Size: 1829): STFT=0.839, ACF=0.815, Cep=0.585
+ - Cluster 1  (Size: 54  ): STFT=0.174, ACF=0.078, Cep=0.049
 
 [TEST 2] Correlating PCA axes with physical signal descriptors...
 Physical Metric      | PC1 (r)  | PC2 (r) 
 --------------------------------------------
-SNR (dB)             | 0.484    | 0.169   
-Spectral Entropy     | -0.912   | -0.131  
-ZCR                  | -0.505   | -0.646  
-Harmonicity (Cep)    | 0.226    | -0.076  
-Periodicity (ACF)    | 0.138    | 0.338   
+SNR (dB)             | 0.469    | 0.158   
+Spectral Entropy     | -0.913   | -0.119  
+ZCR                  | -0.515   | -0.639  
+Harmonicity (Cep)    | 0.238    | -0.091  
+Periodicity (ACF)    | 0.162    | 0.333   
 
 [TEST 3] Generating continuous degradation trajectories...
 
@@ -28,23 +28,23 @@ Periodicity (ACF)    | 0.138    | 0.338
 =========================================================================================================
 Path / Step               | State Coordinate | Detected State         | Active DSP Action Recommendation
 ---------------------------------------------------------------------------------------------------------
-Vocals Noise - Step 0     | (0.23, 0.14)    | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
-Vocals Noise - Step 15    | (-2.07, 0.24)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
-Vocals Noise - Step 30    | (-3.54, 0.38)   | Noise Collapse         | Mute ACF/Cep (0.0); Route 100% to STFT; Window = 4096 (Integrate Noise)
-Vocals Noise - Step 45    | (-4.70, 0.18)   | Noise Collapse         | Mute ACF/Cep (0.0); Route 100% to STFT; Window = 4096 (Integrate Noise)
+Vocals Noise - Step 0     | (0.26, 0.12)    | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
+Vocals Noise - Step 15    | (-2.06, 0.28)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
+Vocals Noise - Step 30    | (-3.53, 0.45)   | Noise Collapse         | Mute ACF/Cep (0.0); Route 100% to STFT; Window = 4096 (Integrate Noise)
+Vocals Noise - Step 45    | (-4.70, 0.28)   | Noise Collapse         | Mute ACF/Cep (0.0); Route 100% to STFT; Window = 4096 (Integrate Noise)
 ---------------------------------------------------------------------------------------------------------
-Guitar Lowpass - Step 0   | (-0.78, 1.45)   | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
-Guitar Lowpass - Step 15  | (-0.64, 1.21)   | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
-Guitar Lowpass - Step 30  | (-0.30, 1.11)   | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
-Guitar Lowpass - Step 45  | (1.56, 0.90)    | Periodicity Collapse   | Trust STFT/CQT (0.7); Mute Cep (0.0); Window = 2048
+Guitar Lowpass - Step 0   | (-0.69, 0.28)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
+Guitar Lowpass - Step 15  | (-0.47, 0.16)   | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
+Guitar Lowpass - Step 30  | (-0.05, 0.39)   | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
+Guitar Lowpass - Step 45  | (0.42, 0.09)    | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
 ---------------------------------------------------------------------------------------------------------
-Piano Saturation - Step 0 | (-0.71, -0.23)  | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
-Piano Saturation - Step 15 | (-1.43, 0.09)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
-Piano Saturation - Step 30 | (-2.02, 0.40)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
-Piano Saturation - Step 45 | (-2.38, 0.63)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
+Piano Saturation - Step 0 | (-0.68, -0.26)  | Healthy Zone           | Trust ACF/Cep (0.85); Use STFT (0.15); Window = 1024 (Low Latency)
+Piano Saturation - Step 15 | (-1.40, 0.08)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
+Piano Saturation - Step 30 | (-1.99, 0.41)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
+Piano Saturation - Step 45 | (-2.35, 0.64)   | Saturation Collapse    | Trust Mel/STFT (0.8); Mute ACF/Cep (0.1); Enable High-Freq Gating
 =========================================================================================================
 
 Generating failure trajectory and validation plots...
 
-Saved trajectories plot: /Users/user/Documents/representation-fragility-lab/results/exp029_failure_trajectories.png
+Saved trajectories plot: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp029_failure_trajectories.png
 ======================================================================

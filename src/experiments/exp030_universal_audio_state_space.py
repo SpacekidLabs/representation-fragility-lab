@@ -189,28 +189,29 @@ def run():
     win = 1024
     N = 200  # 200 frames per category
     N_total = N * 10  # 2000 total frames
+    synth_rng = np.random.default_rng(42)  # plucks and padding; apart from rng so its draws stay the same
 
     print("\nLoading and synthesizing diverse signal categories (10 classes)...")
     
     # 1. Speech
     print("Loading Speech ('libri1')...")
     y_sp, _ = librosa.load(librosa.example('libri1'), sr=sr)
-    speech_frames = extract_high_energy_frames(y_sp, win, N)
+    speech_frames = extract_high_energy_frames(y_sp, win, N, synth_rng)
 
     # 2. Vocals
     print("Loading Vocals ('Clean_vocal.wav')...")
     y_voc, _ = librosa.load(os.path.join(project_root, "Clean_vocal.wav"), sr=sr)
-    vocals_frames = extract_high_energy_frames(y_voc, win, N)
+    vocals_frames = extract_high_energy_frames(y_voc, win, N, synth_rng)
 
     # 3. Piano
     print("Loading Piano ('pistachio')...")
     y_pn, _ = librosa.load(librosa.example('pistachio'), sr=sr)
-    piano_frames = extract_high_energy_frames(y_pn, win, N)
+    piano_frames = extract_high_energy_frames(y_pn, win, N, synth_rng)
 
     # 4. Drums
     print("Loading Drums ('choice')...")
     y_dr, _ = librosa.load(librosa.example('choice'), sr=sr)
-    drums_frames = extract_high_energy_frames(y_dr, win, N)
+    drums_frames = extract_high_energy_frames(y_dr, win, N, synth_rng)
 
     # 5. Guitar
     print("Synthesizing plucked guitar notes (Karplus-Strong)...")
@@ -219,14 +220,14 @@ def run():
     f0s = [82.4, 110.0, 146.8, 196.0, 220.0, 329.6]
     while len(guitar_frames) < N:
         f0 = rng.choice(f0s)
-        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr))
-        guitar_frames.extend(extract_high_energy_frames(pluck, win, 20))
+        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr), synth_rng)
+        guitar_frames.extend(extract_high_energy_frames(pluck, win, 20, synth_rng))
     guitar_frames = guitar_frames[:N]
 
     # 6. Environmental (Robin Bird Whistles)
     print("Loading Environmental example ('robin')...")
     y_rb, _ = librosa.load(librosa.example('robin'), sr=sr)
-    robin_frames = extract_high_energy_frames(y_rb, win, N)
+    robin_frames = extract_high_energy_frames(y_rb, win, N, synth_rng)
 
     # 7. Synths
     print("Synthesizing Synth waves (Saw/Square)...")

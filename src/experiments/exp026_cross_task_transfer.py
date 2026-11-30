@@ -295,7 +295,7 @@ def collect_pitch_data(audio: np.ndarray, true_pitch: np.ndarray, sr: int, win: 
     return np.array(features), np.array(errors)
 
 
-def train_pitch_models(sr: int, win: int, hop: int) -> tuple[list[np.ndarray], np.ndarray, np.ndarray]:
+def train_pitch_models(sr: int, win: int, hop: int, rng: np.random.Generator) -> tuple[list[np.ndarray], np.ndarray, np.ndarray]:
     X_list, Y_list = [], []
 
     # Compile the 6 sweeps
@@ -305,7 +305,7 @@ def train_pitch_models(sr: int, win: int, hop: int) -> tuple[list[np.ndarray], n
     X_list.append(X); Y_list.append(Y)
     # Noisy
     audio, true_p = synthesise_sweep(sr, 2.5, 180.0, 550.0, seed=11)
-    X, Y = collect_pitch_data(audio + np.random.normal(0, 0.15, len(audio)), true_p, sr, win, hop)
+    X, Y = collect_pitch_data(audio + rng.normal(0, 0.15, len(audio)), true_p, sr, win, hop)
     X_list.append(X); Y_list.append(Y)
     # Filtered
     audio, true_p = synthesise_sweep(sr, 2.5, 180.0, 550.0, seed=12)
@@ -321,7 +321,7 @@ def train_pitch_models(sr: int, win: int, hop: int) -> tuple[list[np.ndarray], n
     X_list.append(X); Y_list.append(Y)
     # Vibrato Noisy
     audio, true_p = synthesise_sweep(sr, 2.5, 180.0, 550.0, vibrato=True, seed=15)
-    X, Y = collect_pitch_data(audio + np.random.normal(0, 0.10, len(audio)), true_p, sr, win, hop)
+    X, Y = collect_pitch_data(audio + rng.normal(0, 0.10, len(audio)), true_p, sr, win, hop)
     X_list.append(X); Y_list.append(Y)
 
     X_train = np.concatenate(X_list, axis=0)
@@ -580,7 +580,8 @@ def run():
 
     # 1. Train pitch models
     print("Training failure models on pitch tracking data (Exp 025 sweeps)...")
-    W_pitch, mu_p, sigma_p = train_pitch_models(sr, WIN, HOP)
+    rng = np.random.default_rng(42)
+    W_pitch, mu_p, sigma_p = train_pitch_models(sr, WIN, HOP, rng)
     print("Pitch failure models trained.\n")
 
     # 2. Train onset baseline meta-layer
@@ -595,7 +596,7 @@ def run():
 
     test_conditions = {
         "Clean": audio_clean,
-        "Noisy (σ=0.15)": audio_clean + np.random.normal(0, 0.15, len(audio_clean)),
+        "Noisy (σ=0.15)": audio_clean + rng.normal(0, 0.15, len(audio_clean)),
         "Filtered (LP=400Hz)": lowpass_filter(audio_clean, sr, cutoff=400.0),
         "Distorted (clip=0.08)": hard_clip(audio_clean, threshold=0.08)
     }

@@ -142,28 +142,29 @@ def run():
     win = 1024
     N_per_corpus = 400
     N_total = 2000
+    synth_rng = np.random.default_rng(42)  # plucks and padding; apart from rng so its draws stay the same
 
     # 1. Load diverse signal frames (same setup as Exp 028 to maintain baseline)
     print("\nLoading corpus frames...")
     y_voc, _ = librosa.load(os.path.join(project_root, "Clean_vocal.wav"), sr=sr)
-    vocals_frames = extract_high_energy_frames(y_voc, win, N_per_corpus)
+    vocals_frames = extract_high_energy_frames(y_voc, win, N_per_corpus, synth_rng)
     
     y_sp, _ = librosa.load(librosa.example('libri1'), sr=sr)
-    speech_frames = extract_high_energy_frames(y_sp, win, N_per_corpus)
+    speech_frames = extract_high_energy_frames(y_sp, win, N_per_corpus, synth_rng)
     
     y_pn, _ = librosa.load(librosa.example('pistachio'), sr=sr)
-    piano_frames = extract_high_energy_frames(y_pn, win, N_per_corpus)
+    piano_frames = extract_high_energy_frames(y_pn, win, N_per_corpus, synth_rng)
     
     y_dr, _ = librosa.load(librosa.example('choice'), sr=sr)
-    drums_frames = extract_high_energy_frames(y_dr, win, N_per_corpus)
+    drums_frames = extract_high_energy_frames(y_dr, win, N_per_corpus, synth_rng)
     
     guitar_frames = []
     rng = np.random.default_rng(42)
     f0s = [110.0, 146.8, 196.0, 220.0, 329.6]
     while len(guitar_frames) < N_per_corpus:
         f0 = rng.choice(f0s)
-        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr))
-        note_frames = extract_high_energy_frames(pluck, win, 20)
+        pluck = synthesize_karplus_strong(f0, sr, int(1.2 * sr), synth_rng)
+        note_frames = extract_high_energy_frames(pluck, win, 20, synth_rng)
         guitar_frames.extend(note_frames)
     guitar_frames = guitar_frames[:N_per_corpus]
 

@@ -384,32 +384,47 @@ CLAIMS = [
     # ------------------------------------------------------------------ 025
     dict(
         exp="025",
-        claim="Learned-manifold fusion MAE = 0.909 semitones on clean vibrato sweep",
+        claim="Learned-manifold fusion MAE = 0.980 semitones on clean vibrato sweep",
         where="EXPERIMENTS.md Phase 5 (Exp 025)", readme=False, kind="value",
         source="log", pattern=r"Clean\s+Manifold Learned\s+([\d.]+)",
-        recorded=0.909, tol=0.05,
-        note="UNSEEDED: training sweeps and test noise use np.random.normal without a seed, so the learned "
-             "model (and even the Clean result) varies run to run; tol widened. Doc says learned fusion "
-             "'matches or exceeds the single-best estimator under every condition', but its own numbers show "
-             "STFT-only (0.891) better than Learned in Clean (0.909) and Filtered (0.926).",
+        recorded=0.980, tol=0.005,
+        note="Seeded (default_rng(42)) since #42.",
+    ),
+    dict(
+        exp="025",
+        claim="Learned fusion beats the reactive hybrid on the clean sweep",
+        where="EXPERIMENTS.md Phase 5 (Exp 025)", readme=False, kind="relation",
+        left=dict(source="log", pattern=r"Clean\s+Manifold Learned\s+([\d.]+)"),
+        op="<",
+        right=dict(source="log", pattern=r"Clean\s+Reactive Hybrid\s+([\d.]+)"),
+        note="Seeded.",
+    ),
+    dict(
+        exp="025",
+        claim="Learned fusion does not beat the best single estimator (STFT-only is better, clean sweep)",
+        where="EXPERIMENTS.md Phase 5 (Exp 025)", readme=False, kind="relation",
+        left=dict(source="log", pattern=r"Clean\s+Manifold Learned\s+([\d.]+)"),
+        op=">",
+        right=dict(source="log", pattern=r"Clean\s+STFT-only\s+([\d.]+)"),
+        note="Seeded. The docs claimed the opposite until #42.",
     ),
     dict(
         exp="025",
         claim="Learned-manifold fusion MAE = 0.894 semitones under clipping distortion",
         where="EXPERIMENTS.md Phase 5 (Exp 025)", readme=False, kind="value",
         source="log", pattern=r"Distorted \(clip=0\.10\)\s+Manifold Learned\s+([\d.]+)",
-        recorded=0.894, tol=0.05,
-        note="Unseeded (see above); wide tol.",
+        recorded=0.894, tol=0.005,
+        note="Seeded.",
     ),
     dict(
         exp="025",
-        claim="Predicted vs true Cepstrum error correlate at r = 0.61 under distortion",
+        claim="Predicted vs true Cepstrum error correlate at r = 0.59 under distortion",
         where="EXPERIMENTS.md Phase 5 (Exp 025)", readme=False, kind="value",
         source="log",
         pattern=r"Correlation \(True vs Pred Error\) -> STFT: [-\d.]+ \| ACF: [-\d.]+ \| Cepstrum: ([-\d.]+)",
-        recorded=0.61, tol=0.1,
-        note="Last correlation line = Distorted. Unseeded; wide tol. The doc's other example (r = 0.73 Cep, "
-             "Clean) is on the first such line, which has no condition label, so it is not checked.",
+        recorded=0.59, tol=0.01,
+        note="Last correlation line = Distorted. Seeded. The other correlations in the docs are on earlier "
+             "lines, which have no condition label, so they are not checked.",
     ),
     dict(
         exp="025",
@@ -418,7 +433,7 @@ CLAIMS = [
         left=dict(source="log", pattern=r"Filtered \(LP=400Hz\)\s+Manifold Learned\s+([\d.]+)"),
         op="<",
         right=dict(source="log", pattern=r"Filtered \(LP=400Hz\)\s+Cep-only\s+([\d.]+)"),
-        note="Unseeded but the gap is large (0.93 vs 3.92).",
+        note="Seeded (0.924 vs 3.921).",
     ),
     # ------------------------------------------------------------------ 026
     dict(
@@ -426,25 +441,24 @@ CLAIMS = [
         claim="Pitch-trained failure model transfers to onsets under filtering: Cross F1 = 1.000",
         where="EXPERIMENTS.md Phase 6 (Exp 026)", readme=False, kind="value",
         source="log", pattern=r"Filtered \(LP=400Hz\)\s+Cross\s+[\d.]+\s+[\d.]+\s+([\d.]+)",
-        recorded=1.000, tol=0.05,
-        note="UNSEEDED: noisy training sweeps and the Noisy test use np.random.normal without a seed, so the "
-             "pitch-trained model varies; F1 on 8 onsets moves in steps of ~0.06-0.12; tol widened.",
+        recorded=1.000, tol=0.001,
+        note="Seeded (default_rng(42)) since #42; 1.000 on 20 of 20 other seeds.",
     ),
     dict(
         exp="026",
         claim="Transfer under distortion: Cross F1 = 1.000",
         where="EXPERIMENTS.md Phase 6 (Exp 026)", readme=False, kind="value",
         source="log", pattern=r"Distorted \(clip=0\.08\)\s+Cross\s+[\d.]+\s+[\d.]+\s+([\d.]+)",
-        recorded=1.000, tol=0.05,
-        note="Unseeded (see above).",
+        recorded=1.000, tol=0.001,
+        note="Seeded; 1.000 on 10 and 0.875 on 10 of 20 other seeds.",
     ),
     dict(
         exp="026",
-        claim="Transfer fails in noise: Cross F1 = 0.000 (ACF pitch-robust but onset-fragile)",
+        claim="Transfer fails in noise: Cross F1 = 0.125 (ACF pitch-robust but onset-fragile)",
         where="EXPERIMENTS.md Phase 6 (Exp 026)", readme=False, kind="value",
         source="log", pattern=r"Noisy \(σ=0\.15\)\s+Cross\s+[\d.]+\s+[\d.]+\s+([\d.]+)",
-        recorded=0.000, tol=0.05,
-        note="Unseeded (see above).",
+        recorded=0.125, tol=0.001,
+        note="Seeded; 0.000-0.471 on 20 other seeds.",
     ),
     dict(
         exp="026",
@@ -453,7 +467,7 @@ CLAIMS = [
         left=dict(source="log", pattern=r"Filtered \(LP=400Hz\)\s+Cross\s+[\d.]+\s+[\d.]+\s+([\d.]+)"),
         op=">",
         right=dict(source="log", pattern=r"Filtered \(LP=400Hz\)\s+Meta\s+[\d.]+\s+[\d.]+\s+([\d.]+)"),
-        note="Unseeded.",
+        note="Seeded.",
     ),
     # ------------------------------------------------------------------ 027
     dict(
@@ -468,73 +482,72 @@ CLAIMS = [
     # ------------------------------------------------------------------ 028
     dict(
         exp="028",
-        claim="Expanded PCA (17 descriptors, 6 reps) explains 56.18% of variance in 2 PCs",
+        claim="Expanded PCA (17 descriptors, 6 reps) explains 56.07% of variance in 2 PCs",
         where="EXPERIMENTS.md Phase 8 (Exp 028)", readme=False, kind="value",
         source="log",
         pattern=r"PCA-B \(Expanded 17 descriptors\) -> PC1: [\d.]+%, PC2: [\d.]+%, Total: ([\d.]+)%",
-        recorded=56.18, tol=1.5,
-        note="Mostly seeded (default_rng(42)) but Karplus-Strong guitar plucks use unseeded "
-             "np.random.uniform (and short corpora are padded with unseeded noise); tol widened ~3x.",
+        recorded=56.07, tol=0.05,
+        note="Seeded, including the Karplus-Strong plucks and frame padding, since #42.",
     ),
     dict(
         exp="028",
-        claim="Polynomial model on (z1, z2) alone predicts pitch error at r = 0.549",
+        claim="Polynomial model on (z1, z2) alone predicts pitch error at r = 0.530",
         where="EXPERIMENTS.md Phase 8 (Exp 028); Key findings #12", readme=False, kind="value",
         source="log", pattern=r"Pitch Error Prediction \(PC1/PC2 only\)\s+-> Pearson r: ([-\d.]+)",
-        recorded=0.549, tol=0.03,
-        note="Partly unseeded (guitar corpus); tol widened.",
+        recorded=0.530, tol=0.005,
+        note="Seeded.",
     ),
     dict(
         exp="028",
-        claim="Polynomial model on (z1, z2) alone predicts onset failure at r = 0.539",
+        claim="Polynomial model on (z1, z2) alone predicts onset failure at r = 0.566",
         where="EXPERIMENTS.md Phase 8 (Exp 028); Key findings #12", readme=False, kind="value",
         source="log", pattern=r"Onset Error Prediction \(PC1/PC2 only\)\s+-> Pearson r: ([-\d.]+)",
-        recorded=0.539, tol=0.03,
-        note="Partly unseeded (guitar corpus); tol widened.",
+        recorded=0.566, tol=0.005,
+        note="Seeded.",
     ),
     # ------------------------------------------------------------------ 029
     dict(
         exp="029",
-        claim="PC1 is Order<->Disorder: r = -0.912 with spectral entropy",
+        claim="PC1 is Order<->Disorder: r = -0.913 with spectral entropy",
         where="EXPERIMENTS.md Phase 9 (Exp 029); Key findings #14", readme=False, kind="value",
         source="log", pattern=r"Spectral Entropy\s+\|\s+([-\d.]+)\s+\|",
-        recorded=-0.912, tol=0.03,
-        note="Partly unseeded (Karplus-Strong guitar from Exp 028). PCA axis sign is arbitrary (SVD), so a "
+        recorded=-0.913, tol=0.005,
+        note="Seeded, including the Exp 028 guitar. PCA axis sign is arbitrary (SVD), so a "
              "sign flip with the same magnitude would be a convention change, not a broken claim.",
     ),
     dict(
         exp="029",
-        claim="PC2 is Harmonic<->Transient: r = -0.642 with ZCR",
+        claim="PC2 is Harmonic<->Transient: r = -0.639 with ZCR",
         where="EXPERIMENTS.md Phase 9 (Exp 029); Key findings #14", readme=False, kind="value",
         source="log", pattern=r"ZCR\s+\|\s+[-\d.]+\s+\|\s+([-\d.]+)",
-        recorded=-0.642, tol=0.03,
-        note="Partly unseeded; PCA sign caveat as above.",
+        recorded=-0.639, tol=0.005,
+        note="Seeded; PCA sign caveat as above.",
     ),
     # ------------------------------------------------------------------ 030
     dict(
         exp="030",
-        claim="2-D PCA of 10 physical descriptors explains 63.55% of variance",
+        claim="2-D PCA of 10 physical descriptors explains 63.15% of variance",
         where="EXPERIMENTS.md Phase 10 (Exp 030); Key findings #16", readme=False, kind="value",
         source="log",
         pattern=r"PCA explained variance ratios -> PC1: [\d.]+%, PC2: [\d.]+%, Total: ([\d.]+)%",
-        recorded=63.55, tol=1.5,
-        note="Partly unseeded (Karplus-Strong guitar imported from Exp 028); tol widened.",
+        recorded=63.15, tol=0.05,
+        note="Seeded, including the Exp 028 guitar.",
     ),
     dict(
         exp="030",
-        claim="PC1 correlates r = 0.920 with spectral entropy (Order<->Disorder)",
+        claim="PC1 correlates r = 0.922 with spectral entropy (Order<->Disorder)",
         where="EXPERIMENTS.md Phase 10 (Exp 030)", readme=False, kind="value",
         source="log", pattern=r"Spectral Entropy\s+\|\s+([-\d.]+)\s+\|",
-        recorded=0.920, tol=0.03,
-        note="Partly unseeded; PCA sign arbitrary. Note Exp 029 reports -0.912 for the same axis meaning.",
+        recorded=0.922, tol=0.005,
+        note="Seeded; PCA sign arbitrary. Exp 029 reports -0.913 for the same axis meaning.",
     ),
     dict(
         exp="030",
         claim="PC2 correlates r = 0.840 with crest factor (Harmonic<->Transient)",
         where="EXPERIMENTS.md Phase 10 (Exp 030)", readme=False, kind="value",
         source="log", pattern=r"Crest Factor\s+\|\s+[-\d.]+\s+\|\s+([-\d.]+)",
-        recorded=0.840, tol=0.03,
-        note="Partly unseeded; PCA sign arbitrary.",
+        recorded=0.840, tol=0.005,
+        note="Seeded; PCA sign arbitrary.",
     ),
     # ------------------------------------------------------------------ 031
     dict(
@@ -2269,8 +2282,9 @@ NOTES = """\
   analysis but not the extraction behind the caches; a fresh run is #45.
 - 12 real-data experiments (045-051, 054-056, 058, 059) rewrote their summary JSON byte
   for byte; 052, 053, 057, 060 and 061 wrote new JSON whose claims all hold.
-- Every changed claim is in Exp 020-036 (#41-#43). Exp 001-008 were re-documented to match
-  what the scripts print and their noise is now seeded (#40). The two README headlines that had
+- Every changed claim is in Exp 020 and 036 (#41, #43). Exp 001-008 were re-documented to match
+  what the scripts print and their noise is now seeded (#40). Exp 025, 026 and 028-030 are
+  seeded, re-run and re-recorded (#42). The two README headlines that had
   changed (Exp 042, 044) moved because the core consensus has required a quorum of two
   since Exp 046 (#20); their numbers were re-recorded under the quorum and now hold (#39).
 - Exp 061 took 95 min here (the docs say about 30), Exp 060 22 min, Exp 051 20 min,

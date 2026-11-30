@@ -3,7 +3,7 @@ EXPERIMENT 028 — FAILURE MANIFOLD VALIDATION
 ======================================================================
 
 [STRETCH TEST 2] Loading and synthesizing diverse signal corpora...
-Loading real vocals from /Users/user/Documents/representation-fragility-lab/Clean_vocal.wav...
+Loading real vocals from /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/Clean_vocal.wav...
 Loading Speech example ('libri1')...
 Loading Piano example ('pistachio')...
 Loading Drums example ('choice')...
@@ -20,26 +20,26 @@ Corpora sizes loaded:
 [STRETCH TEST 1] Extracting 17 failure descriptors & computing representation similarities...
 
 Running parallel PCA mappings to compare topologies...
-PCA-A (Original 11 descriptors) -> PC1: 41.42%, PC2: 10.76%, Total: 52.17%
-PCA-B (Expanded 17 descriptors) -> PC1: 37.74%, PC2: 18.36%, Total: 56.10%
+PCA-A (Original 11 descriptors) -> PC1: 41.33%, PC2: 11.24%, Total: 52.57%
+PCA-B (Expanded 17 descriptors) -> PC1: 37.64%, PC2: 18.43%, Total: 56.07%
 
 Running K-Means (k=5) on the expanded PCA-B manifold...
 Cluster  Size  STFT   ACF    Cep    CQT    CWT    Mel    Profile Label
 ----------------------------------------------------------------------------------------
-C0       282   0.586  0.587  0.159  0.780  0.830  0.693  Mixed Degradation boundary
-C1       584   0.805  0.760  0.585  0.850  0.905  0.801  Mixed Degradation boundary
-C2       622   0.918  0.890  0.727  0.941  0.962  0.907  Mixed Degradation boundary
-C3       380   0.924  0.914  0.660  0.937  0.955  0.935  Mixed Degradation boundary
-C4       132   0.172  0.086  0.029  0.211  0.126  0.053  Stochastic Noise Collapse
+C0       269   0.592  0.596  0.156  0.788  0.836  0.704  Mixed Degradation boundary
+C1       598   0.806  0.760  0.580  0.851  0.908  0.799  Mixed Degradation boundary
+C2       612   0.915  0.888  0.721  0.939  0.958  0.904  Mixed Degradation boundary
+C3       385   0.925  0.912  0.668  0.939  0.956  0.932  Mixed Degradation boundary
+C4       136   0.176  0.092  0.036  0.216  0.134  0.060  Stochastic Noise Collapse
 
 [STRETCH TEST 4] Validating predictive power of the manifold coordinates...
-Pitch Error Prediction (PC1/PC2 only)    -> Pearson r: 0.526, R^2: 0.267
-Onset Error Prediction (PC1/PC2 only)    -> Pearson r: 0.552, R^2: 0.300
-STFT Similarity Routing Prediction        -> Pearson r: 0.748, R^2: 0.557
-ACF Similarity Routing Prediction         -> Pearson r: 0.619, R^2: 0.380
-Cepstrum Similarity Routing Prediction    -> Pearson r: 0.545, R^2: 0.294
+Pitch Error Prediction (PC1/PC2 only)    -> Pearson r: 0.530, R^2: 0.266
+Onset Error Prediction (PC1/PC2 only)    -> Pearson r: 0.566, R^2: 0.318
+STFT Similarity Routing Prediction        -> Pearson r: 0.757, R^2: 0.567
+ACF Similarity Routing Prediction         -> Pearson r: 0.629, R^2: 0.389
+Cepstrum Similarity Routing Prediction    -> Pearson r: 0.555, R^2: 0.304
 
 Generating validation plots...
 
-Saved validation plot: /Users/user/Documents/representation-fragility-lab/results/exp028_failure_manifold_validation.png
+Saved validation plot: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp028_failure_manifold_validation.png
 ======================================================================

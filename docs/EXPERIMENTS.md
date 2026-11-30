@@ -243,13 +243,15 @@ Replaced handcrafted heuristic confidence metrics with a data-driven model that 
 - **Testing**: Evaluated predictions on an independent vibrato sweep across 4 conditions (Clean, Noisy $\sigma=0.20$, Filtered LP=400Hz, and Distorted clipping=0.10). Fused pitch estimates using weights computed inversely proportional to the predicted errors: $w_i = \frac{1}{\text{Error}_i + 0.05}$.
 
 **Results (Mean Absolute Error in Semitones)**:
-- **Clean**: STFT = 0.891, ACF = 0.922, Cepstrum = 3.402, Reactive = 1.634, **Learned Manifold = 0.909** ◀
-- **Noisy**: STFT = 0.891, ACF = 0.926, Cepstrum = 1.738, Reactive = 0.910, **Learned Manifold = 0.912** ◀
-- **Filtered**: STFT = 0.891, ACF = 0.925, Cepstrum = 3.921, Reactive = 1.796, **Learned Manifold = 0.926** ◀
+- **Clean**: STFT = 0.891, ACF = 0.922, Cepstrum = 3.402, Reactive = 1.634, **Learned Manifold = 0.980** ◀
+- **Noisy**: STFT = 0.886, ACF = 0.916, Cepstrum = 2.025, Reactive = 0.895, **Learned Manifold = 0.898** ◀
+- **Filtered**: STFT = 0.891, ACF = 0.925, Cepstrum = 3.921, Reactive = 1.796, **Learned Manifold = 0.924** ◀
 - **Distorted**: STFT = 0.891, ACF = 0.924, Cepstrum = 5.936, Reactive = 0.869, **Learned Manifold = 0.894** ◀
 
 **Key Finding**:
-Predicting estimation error directly from signal features is highly effective. The models achieved strong correlations with true errors (e.g. $r = 0.73$ for Cepstrum in Clean; $r = 0.61$ in Distorted), letting the system mutely bypass degraded representations (like Cepstrum under filtering and clipping) and match or exceed the single-best estimator under every condition. This changes confidence from a reactive heuristic to a learned estimate of future failure.
+Predicting estimation error from signal features lets the fusion bypass a failing Cepstrum (filtering, clipping) and beats the reactive hybrid where the Cepstrum fails on clean or filtered input (0.980 vs 1.634, 0.924 vs 1.796). It does not beat the best single estimator: STFT-only is better in all four conditions, and the reactive hybrid is slightly better in noise and under distortion. The predicted Cepstrum error follows the true one in Clean ($r = 0.61$) and Distorted ($r = 0.59$) but not in Noisy ($r = -0.06$) or Filtered ($r = -0.14$).
+
+The noise was unseeded until #42 and the numbers above are for the fixed seed (42). Over 20 other seeds the learned error stays within 0.967–1.018 (Clean), 0.894–0.909 (Noisy), 0.924–0.926 (Filtered) and 0.894 (Distorted); the 0.909 and $r = 0.73$ first recorded for Clean are outside what any of them gives.
 
 ---
 
@@ -262,13 +264,15 @@ Evaluated the transferability of learned failure manifolds across tasks by train
 - **Baselines**: Compared against STFT-only, ACF-only, Cepstrum-only, Reactive, and an Onset-Trained Meta baseline.
 
 **Results (Onset Detection F1-Scores)**:
-- **Clean**: STFT = 1.000, ACF = 0.933, Cepstrum = 0.889, Reactive = 1.000, Meta = 0.941, **Cross-Task Transferred = 1.000**
-- **Noisy**: STFT = 1.000, ACF = 0.000, Cepstrum = 0.593, Reactive = 0.000, Meta = 0.125, **Cross-Task Transferred = 0.000**
+- **Clean**: STFT = 1.000, ACF = 0.933, Cepstrum = 0.889, Reactive = 1.000, Meta = 0.941, **Cross-Task Transferred = 0.941**
+- **Noisy**: STFT = 1.000, ACF = 0.000, Cepstrum = 0.636, Reactive = 0.000, Meta = 0.125, **Cross-Task Transferred = 0.125**
 - **Filtered**: STFT = 0.769, ACF = 0.933, Cepstrum = 0.600, Reactive = 0.824, Meta = 0.889, **Cross-Task Transferred = 1.000**
 - **Distorted**: STFT = 1.000, ACF = 0.933, Cepstrum = 0.640, Reactive = 1.000, Meta = 1.000, **Cross-Task Transferred = 1.000**
 
 **Key Finding**:
-Cross-task transfer succeeded completely under filtering and distortion, where the pitch-trained model correctly muted the degraded Cepstrum representation and achieved **F1 = 1.000** (beating the task-specific Meta baseline). However, transfer failed in noise (Cross F1 = 0.000 vs. STFT F1 = 1.000) due to a task discrepancy: ACF is pitch-robust (periodicity remains stable) but onset-fragile (periodicity change detection collapses). This proves that **representation failure geometry is universal for structural collapse (filtering/distortion), but task-dependent for noise robustness**.
+Cross-task transfer worked under filtering and distortion, where the pitch-trained model muted the degraded Cepstrum representation and reached **F1 = 1.000** (beating the task-specific Meta baseline under filtering, equal to it under distortion). However, transfer failed in noise (Cross F1 = 0.125 vs. STFT F1 = 1.000) due to a task discrepancy: ACF is pitch-robust (periodicity remains stable) but onset-fragile (periodicity change detection collapses). This proves that **representation failure geometry is universal for structural collapse (filtering/distortion), but task-dependent for noise robustness**.
+
+The noise was unseeded until #42; the numbers above are for the fixed seed (42). The test has 8 onsets, so one missed onset moves F1 a lot: over 20 other seeds Cross F1 is 1.000 under filtering every time, 1.000 (10 seeds) or 0.875 (10) under distortion, 0.941 or 1.000 in Clean, and 0.000–0.471 in noise.
 
 ---
 
@@ -285,10 +289,10 @@ Abstracted away specific downstream tasks to evaluate representation failures di
 
 #### Exp 028 — Failure Manifold Validation
 Stress-tested the universality and predictive power of the failure manifold under highly diverse conditions.
-- **Test 1: New Representations**: Added CQT, custom complex Morlet Wavelet CWT, and Mel spectrograms. The expanded PCA (17 descriptors) explained **56.18% of total variance** (PC1: 37.77%, PC2: 18.41%), showing the topology remained stable.
+- **Test 1: New Representations**: Added CQT, custom complex Morlet Wavelet CWT, and Mel spectrograms. The expanded PCA (17 descriptors) explained **56.07% of total variance** (PC1: 37.64%, PC2: 18.43%), showing the topology remained stable.
 - **Test 2: New Signals**: Sampled 2,000 frames from real vocals, speech, piano, drums, and physical Karplus-Strong guitar plucks.
 - **Test 3: New Perturbations**: Added dynamic range compression, soft saturation, bitcrushing, and MP3 quantization. K-Means ($k=5$) partitioned the manifold into the same universal regions (Stochastic Noise Collapse, Periodicity Collapse, and Healthy zones).
-- **Test 4: Predictive Power**: Trained degree-2 polynomial Ridge regression *purely* on 2D coordinates. Successfully predicted pitch estimation error ($r = 0.549$) and onset detection failure ($r = 0.539$), proving the manifold coordinates are highly functional.
+- **Test 4: Predictive Power**: Trained degree-2 polynomial Ridge regression *purely* on 2D coordinates. Successfully predicted pitch estimation error ($r = 0.530$) and onset detection failure ($r = 0.566$), proving the manifold coordinates are highly functional.
 
 ---
 
@@ -296,10 +300,10 @@ Stress-tested the universality and predictive power of the failure manifold unde
 
 #### Exp 029 — Failure Trajectories
 Mapped paths through the failure manifold to treat representation collapse as a continuous dynamical system, validated clusters, interpreted the axes physically, and built a DSP control layer.
-- **DBSCAN Clustering**: DBSCAN in pure NumPy ($\epsilon=0.35$, `min_samples=15`) successfully discovered the density-based *Stochastic Noise Collapse* cluster (STFT=0.159, ACF=0.075, Cep=-0.008), proving the clusters are physical realities, not K-Means artifacts.
+- **DBSCAN Clustering**: DBSCAN in pure NumPy ($\epsilon=0.35$, `min_samples=15`) successfully discovered the density-based *Stochastic Noise Collapse* cluster (STFT=0.174, ACF=0.078, Cep=0.049), proving the clusters are physical realities, not K-Means artifacts.
 - **Axis Semantics**: Correlated PCA axes with physical signal descriptors:
-  - *PC1 Axis (r = -0.912 with Spectral Entropy; r = 0.483 with SNR)*: Maps **Order ↔ Disorder**.
-  - *PC2 Axis (r = -0.642 with ZCR; r = 0.339 with Periodicity)*: Maps **Harmonic ↔ Transient**.
+  - *PC1 Axis (r = -0.913 with Spectral Entropy; r = 0.469 with SNR)*: Maps **Order ↔ Disorder**. The sign of a PCA axis is arbitrary: Exp 030 finds the same axis with r = +0.922.
+  - *PC2 Axis (r = -0.639 with ZCR; r = 0.333 with Periodicity)*: Maps **Harmonic ↔ Transient**.
 - **Continuous Trajectories**: Projected 50-step continuous degradation paths (Vocals + Noise, Guitar + Lowpass, Piano + Saturation) onto the manifold, showing smooth paths moving from the Healthy Zone into specific collapse regions.
 - **DSP Navigation**: Created a coordinate-gated recommendation engine that outputs active parameters (window size, weights, gating) as signals travel along the manifold trajectories.
 
@@ -310,7 +314,7 @@ Mapped paths through the failure manifold to treat representation collapse as a 
 #### Exp 030 — Universal Audio State Space
 Investigated whether the failure manifold maps the specific boundaries of representations or the physical geometry of audio itself.
 - **Physical Feature Space**: Bypassed representation similarities and failure metrics entirely. Extracted 10 pure physical signal descriptors (spectral entropy, flatness, ZCR, harmonic ratio, crest factor, periodicity, spectral rolloff, Hoyer sparsity, time-domain kurtosis, sub-frame amplitude modulation) across 2,000 frames from 10 distinct audio classes.
-- **Topological Reconstruction**: Fitting a 2D PCA explained **63.55%** of the physical variance. Correlating axes confirmed PC1 represents *Order ↔ Disorder* ($r = 0.920$ with Spectral Entropy) and PC2 represents *Harmonic ↔ Transient/Peakiness* ($r = 0.840$ with Crest Factor).
+- **Topological Reconstruction**: Fitting a 2D PCA explained **63.15%** of the physical variance. Correlating axes confirmed PC1 represents *Order ↔ Disorder* ($r = 0.922$ with Spectral Entropy) and PC2 represents *Harmonic ↔ Transient/Peakiness* ($r = 0.840$ with Crest Factor).
 - **Trajectory Mapping**: Projecting the continuous sweeps from Exp 029 (Vocals + Noise, Guitar + Lowpass, Piano + Saturation) onto the physical state space replicated the exact same paths and terminal collapse states.
 
 **Key Finding**:
@@ -1737,17 +1741,17 @@ Seven retune speeds on the same confidence-gated tuner (0 ms → 500 ms).
 5. A linear meta-layer (10 features → 3 weights) can learn optimal fusion weights from data, outperforming hand-written routing rules by a factor of ~5×.
 6. Confidence signals built for pitch estimation transfer directly to musical decision making (note commitment gating).
 7. **Heuristics vs Learned Error**: Confidence does not need to be handcrafted. A model trained to predict estimation error directly from multidimensional physical features (the failure manifold) can dynamically route weights with high accuracy, transforming confidence into a learned estimate of future failure.
-8. **Cross-Task Generalisation**: Representation failure geometry is highly universal for structural collapses (filtering and distortion), enabling a failure model trained entirely on pitch tracking to route onset detection weights with perfect F1 accuracy. However, task-dependent differences in noise robustness (e.g. ACF is pitch-robust but onset-fragile) represent the fundamental limit of cross-task transfer.
+8. **Cross-Task Generalisation**: Representation failure geometry is highly universal for structural collapses (filtering and distortion), enabling a failure model trained entirely on pitch tracking to route onset detection weights with F1 = 1.000 under filtering and 0.875–1.000 under distortion, depending on the noise seed. However, task-dependent differences in noise robustness (e.g. ACF is pitch-robust but onset-fragile) represent the fundamental limit of cross-task transfer.
 
 ### On Failure Manifolds
 9. **Universal Task-Independent Collapse Regions**: When mapping representation failures directly, K-Means clustering in a low-dimensional PCA space of 11 signal descriptors reveals distinct, well-defined collapse zones (such as Noise/Stochastic Collapse and Harmonic/Periodicity Collapse) that exist independently of the downstream DSP task.
 10. **Failure Topology**: Representation failure is not a chaotic, unstructured process; rather, it occupies a highly structured, low-dimensional landscape where 69.55% of physical feature variance is explained by the first two principal components.
 11. **Universality of Failure Topology**: Stress-testing the failure manifold under highly diverse signals (singing voice, speech, piano, drums, guitar) and representations (CQT, Wavelet CWT, Mel Spectrogram) reveals that the 2D layout and collapse regions are a universal physical reality.
-12. **Coordinate Gated Failure Prediction**: A simple polynomial regression model trained *solely* on the 2D manifold coordinates $(z_1, z_2)$ successfully predicts downstream pitch estimation error ($r = 0.549$) and onset detection failure ($r = 0.539$), proving that the failure manifold is not just descriptive but has significant predictive utility.
+12. **Coordinate Gated Failure Prediction**: A simple polynomial regression model trained *solely* on the 2D manifold coordinates $(z_1, z_2)$ successfully predicts downstream pitch estimation error ($r = 0.530$) and onset detection failure ($r = 0.566$), proving that the failure manifold is not just descriptive but has significant predictive utility.
 13. **Density Cluster Authenticity**: DBSCAN verification confirms that the discovered collapse regions (such as Noise Collapse and Periodicity Collapse) correspond to density-based physical realities, not K-Means spherical clustering artifacts.
-14. **Semantic Axis Mapping**: The failure manifold axes have explicit physical meaning: PC1 maps **Order ↔ Disorder** (r = -0.912 with Spectral Entropy), and PC2 maps **Harmonic ↔ Transient** (r = -0.642 with ZCR).
+14. **Semantic Axis Mapping**: The failure manifold axes have explicit physical meaning: PC1 maps **Order ↔ Disorder** (r = -0.913 with Spectral Entropy; the sign is arbitrary), and PC2 maps **Harmonic ↔ Transient** (r = -0.639 with ZCR).
 15. **Manifold Trajectory Flow**: Continuous degradation sweeps (noise, filtering, saturation) trace smooth, directional paths through the manifold, turning the failure manifold into a coordinate-gated DSP navigation control layer.
-16. **Representation-Independent Failure Manifold**: Experiment 030 proves that the failure manifold is not an artifact of representation algorithms but a projection of the **Universal Audio State Space** itself. The 2D PCA constructed purely from 10 physical signal descriptors (explaining 63.55% of the feature variance) reconstructs the exact same manifold topology, density clusters, and continuous trajectories, showing that representation failure is physically dictated by the state of the audio itself.
+16. **Representation-Independent Failure Manifold**: Experiment 030 proves that the failure manifold is not an artifact of representation algorithms but a projection of the **Universal Audio State Space** itself. The 2D PCA constructed purely from 10 physical signal descriptors (explaining 63.15% of the feature variance) reconstructs the exact same manifold topology, density clusters, and continuous trajectories, showing that representation failure is physically dictated by the state of the audio itself.
 17. **Assumption Surfaces & Nested Geometry**: Experiment 031 demonstrates that representation boundaries form a nested geometric topology. The Cepstrum has the most fragile, narrowest safe zone; Wavelets have the largest, most robust safe zone due to multiscale locality. Polynomial models can predict safety contours in real-time, enabling a coordinate-gated DSP paradigm.
 18. **Production-Ready Framework API**: Experiment 032 validates that the Universal Audio State Space and Assumption Surfaces can be compiled into a lightweight framework API (`src/framework`) that runs in sub-milliseconds, outputting coordinate mapping, semantic region identification, and optimal parameter recommendations on-the-fly.
 19. **Practical DSP Improvement**: Experiment 033 proves the framework is instrumentally useful: zero regressions across clean, vibrato, and transient conditions; complete elimination of the 2.33% GER in the noise-collapse segment; sub-millisecond overhead (~0.3 ms/frame). A developer can drop one call — `state = engine.analyze(frame, sr)` — into any YIN pipeline and immediately gain robustness.

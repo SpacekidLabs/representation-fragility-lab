@@ -338,7 +338,7 @@
       "exp025_learning_failure_manifold.png"
     ],
     "script": "src/experiments/exp025_learning_failure_manifold.py",
-    "seconds": 3.1,
+    "seconds": 3.6,
     "skipped_datasets": []
   },
   "026": {
@@ -374,7 +374,7 @@
       "exp028_failure_manifold_validation.png"
     ],
     "script": "src/experiments/exp028_failure_manifold_validation.py",
-    "seconds": 66.8,
+    "seconds": 42.6,
     "skipped_datasets": []
   },
   "029": {
@@ -386,7 +386,7 @@
       "exp029_failure_trajectories.png"
     ],
     "script": "src/experiments/exp029_failure_trajectories.py",
-    "seconds": 59.0,
+    "seconds": 49.4,
     "skipped_datasets": []
   },
   "030": {
