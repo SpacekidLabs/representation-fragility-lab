@@ -180,8 +180,9 @@ def run_adaptive_tuner_prototype():
     tuners = ["acf", "stft", "hybrid", "meta"]
     
     # We will log the pitch tracks and meta weights for visualization on the clean/noisy signals
-    logged_tracks = {cond: {tuner: [] for tuner in tuners} for cond in ["clean", "noisy"]}
-    logged_meta_weights = [] # For noisy condition
+    logged_tracks = {cond: {tuner: [] for tuner in tuners} for cond in conditions}
+    logged_meta_raw = {cond: [] for cond in conditions} # Predicted weights before clipping
+    logged_meta_weights = {cond: [] for cond in conditions}
     
     for cond_name, audio_signal in conditions.items():
         print(f"\nProcessing vocal condition: {cond_name.upper()}...")
@@ -256,12 +257,10 @@ def run_adaptive_tuner_prototype():
                     
                     detected_pitch = hybrid_pitch_estimate([p_acf, p_cep, p_stft], w_pred)
                     
-                    if cond_name == "noisy":
-                        logged_meta_weights.append(w_pred)
+                    logged_meta_raw[cond_name].append(y_pred)
+                    logged_meta_weights[cond_name].append(w_pred)
                 
-                # Log tracks for clean/noisy
-                if cond_name in ["clean", "noisy"]:
-                    logged_tracks[cond_name][tuner_name].append(detected_pitch)
+                logged_tracks[cond_name][tuner_name].append(detected_pitch)
                 
                 # 2. Pitch correction mapping to nearest target note (Scale A major: A, B, C#, D, E, F#, G#)
                 # A chromatic scale target is cleaner and simpler for a general prototype:
@@ -328,7 +327,7 @@ def run_adaptive_tuner_prototype():
     
     # Panel 2: The "Internal Brain" - Exposing the Representation Weights
     ax2 = axes[1]
-    w_log = np.array(logged_meta_weights)
+    w_log = np.array(logged_meta_weights["noisy"])
     ax2.stackplot(t_frames, w_log[:, 0], w_log[:, 1], w_log[:, 2], 
                   labels=["ACF Weight", "Cepstrum Weight", "STFT Weight"], 
                   colors=["#377eb8", "#e7298a", "#a6d854"], alpha=0.75)
@@ -375,6 +374,19 @@ def run_adaptive_tuner_prototype():
     print(f"  ACF-only Tuner  : {np.mean(acf_err):.2f} Hz")
     print(f"  STFT-only Tuner : {np.mean(stft_err):.2f} Hz")
     print(f"  Adaptive Tuner  : {np.mean(meta_err):.2f} Hz")
+    print("-" * 60)
+    print("Mean Deviation by Condition (Hz):")
+    for cond in conditions:
+        errs = {name: np.mean(np.abs(np.array(logged_tracks[cond][name]) - target_p_frames)) for name in tuners}
+        print(f"  {cond:<10} ACF: {errs['acf']:.2f} | STFT: {errs['stft']:.2f} | "
+              f"Hybrid: {errs['hybrid']:.2f} | Adaptive: {errs['meta']:.2f}")
+    print("Adaptive Tuner Weights by Condition (mean after clipping):")
+    for cond in conditions:
+        w_acf, w_cep, w_stft = np.mean(logged_meta_weights[cond], axis=0)
+        stft_neg = 100 * np.mean(np.array(logged_meta_raw[cond])[:, 2] < 0)
+        same = 100 * np.mean(np.array(logged_tracks[cond]["meta"]) == np.array(logged_tracks[cond]["acf"]))
+        print(f"  {cond:<10} ACF: {w_acf:.3f} | Cepstrum: {w_cep:.3f} | STFT: {w_stft:.3f} | "
+              f"STFT predicted negative: {stft_neg:.0f}% of frames | same pitch as ACF: {same:.0f}% of frames")
     print("-" * 60)
 
 if __name__ == "__main__":

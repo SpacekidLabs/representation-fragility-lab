@@ -429,6 +429,7 @@ def run_meta_representation_experiment():
     print(f"Mean Reactive Pitch Error: {np.mean(reactive_errors):.2f} Hz")
     print(f"Mean Adaptive Pitch Error: {np.mean(adaptive_errors):.2f} Hz")
     print(f"Mean Meta Pitch Error: {np.mean(meta_errors):.2f} Hz")
+    print(f"Reduction vs Reactive: {100 * (1 - np.mean(meta_errors) / np.mean(reactive_errors)):.1f}%")
     
     idx1 = np.where(frame_times < 1.5)[0]
     idx2 = np.where((frame_times >= 1.5) & (frame_times < 3.0))[0]
@@ -437,6 +438,9 @@ def run_meta_representation_experiment():
     print(f"Segment 1 Mean Error -> Reactive: {np.mean(reactive_errors[idx1]):.2f} Hz | Adaptive: {np.mean(adaptive_errors[idx1]):.2f} Hz | Meta: {np.mean(meta_errors[idx1]):.2f} Hz")
     print(f"Segment 2 Mean Error -> Reactive: {np.mean(reactive_errors[idx2]):.2f} Hz | Adaptive: {np.mean(adaptive_errors[idx2]):.2f} Hz | Meta: {np.mean(meta_errors[idx2]):.2f} Hz")
     print(f"Segment 3 Mean Error -> Reactive: {np.mean(reactive_errors[idx3]):.2f} Hz | Adaptive: {np.mean(adaptive_errors[idx3]):.2f} Hz | Meta: {np.mean(meta_errors[idx3]):.2f} Hz")
+    for seg, idx in enumerate([idx1, idx2, idx3], start=1):
+        w_acf, w_cep, w_stft = np.mean(meta_weights[idx], axis=0)
+        print(f"Segment {seg} Mean Meta Weights -> ACF: {w_acf:.3f} | Cepstrum: {w_cep:.3f} | STFT: {w_stft:.3f}")
 
 if __name__ == "__main__":
     run_meta_representation_experiment()

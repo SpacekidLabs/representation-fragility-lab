@@ -1,7 +1,7 @@
 ============================================================
 RUNNING EXPERIMENT 020: ADAPTIVE TUNER ON REAL VOCAL
 ============================================================
-Loading real vocal snippet from: /Users/user/Documents/representation-fragility-lab/Clean_vocal.wav
+Loading real vocal snippet from: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/Clean_vocal.wav
 Loaded vocal duration: 1.91 seconds at 22050 Hz sample rate.
 Generating vocal perturbation classes for real vocal...
 Training the Meta-Representation layer on the fly...
@@ -9,8 +9,6 @@ Meta-Representation training complete.
 
 Processing real vocal condition: CLEAN...
   Running ACF tuner pitch correction...
-/Users/user/Documents/representation-fragility-lab/.venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
-  return super().__call__(*args, **kws)
 /Users/user/Documents/representation-fragility-lab/.venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
   return super().__call__(*args, **kws)
   Running STFT tuner pitch correction...
@@ -40,10 +38,24 @@ Generating visual report and plot for real vocal...
 REAL VOCAL EXPERIMENT 020 RUN SUCCESSFUL!
 ------------------------------------------------------------
 Generated WAV audio outputs saved to: results/audio/
-Generated Exposer brain visualization saved to: /Users/user/Documents/representation-fragility-lab/results/exp020_real_tuner.png
+Generated Exposer brain visualization saved to: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp020_real_tuner.png
 ------------------------------------------------------------
 Mean Tuning Deviation to Target Notes (Real Noisy Vocal):
   ACF-only Tuner  : 34.73 Hz
   STFT-only Tuner : 24.42 Hz
   Adaptive Tuner  : 34.73 Hz
+------------------------------------------------------------
+Mean Deviation by Condition (Hz):
+  clean      ACF: 6.90 | STFT: 42.08 | Hybrid: 6.90 | Adaptive: 6.90
+  noisy      ACF: 34.73 | STFT: 24.42 | Hybrid: 34.73 | Adaptive: 34.73
+  filtered   ACF: 21.37 | STFT: 20.07 | Hybrid: 15.45 | Adaptive: 21.37
+  distorted  ACF: 8.65 | STFT: 44.13 | Hybrid: 8.65 | Adaptive: 8.80
+Adaptive Tuner Weights by Condition (mean after clipping):
+  clean      ACF: 1.000 | Cepstrum: 0.000 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  noisy      ACF: 0.972 | Cepstrum: 0.028 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  filtered   ACF: 1.000 | Cepstrum: 0.000 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  distorted  ACF: 0.837 | Cepstrum: 0.143 | STFT: 0.020 | STFT predicted negative: 97% of frames | same pitch as ACF: 97% of frames
+Clean Adaptive track: 10 target notes across 34 frames, 339 to 735 Hz (median 428 Hz)
+Last 8 frames, clean: ACF: 5.95 | STFT: 146.96 | Adaptive: 5.95 Hz
+Last 8 frames, noisy: ACF: 94.35 | STFT: 73.25 | Adaptive: 94.35 Hz
 ------------------------------------------------------------

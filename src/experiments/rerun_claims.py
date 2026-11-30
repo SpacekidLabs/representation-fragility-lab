@@ -216,8 +216,25 @@ CLAIMS = [
         left=dict(source="log", pattern=r"Mean Adaptive Pitch Error:\s+([-\d.]+) Hz"),
         op="<",
         right=dict(source="log", pattern=r"Mean Reactive Pitch Error:\s+([-\d.]+) Hz"),
-        note="Seeded. Docs give a percentage, script prints Hz: 41.34 vs 62.83 Hz = 34.2% reduction (matches). "
-             "Undocumented: adaptive is worse in segment 2 (11.53 vs 7.63 Hz).",
+        note="Seeded. Docs give a percentage, script prints Hz: 41.34 vs 62.83 Hz = 34.2% reduction.",
+    ),
+    dict(
+        exp="017", kind="value", readme=False,
+        claim="Adaptive routing reduces the mean error by 34%",
+        where="EXPERIMENTS.md Phase 2 (Exp 017)",
+        source="log",
+        pattern=r"Reduction vs Reactive: ([-\d.]+)%",
+        recorded=34.2, tol=0.1,
+        note="Seeded.",
+    ),
+    dict(
+        exp="017", kind="relation", readme=False,
+        claim="Adaptive is worse than reactive in the vibrato segment",
+        where="EXPERIMENTS.md Phase 2 (Exp 017)",
+        left=dict(source="log", pattern=r"Segment 2 .*Adaptive: ([-\d.]+)"),
+        op=">",
+        right=dict(source="log", pattern=r"Segment 2 .*Reactive: ([-\d.]+)"),
+        note="Seeded.",
     ),
     # ---------------- Exp 018 ----------------
     dict(
@@ -227,8 +244,7 @@ CLAIMS = [
         left=dict(source="log", pattern=r"Mean Meta Pitch Error:\s+([-\d.]+) Hz"),
         op="<",
         right=dict(source="log", pattern=r"Mean Reactive Pitch Error:\s+([-\d.]+) Hz"),
-        note="Seeded. 6.81 vs 62.83 Hz = 89.2% reduction (matches). '100% weight to STFT under extreme noise' is "
-             "not printed. Undocumented: meta is worst of the three in segment 2 (16.05 Hz).",
+        note="Seeded. 6.81 vs 62.83 Hz = 89.2% reduction.",
     ),
     dict(
         exp="018", kind="relation", readme=False,
@@ -238,6 +254,33 @@ CLAIMS = [
         op="<",
         right=dict(source="log", pattern=r"Mean Adaptive Pitch Error:\s+([-\d.]+) Hz"),
         note="Seeded. 6.81 vs 41.34 Hz in current log.",
+    ),
+    dict(
+        exp="018", kind="value", readme=False,
+        claim="Learned meta-layer reduces the mean error by 89%",
+        where="EXPERIMENTS.md Phase 2 (Exp 018)",
+        source="log",
+        pattern=r"Reduction vs Reactive: ([-\d.]+)%",
+        recorded=89.2, tol=0.1,
+        note="Seeded.",
+    ),
+    dict(
+        exp="018", kind="value", readme=False,
+        claim="87% of the weight goes to STFT under extreme noise",
+        where="EXPERIMENTS.md Phase 2 (Exp 018)",
+        source="log",
+        pattern=r"Segment 3 Mean Meta Weights .*STFT: ([-\d.]+)",
+        recorded=0.873, tol=0.005,
+        note="Seeded. The docs said 100% until #41.",
+    ),
+    dict(
+        exp="018", kind="relation", readme=False,
+        claim="Meta-layer is worse than reactive in the vibrato segment",
+        where="EXPERIMENTS.md Phase 2 (Exp 018)",
+        left=dict(source="log", pattern=r"Segment 2 Mean Error .*Meta: ([-\d.]+)"),
+        op=">",
+        right=dict(source="log", pattern=r"Segment 2 Mean Error .*Reactive: ([-\d.]+)"),
+        note="Seeded.",
     ),
     # ---------------- Exp 019 ----------------
     dict(
@@ -256,8 +299,7 @@ CLAIMS = [
         source="log",
         pattern=r"Adaptive Tuner\s*:\s*([-\d.]+) Hz",
         recorded=6.0, tol=0.5,
-        note="Seeded. Log prints 6.17, identical to ACF-only tuner (6.17), i.e. the meta tuner effectively "
-             "just picks ACF; docs credit learned negative STFT weights.",
+        note="Seeded. Log prints 6.17, identical to the ACF-only tuner.",
     ),
     dict(
         exp="019", kind="relation", readme=False,
@@ -268,6 +310,33 @@ CLAIMS = [
         right=dict(source="log", pattern=r"STFT-only Tuner\s*:\s*([-\d.]+) Hz"),
         note="Seeded.",
     ),
+    dict(
+        exp="019", kind="relation", readme=False,
+        claim="Adaptive tuner is no better than ACF-only on the noisy voice",
+        where="EXPERIMENTS.md Phase 3 (Exp 019)",
+        left=dict(source="log", pattern=r"Adaptive Tuner\s*:\s*([-\d.]+) Hz"),
+        op=">=",
+        right=dict(source="log", pattern=r"ACF-only Tuner\s*:\s*([-\d.]+) Hz"),
+        note="Seeded. Equal: it picks the ACF pitch on every frame.",
+    ),
+    dict(
+        exp="019", kind="value", readme=False,
+        claim="The meta-layer predicts a negative STFT weight on 100% of the noisy frames",
+        where="EXPERIMENTS.md Phase 3 (Exp 019)",
+        source="log",
+        pattern=r"noisy .*STFT predicted negative: ([-\d.]+)%",
+        recorded=100, tol=0,
+        note="Seeded.",
+    ),
+    dict(
+        exp="019", kind="value", readme=False,
+        claim="The adaptive tuner picks the ACF pitch on 100% of the noisy frames",
+        where="EXPERIMENTS.md Phase 3 (Exp 019)",
+        source="log",
+        pattern=r"noisy .*same pitch as ACF: ([-\d.]+)%",
+        recorded=100, tol=0,
+        note="Seeded.",
+    ),
     # ---------------- Exp 020 ----------------
     dict(
         exp="020", kind="value", readme=False,
@@ -276,19 +345,61 @@ CLAIMS = [
         source="log",
         pattern=r"Loaded vocal duration:\s+([\d.]+) seconds",
         recorded=1.91, tol=0.01,
-        note="Needs Clean_vocal.wav, untracked since commit 534bb0b (present locally). Docs' '~90% weight to "
-             "ACF' and '10 target notes across 34 frames' are not printed by this script.",
+        note="Needs Clean_vocal.wav, untracked since commit 534bb0b (present locally).",
     ),
     dict(
         exp="020", kind="relation", readme=False,
-        claim="On the real vocal the meta tuner holds where STFT fails (adaptive error <= STFT-only error)",
+        claim="Clean vocal: the meta tuner holds where STFT fails (adaptive error < STFT-only error)",
+        where="EXPERIMENTS.md Phase 3 (Exp 020)",
+        left=dict(source="log", pattern=r"clean\s+ACF: .*Adaptive: ([-\d.]+)"),
+        op="<",
+        right=dict(source="log", pattern=r"clean\s+ACF: .*STFT: ([-\d.]+) \| Hybrid"),
+        note="Seeded. Needs Clean_vocal.wav. The reference is the meta tuner's own clean track.",
+    ),
+    dict(
+        exp="020", kind="relation", readme=False,
+        claim="Clean vocal, last 8 frames: STFT collapses, the meta tuner holds",
+        where="EXPERIMENTS.md Phase 3 (Exp 020)",
+        left=dict(source="log", pattern=r"Last \d+ frames, clean: .*Adaptive: ([-\d.]+)"),
+        op="<",
+        right=dict(source="log", pattern=r"Last \d+ frames, clean: .*STFT: ([-\d.]+)"),
+        note="Seeded. Needs Clean_vocal.wav.",
+    ),
+    dict(
+        exp="020", kind="relation", readme=False,
+        claim="Noisy vocal: the adaptive tuner is worse than STFT-only",
         where="EXPERIMENTS.md Phase 3 (Exp 020)",
         left=dict(source="log", pattern=r"Adaptive Tuner\s*:\s*([-\d.]+) Hz"),
-        op="<=",
+        op=">",
         right=dict(source="log", pattern=r"STFT-only Tuner\s*:\s*([-\d.]+) Hz"),
-        note="DISCREPANCY, expected to FAIL: on the noisy real vocal the log shows Adaptive 34.73 Hz = ACF-only "
-             "34.73 Hz, worse than STFT-only 24.42 Hz. Docs say STFT collapsed while ACF/meta held (that may "
-             "refer to the clean condition, which the script does not print). Seeded.",
+        note="Seeded. Needs Clean_vocal.wav. The docs claimed the opposite until #41.",
+    ),
+    dict(
+        exp="020", kind="value", readme=False,
+        claim="Noisy vocal: the meta-layer puts 97% of the weight on ACF",
+        where="EXPERIMENTS.md Phase 3 (Exp 020)",
+        source="log",
+        pattern=r"noisy\s+ACF: ([-\d.]+) \| Cepstrum: [\d.]+ \| STFT: [\d.]+ \| STFT predicted",
+        recorded=0.972, tol=0.005,
+        note="Seeded. Needs Clean_vocal.wav.",
+    ),
+    dict(
+        exp="020", kind="value", readme=False,
+        claim="10 distinct target notes on the clean vocal",
+        where="EXPERIMENTS.md Phase 3 (Exp 020)",
+        source="log",
+        pattern=r"Clean Adaptive track: (\d+) target notes",
+        recorded=10, tol=0,
+        note="Seeded. Needs Clean_vocal.wav.",
+    ),
+    dict(
+        exp="020", kind="value", readme=False,
+        claim="34 analysis frames",
+        where="EXPERIMENTS.md Phase 3 (Exp 020)",
+        source="log",
+        pattern=r"target notes across (\d+) frames",
+        recorded=34, tol=0,
+        note="Seeded. Needs Clean_vocal.wav.",
     ),
 
     # ------------------------------------------------------------------ 021
@@ -2296,11 +2407,13 @@ NOTES = """\
   analysis but not the extraction behind the caches; a fresh run is #45.
 - 12 real-data experiments (045-051, 054-056, 058, 059) rewrote their summary JSON byte
   for byte; 052, 053, 057, 060 and 061 wrote new JSON whose claims all hold.
-- The one changed claim is in Exp 020 (#41). Exp 001-008 were re-documented to match
-  what the scripts print and their noise is now seeded (#40). Exp 025, 026 and 028-030 are
-  seeded, re-run and re-recorded (#42). The Exp 036 docs now match its script and figure (#43).
-  The two README headlines that had changed (Exp 042, 044) moved because the core consensus has required a quorum of two
-  since Exp 046 (#20); their numbers were re-recorded under the quorum and now hold (#39).
+- Exp 001-008 were re-documented to match what the scripts print and their noise is now
+  seeded (#40). Exp 017-020, 025, 026, 028-030 and 036 were re-run on 2026-11-30: the docs
+  say where the Exp 017-020 gains are and the scripts print the numbers quoted (#41), Exp 025,
+  026 and 028-030 are seeded and re-recorded (#42), and the Exp 036 docs match its script and
+  figure (#43). The two README headlines that had changed (Exp 042, 044) moved because the
+  core consensus has required a quorum of two since Exp 046 (#20); their numbers were
+  re-recorded under the quorum and now hold (#39).
 - Exp 061 took 95 min here (the docs say about 30), Exp 060 22 min, Exp 051 20 min,
   Exp 057 18 min, Exp 045 11 min. The whole run took about 3 h.
 - Docs that overstate what an experiment prints, without a number changing, are listed

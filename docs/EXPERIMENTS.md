@@ -143,12 +143,18 @@ Implemented three active avoidance rules driven by the forecasts:
 2. ACF → STFT routing when pitch jitter exceeds 8 Hz
 3. Dynamic window size doubling when all representations enter low-confidence
 
-Result: **34% reduction** in mean pitch tracking error vs the reactive baseline.
+Result: **34% reduction** in mean pitch tracking error vs the reactive baseline over the whole signal (62.83 → 41.34 Hz). The gain comes from the high-noise segment; in the vibrato segment the adaptive rules are worse:
+
+| Mean error (Hz) | Reactive | Adaptive |
+|---|---|---|
+| 1. Cepstrum collapse | 1.15 | **1.01** |
+| 2. Vibrato | **7.63** | 11.53 |
+| 3. High noise | 204.17 | **125.92** |
 
 #### Exp 018 — Meta-Representation (Meta-Cognition)
 Replaced hand-written routing rules with a **learned linear meta-layer** (10 × 3 weight matrix, solved via Moore-Penrose pseudo-inverse). The meta-layer observes representation behaviours (confidences, danger signals, velocities) and predicts optimal fusion weights.
 
-Result: **89% reduction** in mean pitch tracking error. The system learned to route 100% of weight to STFT under extreme noise — automatically, without explicit rules.
+Result: **89% reduction** in mean pitch tracking error over the Exp 017 signal (62.83 → 6.81 Hz). Under extreme noise the meta-layer learned to put 87% of the weight on STFT (mean over the segment; 13% ACF, 0% Cepstrum), without explicit rules, and that segment is the whole gain (204.17 → 1.43 Hz). On the two easier segments it is the worst of the three: 1.55 Hz vs 1.15 reactive and 1.01 adaptive (segment 1), 16.05 Hz vs 7.63 and 11.53 (vibrato).
 
 ---
 
@@ -159,12 +165,32 @@ First complete auto-tuner application. Block-by-block pitch correction (8192-sam
 
 Tested on a synthesised singing voice (portamento 220→440 Hz, vibrato, two-formant envelope) across four conditions: clean, noisy (σ=0.15), lowpass-filtered (600 Hz), and hard-clipped.
 
-Key finding: **Formant attraction** caused STFT to lock onto the 2nd harmonic (440 Hz) instead of the 220 Hz fundamental when the first formant boosted it. The meta-layer, trained on formant-filtered signals, learned negative weights for STFT in this regime — resolving the error automatically. Error: **176 Hz → 6 Hz**.
+Key finding: **Formant attraction** caused STFT to lock onto the 2nd harmonic (440 Hz) instead of the 220 Hz fundamental when the first formant boosted it. The meta-layer, trained on formant-filtered signals, predicts a negative weight for STFT (100% of the noisy frames), which is clipped to 0. Error on the noisy voice: **176 Hz → 6 Hz**.
+
+What is left after the clipping is ACF (mean weight 0.86 on the noisy voice, Cepstrum 0.14), and the adaptive tuner picks the ACF pitch on 100% of the frames in all four conditions. Its error therefore equals the ACF-only tuner's exactly: the meta-layer learned to pick ACF, and the experiment does not show a gain over ACF alone. Mean deviation from the true target note:
+
+| Hz | ACF-only | STFT-only | Reactive hybrid | Adaptive |
+|---|---|---|---|---|
+| Clean | 6.31 | 176.47 | 6.45 | 6.31 |
+| Noisy | 6.17 | 176.42 | 6.17 | 6.17 |
+| Filtered | 6.42 | 92.35 | 6.42 | 6.42 |
+| Distorted | 20.14 | 194.52 | 20.14 | 20.14 |
 
 #### Exp 020 — Real Vocal Testing
-Ran the full pipeline on a real human vocal snippet (~1.91s, 339–560 Hz). The meta-layer correctly routed ~90% of weight to ACF throughout — the right choice for a clean, periodic singing voice. STFT collapsed at the tail of the vocal (breath/consonant region) while ACF and the meta-tuner held.
+Ran the full pipeline on a real human vocal snippet (~1.91s; needs the untracked `Clean_vocal.wav`). The meta-layer puts 84–100% of the weight on ACF depending on the condition (clean 1.00, noisy 0.97, filtered 1.00, distorted 0.84) and picks the ACF pitch on every frame except 3% of the distorted ones.
 
-Diagnostic: 10 distinct target notes visited across 34 analysis frames. Frame-by-frame target oscillation between adjacent notes (A#4 ↔ B4 ↔ C5) identified as the source of a "sweeping" pitch artefact.
+On the **clean** vocal STFT collapsed at the tail (breath/consonant region): over the last 8 of 34 frames it deviates by 147 Hz while ACF and the meta tuner stay at 6 Hz. This does not hold in **noise** (σ = 0.15): there ACF and the meta tuner fail at the tail too (94 Hz vs 73 Hz for STFT), and over the whole snippet the meta tuner is worse than STFT-only. Mean deviation from the target notes:
+
+| Hz | ACF-only | STFT-only | Reactive hybrid | Adaptive |
+|---|---|---|---|---|
+| Clean | 6.90 | 42.08 | 6.90 | 6.90 |
+| Noisy | 34.73 | **24.42** | 34.73 | 34.73 |
+| Filtered | 21.37 | 20.07 | **15.45** | 21.37 |
+| Distorted | 8.65 | 44.13 | 8.65 | 8.80 |
+
+There is no ground truth here: the target notes come from the meta tuner's own track on the clean vocal, which is the ACF track. That favours ACF and the meta tuner, most of all in the clean row, and the track itself has an octave jump near the end (735 Hz between frames at 339 and 368 Hz).
+
+Diagnostic (clean): 10 distinct target notes visited across 34 analysis frames. Frame-by-frame target oscillation between adjacent notes (A#4 ↔ B4 ↔ C5) identified as the source of a "sweeping" pitch artefact.
 
 #### Exp 021 — Note Stabilization
 Added a `NoteTracker` debounce: a candidate note must appear for 3+ consecutive frames before the committed target switches. Reduced target note changes by **42%** (26 → 15). However: the tracker locked onto a wrong note during the vocal attack transient, producing a −6 semitone overcorrection.
@@ -1740,7 +1766,7 @@ Seven retune speeds on the same confidence-gated tuner (0 ms → 500 ms).
 
 ### On Intelligence
 4. Self-confidence signals (ACF peak ratio, Cepstrum DC shift, STFT peak dominance) accurately predict imminent failure before it occurs.
-5. A linear meta-layer (10 features → 3 weights) can learn optimal fusion weights from data, outperforming hand-written routing rules by a factor of ~5×.
+5. A linear meta-layer (10 features → 3 weights) can learn optimal fusion weights from data, outperforming hand-written routing rules by a factor of ~6× on the Exp 017 signal as a whole (6.81 vs 41.34 Hz). The gain is all in the extreme-noise segment; it is worse on the other two.
 6. Confidence signals built for pitch estimation transfer directly to musical decision making (note commitment gating).
 7. **Heuristics vs Learned Error**: Confidence does not need to be handcrafted. A model trained to predict estimation error directly from multidimensional physical features (the failure manifold) can dynamically route weights with high accuracy, transforming confidence into a learned estimate of future failure.
 8. **Cross-Task Generalisation**: Representation failure geometry is highly universal for structural collapses (filtering and distortion), enabling a failure model trained entirely on pitch tracking to route onset detection weights with F1 = 1.000 under filtering and 0.875–1.000 under distortion, depending on the noise seed. However, task-dependent differences in noise robustness (e.g. ACF is pitch-robust but onset-fragile) represent the fundamental limit of cross-task transfer.

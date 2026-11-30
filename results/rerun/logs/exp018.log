@@ -25,11 +25,15 @@ Physical Analysis:
 
 Evaluating on unseen Experiment 017 test signal...
 ------------------------------------------------------------
-Simulation completed! Plot saved to: /Users/user/Documents/representation-fragility-lab/results/exp018_meta_representation.png
+Simulation completed! Plot saved to: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp018_meta_representation.png
 ------------------------------------------------------------
 Mean Reactive Pitch Error: 62.83 Hz
 Mean Adaptive Pitch Error: 41.34 Hz
 Mean Meta Pitch Error: 6.81 Hz
+Reduction vs Reactive: 89.2%
 Segment 1 Mean Error -> Reactive: 1.15 Hz | Adaptive: 1.01 Hz | Meta: 1.55 Hz
 Segment 2 Mean Error -> Reactive: 7.63 Hz | Adaptive: 11.53 Hz | Meta: 16.05 Hz
 Segment 3 Mean Error -> Reactive: 204.17 Hz | Adaptive: 125.92 Hz | Meta: 1.43 Hz
+Segment 1 Mean Meta Weights -> ACF: 0.427 | Cepstrum: 0.276 | STFT: 0.297
+Segment 2 Mean Meta Weights -> ACF: 0.385 | Cepstrum: 0.512 | STFT: 0.103
+Segment 3 Mean Meta Weights -> ACF: 0.127 | Cepstrum: 0.000 | STFT: 0.873

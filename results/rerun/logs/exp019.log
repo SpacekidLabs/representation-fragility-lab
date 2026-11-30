@@ -35,10 +35,21 @@ Generating visual report and plot...
 PROTOTYPE V1 RUN SUCCESSFUL!
 ------------------------------------------------------------
 Generated WAV audio outputs saved to: results/audio/
-Generated Exposer brain visualization saved to: /Users/user/Documents/representation-fragility-lab/results/exp019_adaptive_tuner.png
+Generated Exposer brain visualization saved to: /private/tmp/claude-501/-Users-user--claude-spares-spare-l8x5ZI/9a43914d-b4ac-4adc-aa2c-c569124c33aa/scratchpad/clones/representation-fragility-lab/results/exp019_adaptive_tuner.png
 ------------------------------------------------------------
 Mean Tuning Deviation to Target Notes (Noisy Vocal):
   ACF-only Tuner  : 6.17 Hz
   STFT-only Tuner : 176.42 Hz
   Adaptive Tuner  : 6.17 Hz
+------------------------------------------------------------
+Mean Deviation by Condition (Hz):
+  clean      ACF: 6.31 | STFT: 176.47 | Hybrid: 6.45 | Adaptive: 6.31
+  noisy      ACF: 6.17 | STFT: 176.42 | Hybrid: 6.17 | Adaptive: 6.17
+  filtered   ACF: 6.42 | STFT: 92.35 | Hybrid: 6.42 | Adaptive: 6.42
+  distorted  ACF: 20.14 | STFT: 194.52 | Hybrid: 20.14 | Adaptive: 20.14
+Adaptive Tuner Weights by Condition (mean after clipping):
+  clean      ACF: 1.000 | Cepstrum: 0.000 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  noisy      ACF: 0.855 | Cepstrum: 0.145 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  filtered   ACF: 1.000 | Cepstrum: 0.000 | STFT: 0.000 | STFT predicted negative: 100% of frames | same pitch as ACF: 100% of frames
+  distorted  ACF: 0.996 | Cepstrum: 0.003 | STFT: 0.001 | STFT predicted negative: 98% of frames | same pitch as ACF: 100% of frames
 ------------------------------------------------------------

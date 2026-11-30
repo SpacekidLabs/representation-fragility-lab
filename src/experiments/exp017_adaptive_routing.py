@@ -363,6 +363,7 @@ def run_adaptive_routing_experiment():
     mean_err_adaptive = np.mean(adaptive_errors)
     print(f"Mean Reactive Pitch Error: {mean_err_reactive:.2f} Hz")
     print(f"Mean Adaptive Pitch Error: {mean_err_adaptive:.2f} Hz")
+    print(f"Reduction vs Reactive: {100 * (1 - mean_err_adaptive / mean_err_reactive):.1f}%")
     
     # Segment-specific metrics
     # Segment 1: t in [0.0, 1.5] -> Frame index when frame center is within [0.0, 1.5]

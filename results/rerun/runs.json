@@ -200,7 +200,7 @@
       "exp017_adaptive_routing.png"
     ],
     "script": "src/experiments/exp017_adaptive_routing.py",
-    "seconds": 3.0,
+    "seconds": 3.2,
     "skipped_datasets": []
   },
   "018": {
@@ -212,7 +212,7 @@
       "exp018_meta_representation.png"
     ],
     "script": "src/experiments/exp018_meta_representation.py",
-    "seconds": 2.5,
+    "seconds": 3.8,
     "skipped_datasets": []
   },
   "019": {
@@ -237,10 +237,14 @@
       "audio/noisy_hybrid.wav",
       "audio/noisy_meta.wav",
       "audio/noisy_stft.wav",
+      "audio/source_clean.wav",
+      "audio/source_distorted.wav",
+      "audio/source_filtered.wav",
+      "audio/source_noisy.wav",
       "exp019_adaptive_tuner.png"
     ],
     "script": "src/experiments/exp019_adaptive_tuner.py",
-    "seconds": 4.4,
+    "seconds": 4.8,
     "skipped_datasets": []
   },
   "020": {
@@ -265,10 +269,13 @@
       "audio/real_noisy_hybrid.wav",
       "audio/real_noisy_meta.wav",
       "audio/real_noisy_stft.wav",
+      "audio/real_source_distorted.wav",
+      "audio/real_source_filtered.wav",
+      "audio/real_source_noisy.wav",
       "exp020_real_tuner.png"
     ],
     "script": "src/experiments/exp020_tuner_real_vocal.py",
-    "seconds": 5.2,
+    "seconds": 3.7,
     "skipped_datasets": []
   },
   "021": {
